@@ -1,0 +1,5 @@
+{
+  "probe_exit_code": 0,
+  "probe_stdout": "fegetround=0 FE_TONEAREST=0 binary64=1 digits=53\n",
+  "scope": "Fresh process default under the same compiler/environment; original certificate source never changes the floating rounding mode. Does not assert a per-operation execution trace."
+}

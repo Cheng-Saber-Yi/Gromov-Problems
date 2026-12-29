@@ -1,0 +1,14 @@
+[
+  {
+    "file": "axis_certificate.py",
+    "sha256": "c112dc3578e92b52dc55c8f2389d81c462b02d3a702c0c3354b0e3bc5fe64422",
+    "frozen_source": "simplex-axis-certificate.py.txt",
+    "byte_identical": true
+  },
+  {
+    "file": "plane_certificate.cpp",
+    "sha256": "e00316f3f5d0d59a83238aefd5e6403ee0743ae0392a5a61345338b0b3943700",
+    "frozen_source": "simplex-plane-certificate.cpp.txt",
+    "byte_identical": true
+  }
+]

@@ -1,0 +1,568 @@
+{
+  "record_kind": "Portable summary of the archived fresh native replay; workstation-specific command paths omitted",
+  "started_at": "2026-11-24T10:38:01.018759+08:00",
+  "finished_at": "2026-11-24T10:41:02.003400+08:00",
+  "sources": {
+    "simplex-axis-certificate.py.txt": {
+      "sha256": "c112dc3578e92b52dc55c8f2389d81c462b02d3a702c0c3354b0e3bc5fe64422",
+      "bytes": 4220
+    },
+    "simplex-plane-certificate.cpp.txt": {
+      "sha256": "e00316f3f5d0d59a83238aefd5e6403ee0743ae0392a5a61345338b0b3943700",
+      "bytes": 10214
+    }
+  },
+  "compiler": "Apple clang version 16.0.0 (clang-1600.0.26.6)\nTarget: arm64-apple-darwin23.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "compiler_flags": [
+    "-O3",
+    "-std=c++17",
+    "-ffp-contract=off",
+    "-fno-modules",
+    "-fno-implicit-modules"
+  ],
+  "axis": {
+    "exit_code": 0,
+    "stdout": "axis -1 130\naxis -1 16\naxis -1 16\naxis 1 96\naxis 1 16\naxis 1 16\nvalues at simplex, poles, and half-height passed\n",
+    "stderr": "",
+    "elapsed_seconds": 0.374
+  },
+  "compilations": [
+    {
+      "variant": "standard",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "variant": "factored",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "bands": [
+    {
+      "band": 0,
+      "variant": "standard",
+      "counts": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 0/32, visited 1 leaves 1 depth 0 cuts by tests 0 0 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.004
+    },
+    {
+      "band": 1,
+      "variant": "standard",
+      "counts": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 1/32, visited 1 leaves 1 depth 0 cuts by tests 0 0 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.003
+    },
+    {
+      "band": 2,
+      "variant": "standard",
+      "counts": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 2/32, visited 1 leaves 1 depth 0 cuts by tests 0 0 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002
+    },
+    {
+      "band": 3,
+      "variant": "standard",
+      "counts": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 3/32, visited 1 leaves 1 depth 0 cuts by tests 0 0 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.003
+    },
+    {
+      "band": 4,
+      "variant": "standard",
+      "counts": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 4/32, visited 1 leaves 1 depth 0 cuts by tests 0 0 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002
+    },
+    {
+      "band": 5,
+      "variant": "standard",
+      "counts": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 5/32, visited 1 leaves 1 depth 0 cuts by tests 0 0 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002
+    },
+    {
+      "band": 6,
+      "variant": "standard",
+      "counts": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 6/32, visited 1 leaves 1 depth 0 cuts by tests 0 0 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002
+    },
+    {
+      "band": 7,
+      "variant": "standard",
+      "counts": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 7/32, visited 1 leaves 1 depth 0 cuts by tests 0 0 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002
+    },
+    {
+      "band": 8,
+      "variant": "standard",
+      "counts": [
+        5,
+        3,
+        1,
+        2,
+        0,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 8/32, visited 5 leaves 3 depth 1 cuts by tests 2 0 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.001
+    },
+    {
+      "band": 9,
+      "variant": "standard",
+      "counts": [
+        17,
+        9,
+        3,
+        8,
+        0,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 9/32, visited 17 leaves 9 depth 3 cuts by tests 8 0 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002
+    },
+    {
+      "band": 10,
+      "variant": "standard",
+      "counts": [
+        39,
+        20,
+        5,
+        19,
+        0,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 10/32, visited 39 leaves 20 depth 5 cuts by tests 19 0 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002
+    },
+    {
+      "band": 11,
+      "variant": "standard",
+      "counts": [
+        91,
+        46,
+        7,
+        45,
+        0,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 11/32, visited 91 leaves 46 depth 7 cuts by tests 45 0 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002
+    },
+    {
+      "band": 12,
+      "variant": "standard",
+      "counts": [
+        219,
+        110,
+        9,
+        105,
+        4,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 12/32, visited 219 leaves 110 depth 9 cuts by tests 105 4 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002
+    },
+    {
+      "band": 13,
+      "variant": "standard",
+      "counts": [
+        795,
+        398,
+        12,
+        308,
+        86,
+        3
+      ],
+      "exit_code": 0,
+      "stdout": "part 13/32, visited 795 leaves 398 depth 12 cuts by tests 308 86 3\n",
+      "stderr": "",
+      "elapsed_seconds": 0.003
+    },
+    {
+      "band": 14,
+      "variant": "standard",
+      "counts": [
+        13139,
+        6570,
+        22,
+        905,
+        5588,
+        76
+      ],
+      "exit_code": 0,
+      "stdout": "part 14/32, visited 13139 leaves 6570 depth 22 cuts by tests 905 5588 76\n",
+      "stderr": "",
+      "elapsed_seconds": 0.027
+    },
+    {
+      "band": 15,
+      "variant": "standard",
+      "counts": [
+        3159941,
+        1579971,
+        30,
+        1574,
+        1577927,
+        469
+      ],
+      "exit_code": 0,
+      "stdout": "part 15/32, visited 3159941 leaves 1579971 depth 30 cuts by tests 1574 1577927 469\n",
+      "stderr": "",
+      "elapsed_seconds": 6.22
+    },
+    {
+      "band": 16,
+      "variant": "standard",
+      "counts": [
+        16805533,
+        8402767,
+        30,
+        1156,
+        8401456,
+        154
+      ],
+      "exit_code": 0,
+      "stdout": "part 16/32, visited 16805533 leaves 8402767 depth 30 cuts by tests 1156 8401456 154\n",
+      "stderr": "",
+      "elapsed_seconds": 35.847
+    },
+    {
+      "band": 17,
+      "variant": "standard",
+      "counts": [
+        27087409,
+        13543705,
+        31,
+        1152,
+        13542453,
+        99
+      ],
+      "exit_code": 0,
+      "stdout": "part 17/32, visited 27087409 leaves 13543705 depth 31 cuts by tests 1152 13542453 99\n",
+      "stderr": "",
+      "elapsed_seconds": 56.104
+    },
+    {
+      "band": 18,
+      "variant": "standard",
+      "counts": [
+        92222741,
+        46111371,
+        34,
+        2283,
+        46109053,
+        34
+      ],
+      "exit_code": 0,
+      "stdout": "part 18/32, visited 92222741 leaves 46111371 depth 34 cuts by tests 2283 46109053 34\n",
+      "stderr": "",
+      "elapsed_seconds": 179.762
+    },
+    {
+      "band": 19,
+      "variant": "factored",
+      "counts": [
+        38713033,
+        19356517,
+        34,
+        2192,
+        19354322,
+        2
+      ],
+      "exit_code": 0,
+      "stdout": "part 19/32, visited 38713033 leaves 19356517 depth 34 cuts by tests 2192 19354322 2\n",
+      "stderr": "",
+      "elapsed_seconds": 99.607
+    },
+    {
+      "band": 20,
+      "variant": "standard",
+      "counts": [
+        303771,
+        151886,
+        26,
+        741,
+        151144,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 20/32, visited 303771 leaves 151886 depth 26 cuts by tests 741 151144 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.594
+    },
+    {
+      "band": 21,
+      "variant": "standard",
+      "counts": [
+        17619,
+        8810,
+        19,
+        205,
+        8604,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 21/32, visited 17619 leaves 8810 depth 19 cuts by tests 205 8604 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.039
+    },
+    {
+      "band": 22,
+      "variant": "standard",
+      "counts": [
+        4677,
+        2339,
+        16,
+        99,
+        2239,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 22/32, visited 4677 leaves 2339 depth 16 cuts by tests 99 2239 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.011
+    },
+    {
+      "band": 23,
+      "variant": "standard",
+      "counts": [
+        1861,
+        931,
+        13,
+        13,
+        917,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 23/32, visited 1861 leaves 931 depth 13 cuts by tests 13 917 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.006
+    },
+    {
+      "band": 24,
+      "variant": "standard",
+      "counts": [
+        1003,
+        502,
+        11,
+        4,
+        497,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 24/32, visited 1003 leaves 502 depth 11 cuts by tests 4 497 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.004
+    },
+    {
+      "band": 25,
+      "variant": "standard",
+      "counts": [
+        553,
+        277,
+        11,
+        0,
+        276,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 25/32, visited 553 leaves 277 depth 11 cuts by tests 0 276 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.003
+    },
+    {
+      "band": 26,
+      "variant": "standard",
+      "counts": [
+        321,
+        161,
+        9,
+        0,
+        160,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 26/32, visited 321 leaves 161 depth 9 cuts by tests 0 160 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002
+    },
+    {
+      "band": 27,
+      "variant": "standard",
+      "counts": [
+        245,
+        123,
+        8,
+        0,
+        122,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 27/32, visited 245 leaves 123 depth 8 cuts by tests 0 122 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002
+    },
+    {
+      "band": 28,
+      "variant": "standard",
+      "counts": [
+        131,
+        66,
+        7,
+        0,
+        65,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 28/32, visited 131 leaves 66 depth 7 cuts by tests 0 65 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002
+    },
+    {
+      "band": 29,
+      "variant": "standard",
+      "counts": [
+        89,
+        45,
+        6,
+        0,
+        44,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 29/32, visited 89 leaves 45 depth 6 cuts by tests 0 44 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002
+    },
+    {
+      "band": 30,
+      "variant": "standard",
+      "counts": [
+        65,
+        33,
+        6,
+        0,
+        32,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 30/32, visited 65 leaves 33 depth 6 cuts by tests 0 32 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002
+    },
+    {
+      "band": 31,
+      "variant": "standard",
+      "counts": [
+        53,
+        27,
+        5,
+        0,
+        26,
+        0
+      ],
+      "exit_code": 0,
+      "stdout": "part 31/32, visited 53 leaves 27 depth 5 cuts by tests 0 26 0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.001
+    }
+  ],
+  "totals": [
+    178333358,
+    89166695,
+    34,
+    10811,
+    89155015,
+    837
+  ],
+  "all_32_bands_executed": true,
+  "counts_match": true,
+  "mathematical_certification": false
+}
