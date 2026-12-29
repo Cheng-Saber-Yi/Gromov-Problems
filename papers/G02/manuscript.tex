@@ -1,0 +1,2550 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,mathtools,booktabs,mathrsfs}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{weightedreturn}{Weighted return lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\MapRig}{\mathsf{MR}}
+\newcommand{\Rig}{\mathsf{R}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cH}{\widehat c}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Tmin}{\mathcal T}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\vol}{\,d\mathrm{vol}}
+\DeclareMathOperator{\supp}{supp}
+\title{Scalar curvature rigidity of spherical complements}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $q$ be the unit round metric on $S^n$ and $R_n=n(n-1)$, $n\ge3$.
+If $\Sigma$ is a closed subset of a great $S^{n-3}$, every smooth proper
+length-nonincreasing map of nonzero degree from a connected boundaryless
+spin $n$-manifold with scalar curvature at least $R_n$ to
+$S^n\setminus\Sigma$ is an isometry.
+The source metric may be incomplete and unbounded at its ends.
+Further rigidity results cover finite deletions in a closed hemisphere,
+nonacute configurations in dimensions at least four, and configurations
+near a regular simplex in dimension three. Sufficiently dense finite
+deletions admit strict length-comparison counterexamples.
+
+For area comparison we prove conformal removability.
+Let $(X^n,b)$ be a smooth closed connected spin manifold,
+$F:X\to S^n$ a smooth map of nonzero degree, and $Z\subset X$ a closed
+set of zero $W^{1,2}$ capacity with connected complement.
+If $g=u^{4/(n-2)}b$ satisfies $R_g\ge R_n\|\Lambda^2dF\|_{g,q}$
+on $X\setminus Z$ for smooth positive $u$, then $F$ is a diffeomorphism
+and $g$ is a constant multiple of $F^*q$. Thus $g$ extends smoothly
+across $Z$ without a priori bounds on $u$.
+\end{abstract}
+\maketitle
+
+\section{The comparison problem}\label{sec:intro}
+Let $q$ be the unit round metric on $S^n$, $n\ge3$, and set
+$R_n=n(n-1)$. For a closed set $\Sigma\subset S^n$ with nonempty
+connected complement $Y_\Sigma=S^n\setminus\Sigma$, let
+$\Rig(\Sigma)$ mean that every smooth metric $g\ge q$ on $Y_\Sigma$
+with scalar curvature $R_g\ge R_n$ equals $q$. Gromov
+\cite[\S3.9(a), pp.~131--132]{Gromov} asks whether this rigidity holds
+for deletions beyond the empty set, one point, and two antipodal points.
+
+We say that a connected open target $U\subset S^n$ has
+\emph{mapping rigidity} if every smooth proper map $f:M\to U$ of
+nonzero integer degree from a connected oriented smooth boundaryless
+spin $n$-manifold with a smooth metric $g$ satisfying
+\begin{equation}\label{eq:comparison}
+ g\ge f^*q,\qquad R_g\ge R_n
+\end{equation}
+is a global Riemannian isometry. The degree is taken on locally finite
+fundamental classes, with the sphere orientation on the target. It is
+equivalently the signed count in a regular fiber, which is finite by
+properness. We denote mapping rigidity of $Y_\Sigma$ by $\MapRig(\Sigma)$.
+The identity map with the restricted sphere spin structure gives
+$\MapRig(\Sigma)\Rightarrow\Rig(\Sigma)$. The inequalities in
+\eqref{eq:comparison} are pointwise and require neither completeness
+nor any upper bound or smooth extension of the source metric at an end.
+
+\subsection*{Open length rigidity}
+Theorem~\ref{thm:equator} proves mapping rigidity whenever $\Sigma$ is
+a closed subset of a great $S^{n-3}$. In particular, the complement
+of a great $S^2$ in $S^5$ is rigid. The proof takes a graded Dirac index
+in a complete auxiliary metric and returns to the original metric by
+a weighted cutoff estimate. A separate continuation argument
+propagates an isometric inverse from one disk. It yields rigidity
+for finite sets in a closed hemisphere (Theorem~\ref{thm:band}),
+for nonacute finite configurations in dimensions at least four
+(Theorem~\ref{thm:nonacute}), and for configurations in a specified
+neighborhood of the regular simplex in dimension three
+(Theorem~\ref{thm:simp}). Theorems~\ref{thm:convex} and~\ref{thm:bent}
+give further convex and bent deletions. These families give an
+affirmative answer to Gromov's existence question. The exact
+eight-point configuration $C_3$ remains open (Appendix~\ref{app:open}).
+
+The empty deletion is the closed comparison of Llarull \cite{Llarull}.
+For two antipodal punctures, Hu--Liu--Shi
+\cite[Theorem 1.6]{HLS} and Hirsch--Kazaras--Khuri--Zhang
+\cite[Main Theorem D]{HKKZ} proved fixed-source rigidity in dimension
+three. The proper mapping theorem in all dimensions $n\ge3$ is due to
+B\"ar--Brendle--Hanke--Wang \cite[Theorem B]{BBHW} and Wang--Xie
+\cite[Theorem 1.6]{WXband}; see also the spectral comparison of
+Chai--Pyo--Wan \cite[Theorems 1.3--1.4]{CPW}. The one-puncture mapping
+result follows from the antipodal case by the restriction and extension
+in Lemma~\ref{lem:dense}. Xie \cite[Theorems 5.8 and 5.10]{Xie} gives
+dimension-dependent Lipschitz lower bounds for homeomorphisms to
+complements of deletions in an open hemisphere and, in odd dimensions,
+in two small antipodal caps.
+
+For bounded metrics, Chu--Lee--Zhu
+\cite[Theorem 1.4 and Corollary 1.5]{CLZ} already obtain the
+fixed-source length rigidity of all finite deletions.
+Wang--Wang--Xie \cite[Theorem 1.3]{WWX} also cover the fixed-source
+comparison for any closed subset of a great $S^{n-3}$ when
+$g\le Cq$ for a constant $C$. To see this, take the entire great
+subsphere as their singular complex and compare by the identity.
+The lower bound $g\ge q$ gives the other half of the $L^\infty$
+hypothesis. Equality on the complement of the subsphere extends to the
+original domain by smoothness. Theorem~\ref{thm:equator} applies directly
+to the proper mapping comparison on open sources.
+
+Sufficiently dense finite deletions admit $g\ge4q$ and $R_g>R_n$
+(Theorem~\ref{thm:net}). This rules out the extension of rigidity to
+all finite deletions discussed in \cite[Introduction]{BBHW}.
+The localized construction of Theorem~\ref{thm:localnet} gives
+counterexamples with any covering radius below $\pi/2$.
+Corollary~\ref{cor:sameradius} gives pairs of rigid and nonrigid
+configurations at the same radii along a sequence approaching
+$\pi/2$ from below. Corollary~\ref{cor:degree} gives a nonrigid
+representative of the ambient isotopy class of the rigid great $S^2$ in
+$S^5$.
+
+\subsection*{Conformal removability}
+Write $\mathcal D_g(f)=\|\Lambda^2df\|_{g,q}$ for the two-dilation.
+Gromov \cite[p.~12]{GromovMI} discusses an obstruction to strict area
+contraction onto finite-punctured spheres for complete spin sources.
+In the incomplete setting, one puncture suffices for the failure of
+area comparison. Restricting the two-puncture model of Wang--Xie
+\cite[Remark~1.6]{WX} to a stereographic chart in the spherical fiber
+and rescaling gives $\mathcal D_g(\Id)\le\delta$ and $R_g\ge K$
+for the proper degree-one identity, with any $\delta,K>0$.
+Section~\ref{area:sec} gives the reduction and a flat-fiber realization
+(Theorem~\ref{area:puncture}). In the flat-fiber example, an unbounded
+eigenvalue ratio obstructs smooth conformal extension across the puncture.
+
+Theorem~\ref{area:capacity} concerns a closed connected spin manifold
+$(X^n,b)$, a smooth nonzero-degree map $F:X\to S^n$, and a closed set
+$Z$ of zero $W^{1,2}$ capacity with connected complement.
+Assume $g=u^{4/(n-2)}b$ on $X\setminus Z$ for a smooth positive $u$.
+Under the scale-invariant comparison
+$R_g\ge R_n\mathcal D_g(F)$, the map $F$ is a diffeomorphism
+and $g=c^2F^*q$ for a constant $c>0$. Thus $g$ extends smoothly
+across $Z$. If $R_g\ge R_n$ and $\mathcal D_g(F)\le1$ separately,
+then $c=1$. The proof uses capacity cutoffs in $b$ to pass a
+quadratic form across $Z$, applies the closed-source spinorial comparison
+to the metric defined by its ground state, and recovers $u$.
+The capacity condition uses the smooth background alone. The
+length-conformal result in Theorem~\ref{thm:conf} uses a weighted
+cutoff energy depending on the conformal factor.
+
+For smooth closed sources, the scale-invariant comparison is due to
+Listing \cite[Theorem 1]{Listing} in even dimensions and follows in
+all dimensions $n\ge3$ from Wang--Xie \cite[Theorem 1.3]{WX} by using
+a regular value as the target exceptional set. The latter theorem also
+allows a two-sided $L^\infty$ metric when the singular complexes
+satisfy the stated codimension and wrapping hypotheses. The separate
+scalar and area bounds for two-sided $L^\infty$ metrics with finite
+point or finite complex singularities are treated in
+\cite[Theorem 1.4]{CLZ} and \cite[Theorem 1.3]{WWX}. The conformal
+removability result applies to a general capacity-zero set with no
+prescribed upper or lower bound on $u$, using a smooth closed
+representative of the conformal class and a smooth closed map.
+
+Sections~\ref{sec:eq}--\ref{sec:simplex} give the open length rigidity
+proofs, Section~\ref{sec:counter} constructs length counterexamples,
+and Section~\ref{sec:ends} treats point ends. Section~\ref{area:sec}
+contains the area comparison results. The appendices discuss the
+eight-point problem and five-dimensional slice formulas.
+
+\section{The equatorial complement}\label{sec:eq}
+\begin{theorem}\label{thm:equator}
+For every great $S^{n-3}\subset S^n$ and every closed subset $\Sigma$
+of it, $\MapRig(\Sigma)$ and $\Rig(\Sigma)$ hold. In particular this includes
+every standard equator $S^k$, $0\le k\le n-3$. Every comparison map has
+isometric differential everywhere and degree $\pm1$.
+\end{theorem}
+\subsection{A complete metric and a graded bundle}
+First remove $S^k$. Put $d=k+1$, $m=n-k-1\ge2$.
+In $\R^d\oplus\R^{m+1}$ the parametrization
+$(u,z)\mapsto(u,\sqrt{1-|u|^2}\,z)$, $u=\tanh\rho\,y$, gives
+\[
+ Y=\mathbb H^d\times S^m,\qquad q=C^{-2}(b+\sigma_m),\quad
+ C=\cosh\rho,\quad b=d\rho^2+\sinh^2\rho\,\sigma_{d-1}.
+\]
+Here $\sigma_j$ is the unit round metric, and in dimension one $\rho$ is
+distance on the line. The radial, angular and spherical coefficients follow
+by differentiation in the ball coordinates, which also give smoothness at
+the origin. Choose product orientations compatible with $Y$. Write
+$f=(p,\pi_S)$, $r=\rho\circ p$, $F=C\circ p$, $G=F^2g$. Contraction to
+the product metric makes $r$ one-Lipschitz for $G$ and properness makes
+its sublevels compact. Thus every $G$-Cauchy sequence converges.
+Let $v=\nabla^b C$, $Z=v/C$. Then $v=\sinh\rho\,e$, $e=\partial_\rho$,
+$\nabla^bv=C\Id$, by the hyperbolic radial Hessian formula.
+We use pulled-back fields without changing their names.
+
+Use the product of the standard factor spin structures on the target.
+For a source metric $h$, associate to the pair of source and pulled-back
+target spin frame bundles the model $\Lambda^*\mathbb C^n$, graded by
+exterior parity. On this fiber $c_i=\varepsilon_i-\iota_i$ and
+$\cH_i=\varepsilon_i+\iota_i$ are formed from exterior multiplication and
+its adjoint. They give anticommuting source skew-adjoint and target
+self-adjoint Clifford actions, with squares $-|X|^2$ and $|V|^2$.
+The commuting spin representations are generated by $c_ic_j/2$ and
+$-\cH_i\cH_j/2$ for rotation of axis $i$ towards $j$. They are the even
+parts of the representations by $c_i$ and $\mathrm i\cH_i$. This construction
+works in either dimension parity and requires no identification of the two
+tangent bundles. The two metric connections (on the target the product
+connection) give the compatible connection $\nabla$ and twisted source
+Dirac operator $D_h=\sum c_h(e_i)\nabla_{e_i}$. Set $a=n/2$ and
+$\tau=n/(n-1)$. Under the conformal frame isometry $I$ from $g$ to $G$,
+\begin{equation}\label{eq:confeq}
+ T(F^{-(n-1)/2}I\psi)=F^{-(n+1)/2}IB\psi,\quad
+ T=D_G+a\cH(Z),\quad B=D_g+a\cH(v).
+\end{equation}
+Indeed, put $u=\log F$. In corresponding orthonormal frames $e_i$ and
+$F^{-1}e_i$ the Levi-Civita connection forms differ by
+$e_i(u)g(X,e_j)-e_j(u)g(X,e_i)$ on a vector $X$. Taking the spin lift gives
+\[
+ I^{-1}\nabla^G_X I-\nabla^g_X
+    =-\tfrac12 c_g(X)c_g(du)-\tfrac12 X(u).
+\]
+The target connection is the same on both sides. Clifford contraction
+therefore gives $I^{-1}D_G I=F^{-1}(D_g+\frac{n-1}{2}c_g(du))$.
+Differentiating the weight $F^{-(n-1)/2}$ cancels the last term,
+and the potential transforms by $Z=F^{-1}v$.
+
+\subsection{The domain and the index}
+\begin{lemma}\label{lem:gap}
+For $\lambda\ge a$, the odd operator $T_\lambda=D_G+\lambda\cH(Z)$
+on the closure of compactly supported smooth sections in its $L^2(G)$
+graph norm is self-adjoint and Fredholm. On sections supported in $r>R$,
+\begin{equation}\label{eq:gap}
+ \|T_\lambda u\|\ge
+ \left(\lambda\tanh R-\tfrac{d-1}{2}\coth R\right)\|u\|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Project the hyperbolic connection onto the diagonal blocks for
+$\R e\oplus e^\perp$. The resulting Dirac operator $D^0$ anticommutes
+with $\cH(e)$, so $\|(D^0+\lambda\cH(e))u\|^2\ge\lambda^2\|u\|^2$.
+The connection difference rotates $e$ towards $\nabla^b_{dp}e$.
+This map has rank at most $d-1$ and norm at most $\coth r$. In singular
+bases the Dirac difference is a sum of products of unit Clifford matrices
+with coefficients half the singular values. Its norm is at most
+$(d-1)\coth r/2$. The potential difference costs $\lambda(1-\tanh r)$.
+This proves \eqref{eq:gap}, also on both ends of the line.
+
+The principal symbol in the commutator convention is $c_G(\xi)$,
+whose square is $-|\xi|_G^2$. Interior regularity for a first-order
+elliptic operator on a manifold without boundary gives
+$u\in H^1_{\rm loc}$ when $u,T_\lambda u\in L^2$ distributionally.
+For a compactly supported Lipschitz cutoff $\chi$, the maximal domain
+product rule is $T_\lambda(\chi u)=\chi T_\lambda u+c_G(d\chi)u$
+\cite[(23) and Lemma 3.1]{BB}. Take $\chi_j=\chi(r/j)$, where $\chi$
+is smooth, equals one on $[0,1]$ and vanishes on $[2,\infty)$.
+Then $\chi_j u\to u$ in graph norm by dominated convergence and
+$\|d\chi_j\|_\infty\le\|\chi'\|_\infty/j$. Each $\chi_j u$ can be
+smoothed on a compact neighborhood in $H^1$, hence in graph norm.
+The maximal domain thus equals the minimal domain. Formal symmetry
+identifies the former with the adjoint domain, proving self-adjointness.
+The positive exterior bound and a fixed cutoff give
+$\|u\|\le C(\|T_\lambda u\|+\|u\|_{L^2(K)})$ for a compact $K$.
+Local elliptic estimates and Rellich compactness make restriction to $K$
+compact on the graph unit ball. The kernel is finite dimensional and a
+unit approximate null sequence perpendicular to it would have a convergent
+subsequence by this estimate. The range is therefore closed, giving
+Fredholmness. Bounded potential homotopies continuous in norm preserve
+the chiral index as long as the exterior bound persists. For smooth
+compactly supported metric and connection homotopies identify the graded
+$L^2$ spaces by positive square roots on frames and the volume density
+factor. The change of operator is first order on a compact set, controlled
+by the local $H^1$ estimate in both directions. The domain is common with
+equivalent graph norms, and the Fredholm operators vary continuously from
+this domain to $L^2$.
+\end{proof}
+
+\begin{proposition}\label{prop:index}
+With the exterior grading, $\ind T^+=(1+(-1)^m)\deg f$, independently of
+the scalar curvature bound. This is the even kernel dimension minus the
+odd kernel dimension.
+\end{proposition}
+\begin{proof}
+Add to $Z$ a sphere component $\beta(\rho)\nabla H$, where $H$ is a height
+on $S^m$ and $\beta$ equals one near the center and vanishes outside a
+compact ball. The two nondegenerate zeros have signs $1,(-1)^m$.
+Push them to nearby regular values of $f$ by orientation-preserving
+diffeomorphisms supported in disjoint coordinate balls (cut off a local
+translation flow). The pullback section $s$ has finitely many zeros with
+signs $\epsilon_x=\operatorname{sgn}\det(\nabla W)_{f(x)}
+\operatorname{sgn}\det df_x$, where $W$ is the modified target field.
+Their sum is the claimed index by the signed fiber formula. Replacing $Z$
+by $s$ is a compactly supported deformation by properness. Increase the
+coefficient from $a$ to any large finite $\lambda$. The end estimate
+persists. Both $|s|$ and $|\nabla s|_G$ are bounded since the target field
+has bounded derivative and $f$ is a contraction for the complete metrics.
+
+Here are the details identifying the signed sum with the index on the open
+source. In an oriented target frame near a zero let $y_i=\delta_i s_i$,
+where $\delta_1=\epsilon_x$ and the other $\delta_i=1$. These are oriented
+source coordinates. On disjoint smaller balls flatten the source metric
+and the target connection in these frames, interpolating on annuli in the
+positive cone and the affine space of metric connections. Local spin lifts
+then identify the deformed global operator $\widetilde T_\lambda$ on
+each such ball with
+\[
+ L_{\lambda,x}=\sum_i(c_i\partial_{y_i}+\lambda\delta_i y_i\cH_i).
+\]
+On Euclidean space its square is the sum of scalar oscillators
+$-\partial_i^2+\lambda^2 y_i^2$ plus
+$\lambda\sum_i\delta_i(2\varepsilon_i\iota_i-1)$. In one variable put
+$A=\partial_y+\lambda y$. The scalar oscillator is $A^*A+\lambda$,
+and $AA^*=A^*A+2\lambda$. Its form norm controls the local $H^1$ norm
+and $\|yu\|_2$, so Rellich compactness on bounded intervals and the
+$L^2$ tail bound give compact resolvent. The kernel of $A$ is spanned
+by $e^{-\lambda y^2/2}$. For each positive eigenvalue of $A^*A$,
+applying $A$ to an eigenfunction gives the same eigenvalue for
+$AA^*\ge2\lambda$. In the tensor product, $\varepsilon_i\iota_i$
+projects onto wedges containing the $i$th axis. Hence the unique zero
+mode is the Gaussian times the wedge of the negative axes, of parity
+sign $\epsilon_x$. The square on its orthogonal complement is at least
+$2\lambda$.
+
+Choose a smooth quadratic partition of unity $\chi_0^2+\sum_x\chi_x^2=1$
+with disjoint ball cutoffs equal to one near the centers. On $\supp\chi_0$,
+$|s|\ge c_0>0$, since $|Z|\to1$ at infinity. The anticommutator
+$\{D,\cH(s)\}=\sum c_i\cH(\nabla_i s)$ is bounded by $K$. There the square
+has form bound $\lambda^2c_0^2-K\lambda$. Let $H_\lambda$ be the span
+of the cut-off normalized ground states. Their norms tend to one and their
+images have exponentially small norms, by the Gaussian tail. For
+$u\perp H_\lambda$, $\chi_xu$ is perpendicular to the full Euclidean
+ground state. The identity
+\[
+ \|\widetilde T_\lambda u\|^2=\sum_j\|\widetilde T_\lambda(\chi_j u)\|^2
+                         -\sum_j\||d\chi_j|u\|^2
+\]
+gives a lower bound $(\min(2\lambda,\lambda^2c_0^2-K\lambda)-K')\|u\|^2$.
+Graph approximation justifies the identity on the closed domain.
+In each parity the spectral projection of $\widetilde T_\lambda^2$ onto
+$[0,\lambda]$ has the rank of $H_\lambda$ in that parity. A larger
+rank contradicts the complementary bound and a smaller rank contradicts
+the exponentially small Rayleigh quotients on the trial space. Positive
+eigenvalues in this finite spectral space pair by $\widetilde T_\lambda/\sqrt\mu$ at
+eigenvalue $\mu$. The index equals the signed number of ground states.
+Lemma~\ref{lem:gap} gives the result for the original operator. For
+closed-manifold localization see \cite[\S3 and Theorem 5.1]{PR}.
+\end{proof}
+
+\subsection{A sharp form inequality}
+In $G$-orthonormal source frames let $l_i$ ($1\le i\le d$) and $s_j$
+($1\le j\le m$) be the singular values of $dp$ and $d\pi_S$, padded by
+zeros to the target dimensions. All lie in $[0,1]$. Put
+\[
+ V=\tfrac12\tau F^2\left(m\sum_i(1-l_i)+\sum_{j<h}(1-s_js_h)\right),
+ \qquad \mathcal P_X=\nabla_X+\tfrac1n c_g(X)D_g.
+\]
+\begin{lemma}\label{lem:square}
+In the original metric, compactly supported smooth sections satisfy
+\begin{equation}\label{eq:square}
+ \|Bu\|^2\ge\tau\|\mathcal Pu\|^2+\int V|u|^2\vol_g .
+\end{equation}
+The zero set of $V$ consists precisely of the isometry points of $df$.
+\end{lemma}
+\begin{proof}
+Use the convention $R(U,V)V=KU$ for an orthonormal pair in a space
+of constant curvature $K$. In a normal source frame the off-diagonal
+terms in $D_g^2$ sum to $\sum_{i<j}c_ic_j R^\nabla_{ij}$. The curvature
+of the source spin connection is
+$\frac14\sum_{k,l}\langle R(e_i,e_j)e_k,e_l\rangle c_kc_l$.
+Its contraction is $R_g/4$ by the curvature symmetries, the first
+Bianchi identity and the Clifford relations. This gives the twisted
+Lichnerowicz formula $D_g^2=\nabla^*\nabla+R_g/4+\mathscr R_H+\mathscr R_S$
+(cf.\ \cite[(3.2)--(3.3)]{LSW}). The two remaining terms contract the
+curvatures of the target factors. On an orthonormal pair $U,V$ in one
+factor the target spin action is $(K/2)\cH(U)\cH(V)$ by the rotation
+generators above.
+For singular frames of $dp$ the $g$-singular values are $Fl_i$.
+With $H_i$ the target hyperbolic axes set $A_i=-c_i\cH(H_i)$, commuting
+self-adjoint involutions. Since the hyperbolic curvature is $-1$ and
+$\nabla v=C\Id$,
+\[
+ \mathscr R_H=\tfrac12F^2\sum_{i<j}l_i l_j A_i A_j,\qquad
+ \{D_g,a\cH(v)\}=-aF^2\sum_i l_i A_i.
+\]
+Independently diagonalize $d\pi_S$. Unit Clifford products have norm one,
+so $\mathscr R_S\ge-\tfrac12F^2\sum_{j<h}s_js_h$. The identity
+$|\mathcal Pu|^2=|\nabla u|^2-|D_gu|^2/n$ supplies the factor $\tau$
+on the integrated curvature. Now $\tau R_g/4\ge a^2$ and
+$a^2|v|^2=a^2(F^2-1)$. In a joint eigenspace put $\zeta_i=\pm l_i$
+using the same signs for the linear and quadratic terms. After extracting
+the sphere deficit in $V$, the remaining lower bound divided by $F^2$ is
+\[
+ P(\zeta)=a^2-\tau m(m-1)/4+
+             \tfrac{\tau}{2}\sum_{i<j}\zeta_i\zeta_j-a\sum_i\zeta_i .
+\]
+Since $d+m=n$, $P(\mathbf1)=0$, and on the cube
+$\partial_i P\le\tau(d-1)/2-a=-\tau m/2$. Integration in each coordinate
+gives \eqref{eq:square}. Vanishing forces every $l_i=1$ and every
+$s_js_h=1$, hence every $s_j=1$ since $m\ge2$. For the full contraction
+$L=df$ in the complete metrics, $I-LL^*\ge0$ has trace
+$n-\sum l_i^2-\sum s_j^2=0$. Thus $L$ is orthogonal and dividing both
+metrics by $F^2$ preserves this equality. The converse follows by projection.
+\end{proof}
+
+\subsection{Returning to the original metric}
+\begin{weightedreturn}
+In the setting of this section, let $\psi'\in\ker T\cap L^2(G)$.
+Then $e^{\alpha r}\psi'\in L^2(G)$ for $1/2<\alpha<(m+1)/2$.
+For $\psi=F^{(n-1)/2}I^{-1}\psi'$, there are smooth compactly
+supported cutoffs $\theta_j$ that are eventually one on every compact
+set and satisfy $\|B(\theta_j\psi)\|_g\to0$.
+\end{weightedreturn}
+\begin{proof}
+Fix $\alpha$ and choose $b_*$ strictly between $\alpha$ and $(m+1)/2$.
+By \eqref{eq:gap} with $\lambda=a$, the lower bound on a sufficiently
+distant end is $b_*$. Take a cutoff $\eta$ supported in that end and
+equal to one beyond a compact annulus. For each finite $A$, set
+$w_A=\exp(\alpha\min(r,A))$. The weight is bounded and Lipschitz, with
+$|dw_A|_G\le\alpha w_A$. The product rule puts $\eta w_A\psi'$ in the
+maximal domain. Compact cutoffs and local smoothing as in
+Lemma~\ref{lem:gap} allow the end estimate on this section. Since
+$T\psi'=0$, the product rule gives
+\[
+ (b_*-\alpha)\|\eta w_A\psi'\|\le\|w_A|d\eta|\,\psi'\|
+ \le C_\eta\|\psi'\|.
+\]
+Here $C_\eta$ is independent of $A$, since $d\eta$ has compact support.
+Monotone convergence as $A\to\infty$ gives $e^{\alpha r}\psi'\in L^2(G)$.
+By \eqref{eq:confeq}, $\psi$ solves $B\psi=0$.
+For $\theta_j=1$ on $r\le j$, zero on $r\ge j+1$, $|d\theta_j|_G\le2$,
+the error $B(\theta_j\psi)=c_g(d\theta_j)\psi$ has squared conformal
+weight $F^2 F^{n-1}F^{-n}=F$. Hence
+\[
+ \|B(\theta_j\psi)\|_g^2
+ =\int F|d\theta_j|_G^2|\psi'|^2\vol_G
+ \le4\int_{r\ge j}e^r|\psi'|^2\vol_G\longrightarrow0.
+\]
+\end{proof}
+
+For even $m$ the index gives a nonzero smooth $\psi'\in\ker T\cap L^2(G)$.
+Apply the weighted return lemma and \eqref{eq:square} to $\theta_j\psi$.
+On every compact set this gives $\mathcal P\psi=0$ and
+$V|\psi|^2=0$. The equation
+$\nabla_X\psi=(a/n)c_g(X)\cH(v)\psi$ is a homogeneous linear ODE along
+paths. Connectedness makes $\psi$ nowhere zero. Thus $df$ is isometric.
+A proper local diffeomorphism onto a connected target is a covering:
+its image is open and closed, its fibers compact and discrete, and
+properness excludes additional preimages outside the disjoint local
+inverse neighborhoods on shrinking a target ball. Here the target is
+simply connected, so the covering from the connected source has one sheet.
+
+\begin{lemma}\label{lem:dense}
+Suppose $S^n\setminus K$ is a dense connected mapping-rigid open set and
+each point of $K$ has arbitrarily small neighborhoods $B$ with
+$B\setminus K$ connected and dense in $B$. Every closed $\Sigma\subset K$
+has mapping rigidity.
+\end{lemma}
+\begin{proof}
+The larger target is connected by density. Over any connected subdomain
+$U$ a component of $f^{-1}(U)$ maps properly to $U$ since it is relatively
+closed in the open preimage. Signed counts at one regular value add to
+$\deg f$, so one component has nonzero degree. Apply this to $U=S^n\setminus K$
+and call the isometric component $P$. On $\overline P$, $df$ is isometric
+by continuity. Near a point of $\overline P\setminus P$ take a local inverse
+neighborhood mapping to $B$ as in the hypothesis disjoint from $\Sigma$.
+The lift of $B\setminus K$ is connected and meets $P$, so density puts the
+whole neighborhood in $\overline P$. Hence $\overline P=M$, and $f$ is
+a covering. Relative closedness now gives $f^{-1}(U)=P$, so its sheet
+number is one.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:equator}]
+Take $K$ to be the great $S^{n-3}$. Its complement has the even factor
+$m=2$, and small coordinate balls straighten $K$ into a codimension-three
+plane section. Apply Lemma~\ref{lem:dense}. Every great $S^k$ in the stated
+range lies in such a $K$. This also treats odd $m$, for which the full
+exterior-algebra index vanishes.
+\end{proof}
+In particular, on $S^5\setminus S^2$ and on the complement of any closed
+subset of this great $S^2$, the fixed-source conclusion reads
+\[
+                    g\ge q,\quad R_g\ge20\quad\Longrightarrow\quad g=q .
+\]
+In codimension two the target is $\mathbb H^{n-1}\times S^1$. For $L>1$,
+$C^{-2}(b+L^2d\theta^2)$ dominates $q$ and is locally round by angular
+rescaling. Its identity comparison has degree one and strictly enlarges
+the circle coefficient.
+
+\section{Two scales for an open domain}\label{sec:weights}
+For positive smooth functions $h,w$ on a connected open $U\subset S^n$ put
+$u=-\log h$, $v=\nabla^qu$. Transport the Levi-Civita connection of
+$h^{-2}q$ to $(TU,q)$ by the frame dilation by $h$. This gives
+\begin{align*}
+ \nabla^u_X E&=\nabla^q_XE+du(E)X-q(X,E)v,\\
+ P&=\tfrac{1-|v|^2}{2}I+h^{-1}(\Hess_q h)^\sharp,\qquad s=(1+|v|^2)/2 .
+\end{align*}
+Then $\nabla^u_Xv=(sI-P)X$. In an eigenframe of $P$ with eigenvalues
+$p_i$ the curvature has plane coefficients $p_i+p_j$. Indeed the conformal
+Schouten tensor in the original covariant indices is
+$q/2-\Hess u+du\otimes du-|du|^2q/2$, and the conformal metric is
+conformally flat. Equivalently this follows by inserting the displayed
+connection difference in the curvature formula. Use this target connection
+in the graded module of Section~\ref{sec:eq}. On the source put
+$G=(w\circ f)^{-2}g$. With pullbacks implicit,
+\[
+ B=D_g+a\cH(v),\quad T=D_G+aw\cH(v),\qquad
+ T(w^{(n-1)/2}I\psi)=w^{(n+1)/2}IB\psi .
+\]
+\begin{lemma}\label{lem:planes}
+For a $k$-plane $E$, $1\le k\le n$, set
+\begin{equation}\label{eq:C}
+ C_E=n-k+(k-1)|du|^2+
+ \big(\Delta h-(2-1/k)\tr_E\Hess h\big)/h ,
+\end{equation}
+where $\Delta=\tr\Hess$. If $C_E>0$ for every eigenplane spanned by
+Hessian eigenvectors, then under \eqref{eq:comparison} inequality
+\eqref{eq:square} holds for this $B$ with a continuous $V\ge0$ vanishing
+precisely where $df$ is isometric.
+\end{lemma}
+\begin{proof}
+Write $Q(L)$ for the zeroth order term after extracting the twistor
+term as in Lemma~\ref{lem:square}, replacing $R_g$ by $R_n$ and writing
+$L=df$ in the original metrics. Its constant term is $2a^2s$, its linear
+term $a\sum c_i\cH((sI-P)Le_i)$, and the quadratic term is the curvature
+contraction times $\tau$. For an orthogonal $L=O$, use $e_i=O^{-1}E_i$
+for the target eigenbasis $E_i$. With $A_i=-c_i\cH(E_i)$ this becomes
+\[
+ Q(O)=2a^2s-a\sum_i(s-p_i)A_i-\tfrac{\tau}{2}
+                  \sum_{i<j}(p_i+p_j)A_iA_j .
+\]
+The all-positive signs give zero. Reversing the signs on $J$, $|J|=k$,
+adds $\tau k[(n-1)s+\tr P-(2-1/k)\sum_{i\in J}p_i]=\tau k C_{E_J}$.
+The common positive eigenspace exists since $\cH(E_i)$ flips exactly the
+$i$th sign. Its vectors satisfy $c(O^{-1}E)\xi=\cH(E)\xi$ for all $E$.
+For a contraction use singular bases and independently replace each
+singular value $l_i$ by a random sign of mean $l_i$. The random orthogonal
+map $O$ then satisfies $Q(L)=\mathbb E Q(O)$, since the quadratic term
+factors through $\Lambda^2L$ and uses different axes. If $l_i<1$, two
+maps in the support differing on just that axis impose opposite Clifford
+equalities there. Their kernels meet trivially. Thus $V=\lambda_{\min}Q(L)$
+has the required properties.
+\end{proof}
+
+\begin{proposition}\label{prop:two}
+Suppose $U$ is simply connected, $w$ bounded with compact positive
+superlevels, $wv$ bounded with a single nondegenerate zero, and $|dw|$ and
+$w|\nabla^u(wv)|$ bounded. Outside a compact set suppose $w|v|$ is bounded
+away from zero and, with $e=v/|v|$,
+\begin{equation}\label{eq:weightgap}
+ |dw|\le L_0,\qquad aw|v|-\tfrac12 w\|\nabla^u e\|_{\rm tr}
+ \ge b>L_0/2 .
+\end{equation}
+All target norms use $q$ and the trace norm sums singular values.
+The strict inequalities of Lemma~\ref{lem:planes} imply mapping rigidity.
+\end{proposition}
+\begin{proof}
+The function $r=-\log(w\circ f)$ has compact sublevels and
+$|dr|_G\le |dw|_q$. Thus $G$ is complete. Project the target connection
+along $\R e\oplus e^\perp$ as in Lemma~\ref{lem:gap}. For a section
+supported in the end, the real inner product of
+$(D^0+\lambda w\cH(v))z$ with $\cH(e)z$ equals
+$\lambda\int w|v|\,|z|^2\vol_G$. The difference of connections in the
+Dirac operator costs at most $w\|\nabla^u e\|_{\rm tr}/2$ pointwise,
+since $\|df\|_{G,q}\le w$. This proves an exterior bound $b$ for all
+$\lambda\ge a$. The cutoff, graph-domain and Fredholm arguments of
+Lemma~\ref{lem:gap} apply. Move the single zero of $wv$ to a regular
+value by a compact perturbation as in Proposition~\ref{prop:index}
+(using a local frame to transport the section). Its pullback has bounded
+covariant derivative for $G$ and positive lower norm outside its zero
+balls. The flattening, oscillator gap and quadratic partition argument
+of that proposition therefore give index $\pm\deg f$. Take a kernel vector
+for the original potential. On the end choose $\alpha>1/2$ with
+$\alpha L_0<b$. Testing with the truncated $e^{\alpha r}$ as in
+Section~\ref{sec:eq} gives $e^{\alpha r}\psi'\in L^2(G)$.
+Conformal return costs at most a constant times
+$\int_{r>j} w^{-1}|\psi'|^2\vol_G$, tending to zero. Lemma~\ref{lem:planes}
+and the path equation give equality everywhere. Properness and simple
+connectivity finish the proof.
+\end{proof}
+
+\subsection{Caps and convex deletions}
+\begin{proposition}\label{prop:cap}
+An open round cap of radius $0<R<\pi$ has mapping rigidity exactly when
+$R>\pi/2$.
+\end{proposition}
+\begin{proof}
+Use the height $x=\cos t$ about the center, $c=\cos R<0$, $d_0=x-c$,
+$w=d_0$, $h=d_0^p$, $p>1$. Then
+$h^{-1}\Hess h=-pxq/d_0+p(p-1)dx\otimes dx/d_0^2$. The least
+$C_E$ occurs for a radial-containing plane. At $k=1$ it is
+$(n-1)(1-px/d_0)>0$ if $p<1-c$. At $k\ge2$ the product $d_0^2 C_E$
+is bounded below by
+\[
+ (n-k)d_0^2-(n-2k+1)pxd_0+
+ (k-1)\{p^2-p(p-1)/k\}(1-x^2).
+\]
+At $p=1$ this is $(k-1)-(n-1)cx+(n-k)c^2\ge(k-1)(1-c^2)$.
+Compactness gives a common $p>1$. On the end $e=\partial_t$,
+$\nabla^u e=(\cot t+p\sin t/d_0)\operatorname{pr}_{e^\perp}$.
+Writing $s_0=\sqrt{1-c^2}$, the left mass difference of
+\eqref{eq:weightgap} tends to $ps_0/2$, while $|dw|\to s_0$.
+The field $wv=-p\nabla x$ has derivative $pI$ at its only zero and
+$w|\nabla^u(wv)|$ is bounded. Apply Proposition~\ref{prop:two}.
+If $R<\pi/2$, take $u_1=1+\epsilon(x-c)$ and $g=u_1^{4/(n-2)}q$.
+The scalar comparison requires $-\Delta u_1\ge n(n-2)
+(u_1^{(n+2)/(n-2)}-u_1)/4$. Its right side is $n\epsilon(x-c)+O(\epsilon^2)$
+uniformly, and $-\Delta u_1=n\epsilon x$. This is strict for small
+$\epsilon>0$. At $R=\pi/2$ choose a great $S^{n-2}$ in the boundary and
+restrict the angular stretching metric of Section~\ref{sec:eq}.
+\end{proof}
+
+\begin{theorem}\label{thm:convex}
+The complement of a nonempty closed short-great-arc convex set $K$ in an
+open hemisphere has mapping rigidity. If a closed set $\Sigma$ lies in
+an open hemisphere and in a great hypersphere $H$ with
+$H\setminus\Sigma$ connected, then $S^n\setminus\Sigma$ also has
+mapping rigidity.
+\end{theorem}
+\begin{proof}
+Consider the closed round balls $B$ of radius $<\pi/2$ containing $K$ in
+their interiors. Their complementary caps $V_B$ cover $S^n\setminus K$.
+Indeed the positive cone over $K$ is closed and convex by compactness
+in the open hemisphere and short-arc convexity. Separate an exterior
+unit vector from this cone and add a small multiple of the hemisphere
+functional to make the separator strictly positive on $K$. A small positive
+threshold yields $B$. For any $z\in K$ all caps contain $y_*=-z$.
+Stereographic projection from $z$ makes them Euclidean balls, so pairwise
+intersections are connected.
+
+Choose $B_0=\overline B(b_0,\theta_0)$ and a nonzero-degree component
+$P_0$ over $V_{B_0}$ by the argument of Lemma~\ref{lem:dense}.
+Proposition~\ref{prop:cap} gives its isometric inverse. To select compatible
+inverses on all caps, contract all competing sheets. Choose
+$\theta_0<L<\pi/2$ and $L/(\pi-L)<a'<1$ with $\delta>0$ small enough that
+$a'(\pi-\delta-L)>L$. Smooth
+$\min(t,L,\max(0,a'(\pi-\delta-t)))$ on the real line by an even positive
+probability mollifier of radius $\gamma<\min((L-\theta_0)/2,\delta/3)$.
+The resulting $\rho$ equals $t$ near $[0,\theta_0]$, is zero near $\pi$,
+has $|\rho'|\le1$, and on $[0,\pi]$ satisfies
+$0\le\rho\le\min(t,L,a'(\pi-t))$. The last bound follows by convolution
+up to $\pi-\gamma$ and vanishing thereafter. The radial map $r_0$ about
+$b_0$ with radius $\rho(t)$ is smooth and contracting, and strictly
+contracts angular lengths wherever it changes the point (it is constant
+near the antipode). Its image misses $y_*$ since
+$\dist(b_0,y_*)\ge\pi-\theta_0$.
+
+Use $f$ on $P_0$ and over $B_0$, and $r_0\circ f$ on the remaining
+components over $V_{B_0}$, obtaining a smooth sphere-valued contraction
+$\widetilde f$. On the preimage of $S^n\setminus K$ it is proper to that
+target: near $K$ the two maps agree, so the original images of points
+mapping to a compact set there stay in a compact subset of the original
+target. The fiber at $y_*$ is a single regular point. On each $V_B$ the
+component through that point has degree $\pm1$ for $\widetilde f$, hence
+an isometric inverse. On this inverse the modified map coincides with
+$f$, by strict contraction at changed points. The inverses agree on
+overlaps by connectedness and uniqueness of local inverses (they coincide
+at $y_*$). Their union is a global isometric section. Its image is open
+and closed, being the fixed set of the section composed with $f$, hence
+the whole source.
+
+For the hypersphere assertion, an empty deletion is covered by
+Theorem~\ref{thm:equator}. For nonempty $\Sigma\subset H$, take its
+spherical convex hull $K\subset H$. It is compact in the given open
+hemisphere, as one sees by taking the ordinary convex hull on an affine
+section of the positive cone. Fix the
+nonzero-degree sheet over $S^n\setminus K$. At $y\in H\setminus\Sigma$
+lift a normal segment approaching $y$ from either side. The lift is Cauchy
+by length and has compact closure by properness. At the limit $df$ is
+orthogonal. Its local inverse agrees with the section throughout a small
+half-ball on that side by connectedness. The resulting two continuous
+sections on $H\setminus\Sigma$ agree on $H\setminus K$ and their coincidence
+set is open and closed. Thus the common inverse extends smoothly across
+$H\setminus\Sigma$ and is global as before.
+\end{proof}
+
+In particular, every closed $\Sigma$ in an open hemisphere and a great
+$S^{n-2}$ has both rigidity properties. Indeed, choose a great hypersphere
+$H$ containing $S^{n-2}$. The two hemispheres of $H$ bounded by $S^{n-2}$
+have every point of $S^{n-2}\setminus\Sigma$ in their closures, and this
+set is nonempty. Thus $H\setminus\Sigma$ is connected. This covers every
+closed subset of the convex set $K$ above when $K$ lies in a great $S^{n-2}$.
+
+The connectedness hypothesis on $H\setminus\Sigma$ also holds for smooth
+compact submanifolds and finite Lipschitz complexes in $H$ of dimension
+$\le n-3$. In stereographic coordinates on $H$, the rays
+from either of two given points through the set have measure zero by
+Lipschitz parametrization with one additional parameter on countably
+many bounded charts. A common intermediate point gives two avoiding segments.
+
+\subsection{Bent subsets}
+\begin{theorem}\label{thm:bent}
+Use stereographic coordinates with $q=\ell^2\sum dx_i^2$,
+$\ell=(1+|x|^2/4)^{-1}$. Let $0\in K\subset B_a(0)\cap L$ be compact
+Euclidean convex, $L$ linear of codimension $c_1\ge2$. There exist
+$a_0,\eta_0>0$ depending only on $n$ such that if $a<a_0$ and $\Phi$ is
+a smooth sphere diffeomorphism equal to the identity outside the unit
+coordinate ball with $\|\Phi-\Id\|_{C^2}<\eta_0$ inside it, every closed
+subset of $\Phi(K)$ has mapping and fixed-source rigidity.
+\end{theorem}
+\begin{proof}
+Let $d_K=\dist(\cdot,K)$ and $D=d_K^2$. The projection inequalities
+$(x-\pi_K x)\cdot(y-\pi_K x)\le0$ for $y\in K$ show by addition at two
+points that $I-\pi_K$ is one-Lipschitz. Comparing the two nearest points
+in the distance formula gives $\nabla D=2(I-\pi_K)$. Thus $0\le D''\le2I$
+almost everywhere, and $\tr D''\ge2c_1$ by splitting off $|x_{L^\perp}|^2$.
+For a fixed even smooth probability density $\mu$ supported in the unit
+ball choose $0<\epsilon<1/4$ and solve off $K$
+\[
+ t=\left(\int D(x+\epsilon t y)\mu(y)\,dy\right)^{1/2}.
+\]
+The right side is $\epsilon$-Lipschitz in $t$ by Minkowski, giving
+$d_K/(1+\epsilon)\le t\le d_K/(1-\epsilon)$. Convolution is smooth at
+positive scale and implicit differentiation gives $|dt|\le(1-\epsilon)^{-1}$.
+Write $T=t^2$. Since $\nabla D$ is two-Lipschitz,
+$\nabla T=\nabla D+O_n(\epsilon t)$, $|\nabla T|^2/T=4+O_n(\epsilon)$.
+For the second derivative set $A_y=I+\epsilon y\otimes dt$,
+$\beta=\epsilon\int\nabla D(x+\epsilon t y)\cdot y\,\mu(y)dy$.
+Then
+\[
+ T''=\int A_y^*D'' A_y\,\mu\,dy+\beta(T''-2dt\otimes dt)/(2t).
+\]
+One may differentiate by smoothing $D$ first. Since $|\beta|\le2\epsilon t$,
+$T''$ is within $O_n(\epsilon)$ of the average of $D''$.
+
+Let $b_\epsilon=1-\epsilon^2\int |y|^2\mu(y)dy$. For $K=\{0\}$ one
+has $b_\epsilon T=|x|^2$. The model $h_*=\ell |x|^2=2(1-\cos r_0)$,
+$r_0$ the distance to the origin, has
+$C_E=(n-1)/(1-\cos r_0)>0$ and a unique critical point off the origin,
+a nondegenerate minimum of $-\log h_*$. Use $h=\ell b_\epsilon T$ for
+$|x|\le\delta$, $h=h_*$ for $|x|\ge2\delta$, interpolating with a fixed
+smooth cutoff. On the joining annulus $D\to |x|^2$ uniformly as $a\to0$.
+The convolution converges with all derivatives on compact ranges of positive
+scales by differentiating its kernel. The bounds on $t$ and implicit
+differentiation therefore give $C^2$ convergence to $h_*$ on the annulus.
+
+Transport these functions by $\Phi^{-1}$, doing computations before
+transport with $\Phi^*q$. In the inner ball the metric is
+$I+O_n(\delta^2+\eta_0)$ with Christoffel symbols $O_n(\delta+\eta_0)$.
+Put $E_0=\epsilon+\delta+\eta_0$. From the above derivative bounds and
+$t=O(\delta)$ one gets
+\[
+\begin{gathered}
+ |dh|^2/h=4+O_n(E_0),\qquad \Delta h\ge2c_1-O_n(E_0),\\
+ -O_n(E_0)I\le(\Hess h)^\sharp\le(2+O_n(E_0))I .
+\end{gathered}
+\]
+Indeed $|d\ell|=O(\delta)$, $|\ell''|=O(1)$ and $b_\epsilon=1+O(\epsilon^2)$.
+Thus $hC_E\ge4(k-1)+2c_1-2(2k-1)-O_n(E_0)>0$.
+Near $K$ take $w=t$, extended positively elsewhere. With
+$P_e=I-e\otimes e^\flat$ one has
+$\nabla^u e=P_e(|du|I-(\Hess h)^\sharp/|dh|)$, so its trace norm is at
+most $(n-1)(1+O_n(E_0))|du|$: the spectrum of
+$h(\Hess h)^\sharp/|dh|^2$ lies between $-O_n(E_0)$ and $1/2+O_n(E_0)$.
+Since $w|du|=2+O_n(E_0)$ and $|dw|=1+O_n(E_0)$, the end gap exceeds
+the weight cost. Also $|\nabla^u v|=O(t^{-2})$ yields the derivative bound.
+Choose $\epsilon,\delta$ small first, then $a_0<\delta/2$ by annular
+convergence, and reduce $a_0,\eta_0$ to retain the strict inequalities
+on the compact outer region. The gradient bounds inside and $C^1$ control
+on the annulus leave just the antipodal zero. The superlevels of $w$ are
+compact. The domain is contractible: push radially outward to the exterior
+of a ball containing $K$, fixing the exterior and infinity. Convexity and
+$0\in K$ keep this homotopy off $K$, and the closed exterior with infinity
+is a disk. Apply Proposition~\ref{prop:two} and Lemma~\ref{lem:dense}
+using the local smooth codimension-two or higher container $\Phi(L)$.
+\end{proof}
+For $\Phi=\Id$, the small set $K$ lies in a great $S^{n-2}$ and an
+open hemisphere, so Theorem~\ref{thm:convex} already applies. Finite
+subsets of $\Phi(K)$ also lie in an open hemisphere and are covered by
+Theorem~\ref{thm:band}. A positive-dimensional bent set can span the
+whole ambient space. For example, take a small three-dimensional ball in the first three
+stereographic coordinates of $S^5$, and on a neighborhood add
+$\gamma x_1^2,\gamma x_2^2$ to coordinates four and five, cutting off
+smoothly before radius one. Small nonzero $\gamma$ gives the required
+diffeomorphism. The image of the boundary spans $\R^6$: the inverse
+stereographic coordinates are proportional to $(x,1-|x|^2/4)$.
+A functional vanishing at the six moved axis endpoints has coefficients
+three and six zero by the third pair, and the sums and differences on
+the other pairs kill the four remaining coefficients.
+
+\section{Continuation from a single disk}\label{sec:branch}
+For a symmetric tensor $K$ let $\Tmin(K)=\tr K-\lambda_{\max}(K)$,
+its least hyperplane trace. For smooth $D$ on the sphere put
+$K_D=\Hess D+Dq$. For $S_D=D^2+|dD|^2$ define
+\begin{equation}\label{eq:disk}
+ Q_k(D,E)=(k-1)S_D+
+ D\{\tr K_D-(2-1/k)\tr_E K_D\},\qquad \dim E=k .
+\end{equation}
+\begin{lemma}\label{lem:disk}
+Suppose $U=\{D>0\}$ is an open disk with regular boundary and a unique
+interior critical point, a nondegenerate maximum. Assume that
+$\Tmin(K_D)>0$ on the closed disk $\overline U$ and that
+$Q_k(D,E)>0$ for every $k$-plane $E$ at every point of $U$,
+$2\le k\le n$. Then $U$ has mapping rigidity.
+\end{lemma}
+\begin{proof}
+Take $h=D^p$. For a line $E$,
+\[
+ DC_E=p\tr_{E^\perp}K_D-(p-1)(n-1)D+
+          p(p-1)|\operatorname{pr}_{E^\perp}\nabla D|^2/D.
+\]
+The first term is at least $p\min_{\overline U}\Tmin(K_D)>0$.
+Choosing $p>1$ sufficiently near one makes the second term smaller in
+magnitude than this lower bound. For $k\ge2$ we have
+$Q_k(D,E)=(k-1)|dD|^2>0$ at the regular boundary, so $Q_k$ has a
+positive minimum on the closed disk's $k$-plane bundle.
+At $p=1$, $D^2 C_E$ is exactly \eqref{eq:disk}. For general $p$ it
+extends jointly continuously to $p=1$ on the compact plane bundle
+over the closed disk: the gradient terms are $(k-1)p^2|dD|^2+
+p(p-1)(|dD|^2-(2-1/k)|\operatorname{pr}_E\nabla D|^2)$, the other
+terms $(n-k)D^2+pD(\Delta D-(2-1/k)\tr_E\Hess D)$. Choose one $p$ for
+all dimensions. Take $w=D/|dD|$ on an outer collar, positive smooth
+inside. There $w|v|=p$, $|dw|\to1$, and
+$w\nabla^u e=w\nabla^q e+p\operatorname{pr}_{e^\perp}$ with
+$e=-\nabla D/|dD|$ smooth up to the boundary. The gap is at least
+$p/2-o(1)$ and $w|\nabla^u(wv)|$ is bounded. The maximum gives the
+unique nondegenerate zero. Apply Proposition~\ref{prop:two}.
+\end{proof}
+
+\begin{lemma}\label{lem:oneside}
+Near $y_0$ let $\gamma=q+h$, $h\ge0$, $R_\gamma\ge R_n$. Suppose
+$\phi(y_0)=t$ and $\Tmin(\Hess\phi)(y_0)>0$. If $h=0$ on the local
+upper side $\{\phi>t\}$, it vanishes on a neighborhood of $y_0$.
+\end{lemma}
+\begin{proof}
+Put $T_h=\tr_q h$. On a smaller coordinate ball
+\begin{equation}\label{eq:linear}
+ DR_q(h)=\nabla^i\nabla^jh_{ij}-\Delta T_h-(n-1)T_h\ge-C T_h .
+\end{equation}
+Indeed $0\le h(X,X)\le C T_h$ for frame vectors and their pairwise sums.
+Their scalar second derivatives are bounded. Taylor's formula on a
+larger ball gives $|\partial h(X,X)|\le C(h(X,X)/s+s)$, yielding
+$|\nabla h|^2\le C T_h$ by choice of step and polarization.
+The connection difference is $\gamma^{-1}*\nabla h$, and the Ricci
+difference its covariant derivative plus its square. Subtracting the
+linear terms gives error $O(|h|^2+|h||\nabla^2h|+|\nabla h|^2)=O(T_h)$.
+This proves \eqref{eq:linear}.
+
+Subtract $\eta\dist_q(y,y_0)^2$ from $\phi$ to obtain $\psi$ with
+$\Tmin(\Hess\psi)\ge\mu>0$ on a small normal ball, taking $\eta>0$
+small. Choose a cutoff $\chi$ there equal to one on a concentric
+ball of radius $r$. Test \eqref{eq:linear} with $\chi W$, where
+$W=(\psi-t+\lambda)_+^3$ and $0<\lambda<\eta r^2$. At every point with
+$h\ne0$ in the cutoff transition, $W,W',W''$ vanish. Integrate twice
+by parts. In the adjoint the Hessian term in $W'$ is at most $-\mu W'q$,
+that in $W''$ is nonpositive by Cauchy--Schwarz, and the Ricci term
+is nonpositive. Thus $\mu\int\chi W'T_h\le C\int\chi W T_h$.
+Where $T_h>0$, $W\le\lambda W'/3$. Small $\lambda$ forces $T_h=0$
+where $\chi W'>0$, including a neighborhood of $y_0$.
+\end{proof}
+
+\begin{lemma}\label{lem:morse}
+On $Y$ let $\Phi$ be Morse with compact closed superlevels,
+$\{\Phi>t_0\}\ne\varnothing$, and $\Tmin(\Hess\Phi)>0$ on
+$\{\Phi\le t_0\}$. For a proper map on a connected source satisfying
+\eqref{eq:comparison}, an isometric section on all of $\{\Phi>t_0\}$
+extends to a global isometric inverse.
+\end{lemma}
+\begin{proof}
+Every component of $O_t=\{\Phi>t\}$, $t\le t_0$, meets $O_{t_0}$:
+starting at any of its points, compact superlevels and relative closedness
+give a maximum in the component. At a maximum below or at $t_0$ the
+Hessian would be nonpositive. Sections extending the given one are
+therefore unique by local inverse uniqueness and closedness of coincidence.
+Take their union down to the infimum of extension levels. If that level
+$t$ is finite we have a section on $O_t$. Each $y$ at height $t$ has
+arbitrarily small neighborhoods with connected nonempty upper side.
+At regular points this follows from level coordinates. At critical
+points there are at least two positive Hessian directions by the trace
+condition. In a Morse ball the upper side $|u|^2>|v|^2$ retracts onto
+a punctured ball in the $u$ directions, hence is connected.
+
+The section values approaching $y$ lie in a compact set by properness,
+and their limits are isometry points by continuity. The limit set is a
+compact subset of the fiber consisting of isolated points, hence finite.
+Take disjoint inverse neighborhoods there. All sufficiently nearby section
+values lie in their union by compactness, and connectedness of the upper
+side puts them in just one. The unique limit defines a section continuous
+on $K=\{\Phi\ge t\}$: the local inverse gives its values on the upper
+side and hence at neighboring level points. The compact image $s(K)$
+has an open neighborhood on which $f$ is injective and locally invertible.
+Otherwise pairs with the same image approaching $s(K)$ would converge,
+after extraction, to the same point by injectivity there, contradicting
+local invertibility. Pull back $g$ by this single inverse near $K$.
+Lemma~\ref{lem:oneside} extends equality near each level point. The resulting
+neighborhood of $K$ contains $O_{t-\delta}$ for some $\delta>0$ by
+compactness of $\{\Phi\ge t-1\}$. This contradicts the infimum.
+The global section has open image equal to the closed fixed set of $s\circ f$.
+\end{proof}
+
+The next theorem uses a connected mapping-rigid domain as the starting
+point for continuation. Lemma~\ref{lem:disk} supplies such a domain
+when the positive set is a disk satisfying its plane inequalities.
+\begin{theorem}\label{thm:diskfinite}
+Let $A$ be nonempty and finite, $D|_A\le0$, and let $U=\{D>0\}$ be a
+nonempty connected mapping-rigid domain. If $\Tmin(K_D)>0$ on
+$\{D\le0\}$, then $\MapRig(A)$ and $\Rig(A)$ hold.
+\end{theorem}
+\begin{proof}
+Choose the nonzero-degree component over $U$ as in Lemma~\ref{lem:dense}.
+This gives a section on $U$. For small $\sigma>0$ we have
+$\Tmin(\Hess D)\ge m_0>0$ on $D\le2\sigma$, and $\max D>4\sigma$.
+Set
+\[
+ \Phi=D+\epsilon\sum_{p\in A}\log((1-p\cdot y)/2)+v\cdot y .
+\]
+The logarithm at polar distance $r$ has radial Hessian eigenvalue
+$-1/(1-\cos r)$ and transverse eigenvalues $\cos r/(1-\cos r)$.
+The smallest pair sums to $-1$, and each remaining eigenvalue is
+at least $-1/2$. Hence each hyperplane trace is at least $-(n-1)/2$.
+Take $\epsilon,|v|$ small to preserve positivity on $D\le2\sigma$ and
+ensure $\Phi>\sigma$ on the compact $D\ge2\sigma$. Since the logs are
+nonpositive, $|v|<\sigma/2$ gives $\varnothing\ne O_\sigma\subset U$.
+The logarithms give compact closed superlevels. The differential of $v\cdot y$
+with respect to the parameter spans $T_y^*S^n$, so the zero set of the
+parametrized differential is transverse. Sard's theorem on its projection
+gives arbitrarily small Morse parameters (use countably many charts on
+the punctured domain). Apply Lemma~\ref{lem:morse} to the chosen section.
+\end{proof}
+
+\subsection{Closed hemispheres and thin bands}
+For a nonempty finite $A$ define its separation as its least pairwise
+distance ($\pi$ for a singleton), and its covering radius and height by
+\[
+ d(A)=\max_y\dist_q(y,A),\qquad b(A)=\cos d(A)=\min_{|z|=1}\max_{p\in A}z\cdot p .
+\]
+\begin{theorem}\label{thm:band}
+For $0<\rho\le\pi$ there is a dimension-independent $\beta(\rho)>0$
+such that separation at least $\rho$ and $b(A)\le\beta(\rho)$ imply
+$\MapRig(A)$ and $\Rig(A)$. This includes every nonempty finite subset of
+a closed hemisphere and every separated configuration in a band
+$|z\cdot p|\le\beta(\rho)$.
+\end{theorem}
+\begin{proof}
+Construct a nonnegative smooth $H$ vanishing on $A$, equal to one outside
+disjoint balls of radius $r_0=\min(\rho/4,1/200)$. Inside, put $t=1-p\cdot y$,
+$T=1-\cos r_0$. Up to $T/2$ use $H=F(t)=\log(1+t/e)/L$,
+$L=\log(1/e)$, then blend to one by a fixed smooth cutoff on $[T/2,T]$.
+The transverse value of $K_H$ is $H_T=F+(1-t)F'>0$, and its radial
+value $H_R=H_T+t(2-t)F''\le H_T$. Their sum is
+\[
+ 2F+\frac{2(1-t)e-t^2}{L(e+t)^2}.
+\]
+For $t\le\sqrt e$ the numerator is positive, for larger $t$ one has
+$F\ge1/2$ and the fraction is at least $-1/L$. On the joining annulus
+$\|F-1\|_{C^2}=O_T(1/L)$, so there $K_H\ge q/2$ for small fixed $e$.
+By compactness the average of the smallest two eigenvalues has a positive
+lower bound $m$ depending only on $\rho$. Thus $\Tmin(K_H)\ge(n-1)m$,
+and the $C^2$ norm using operator norms is bounded solely in terms of $\rho$.
+
+Use a minimizing height $x=z\cdot y$ and $D=x+\delta H-\beta$.
+First choose $\delta>0$ small, then $0<\beta<\delta m/2$ small to have
+$\|D-x\|_{C^2}<1/100$ and $\|K_D\|<1/32$. Globally
+$\Tmin(K_D)\ge(n-1)\delta m/2$, and $D|_A\le0$.
+The zero level lies in $|x|<1/4$, with derivative in latitude $>1/2$
+there. It cuts each meridian once and bounds a northern disk. There is
+no critical point in $|x|\le1/2$. The Hessian is negative definite in
+the convex cap $x>1/2$, so the interior maximum there is unique and
+nondegenerate. Since $x^2+|dx|^2=1$, $S_D>1/2$, $|D|\le2$.
+The full trace of $K_D$ is positive by summing hyperplane traces.
+On $\overline U$ expression \eqref{eq:disk} is at least
+$(k-1)/2-k/8>0$. Apply Lemma~\ref{lem:disk} and
+Theorem~\ref{thm:diskfinite}. For a closed hemisphere use the actual
+separation of the set, since $b(A)\le0$.
+\end{proof}
+Every nonempty finite configuration of at most $n+1$ points qualifies. If its
+span is proper, take an orthogonal height. Otherwise it is a basis, and
+a functional negative on all basis vectors gives an open hemisphere.
+Thus a nonrigid configuration has at least $n+2$ points.
+
+\section{Nonacute configurations}\label{sec:nonacute}
+Call a finite configuration nonacute if distinct vectors have nonpositive
+inner product.
+\begin{theorem}\label{thm:nonacute}
+Every nonempty finite nonacute configuration in $S^n$, $n\ge4$, has
+mapping and fixed-source rigidity.
+\end{theorem}
+To prove the theorem we construct smooth functions with $\Tmin(K_D)>0$ globally,
+a regular positive disk with a single nondegenerate maximum, all the
+inequalities \eqref{eq:disk} strict on its closure, and $D|_A\le0$.
+Each such construction gives both rigidity properties by
+Lemma~\ref{lem:disk} and Theorem~\ref{thm:diskfinite}. Finite decimals
+below denote exact rationals and angles are in radians.
+
+\subsection{Orthogonal blocks and radial profiles}
+Join points with strictly negative inner product. Different connected
+blocks span orthogonal subspaces. If the total span is proper or a block
+is independent, use respectively an orthogonal functional or one negative
+on that basis and zero on the other blocks. Theorem~\ref{thm:band} applies.
+Otherwise each block Gram matrix is positive semidefinite and singular,
+with nonpositive off-diagonal entries. Taking absolute values of a kernel
+vector only decreases its quadratic form, so gives a nonnegative kernel
+vector. A zero component propagates along edges, hence the latter vector
+is positive. Subtracting a suitable multiple of it from any kernel vector
+gives a nonnegative vector with a zero entry, hence zero. Thus a block of
+rank $d_i$ has $d_i+1$ elements and a unique normalized positive relation
+$\sum\lambda_j p_j=0$, $\sum\lambda_j=1$. Omit a smallest coefficient
+$\lambda_0$. On the remaining basis choose a unit height $z_i$ taking a
+common positive value $b_i$. The omitted value is
+$-b_i(1-\lambda_0)/\lambda_0\le-d_i b_i$, so $b_i\le1/d_i$. The unit
+axis $z=h\sum z_i/b_i$, $h=(\sum b_i^{-2})^{-1/2}$, gives heights equal
+to $h$ or at most $-h$, with $h\le(\sum d_i^2)^{-1/2}$, $\sum d_i=n+1$.
+
+Start with $D=x+c$, $x=z\cdot y$, $0<c<1$. In a cap of radius
+$R<\pi/2$ about $p$ put $D=x+u_j(r)$, $r=\dist(p,y)$,
+$B=z\cdot p<\cos R$, $a_B=\sqrt{1-B^2}$. For $2\le m\le n-1$ take
+$m_j\uparrow m$ strictly from below and smooth $0\le\eta_j\le1$ compactly
+supported in $(-\infty,\log\sin R)$, equal to one on expanding compact
+subintervals. Define
+\begin{align}
+ H_j&=c\exp\left(m_j\int_{\log\sin r}^{\log\sin R}\eta_j(s)\,ds\right),\notag\\
+ \frac{u_j}{\cos r}&=c\sec R-\int_r^R H_j(t)\sin t\sec^2t\,dt ,
+ \label{eq:profile}\\
+ J_m(r;R)&=\sec R-\sin^m R\int_r^R\sin^{1-m}t\sec^2t\,dt,\notag\\
+ V_*&=\cot r\,[B+cJ_m(r;R)].\label{eq:ideal}
+\end{align}
+Here $u_j=c$ on the exterior collar and the core has the form constant plus
+a multiple of $\cos r$, so the profile is smooth even at the center and
+at touching cap boundaries. The transverse eigenvalue $H_j=u_j+\cot r\,u'_j$
+is at least $c$, $u_j\le c$, $u'_j\ge0$. The radial eigenvalue is
+$H_j+\tan r\,H_j'$. Thus $\Tmin(K_D)\ge(n-1-m_j)H_j>0$.
+On compact annuli $u_j/\cos r\to cJ_m$ uniformly.
+Suppose $V_*<a_B$ throughout $(0,R]$. Since $J_m\to-\infty$ at zero,
+choose a small fixed inner radius with $B+cJ_m<-2$ there. Monotonicity
+of $u_j/\cos r$ puts the smaller core entirely in the negative region
+for large $j$ (decrease the radius if necessary). Uniform convergence
+preserves the strict upper bound on the remaining compact annulus and
+strict negativity at finitely many designated points.
+
+Write $x=B\cos r+a_B\sin r\,t$, $|t|\le1$, and
+$V=(B\cos r+u_j)/\sin r$. On $D>0$, $-a_B<V<a_B$, and expansion gives
+\begin{equation}\label{eq:radidentity}
+ S_D-2DH_j=a_B^2-V^2+\sin^2 r\,(V')^2>0 .
+\end{equation}
+For $D\ge0$ and $K_D\le HI$, expression \eqref{eq:disk} is at least
+$(k-1)(S_D-2DH)+D\Tmin(K_D)$, by bounding $\tr_E K_D$ by
+$k\lambda_{\max}$. There is no nonnegative critical point in the cap:
+$t=-1$ is negative, intermediate $t$ have angular derivative, and at
+$t=1$ the radial derivative $a_B\cos r-B\sin r+u'_j$ is positive.
+If $a_B=0$ the whole cap is negative. Outside disjoint caps the same
+plane bound follows from $K_D=cI$ and $S_D-2Dc=1-c^2$.
+The only nonnegative critical point is the northern maximum. At zero
+\eqref{eq:disk} equals $(k-1)|dD|^2>0$. Flow along $\nabla D/|dD|^2$
+on compact regular level bands starting with a Morse ball at the maximum
+to obtain the disk.
+
+\subsection{Separated caps in dimensions at least four}
+For $n\ge5$ use $R=\pi/4$, $m=4$. If $h\le b=1/4$ center the caps at
+the actual points. Set $a_b=\sqrt{1-b^2}$ and
+$c=a_b b^{m-1}/\sin^m R$. The minimum of
+$a_b\tan r-b-cJ_m$ occurs at $\sin r=b$ by differentiation.
+It is positive since $J_m(\arcsin b)<0$: putting $t=\cot r$ reduces
+this to $\int_1^{\sqrt{15}}(1+t^2)^{3/2}t^{-2}dt>2^{5/2}$,
+whose left side exceeds $\int_1^{\sqrt{15}}t\,dt=7$.
+For $-1\le B\le b$ concavity gives
+$\sqrt{1-B^2}+(b-B)\cot r\ge a_b$ by endpoint comparison. Thus all
+centers work. If $1/4\le h\le1/\sqrt6$, move the positive cap centers
+on their own meridians to height $B=1/4$, taking $c=4/25$.
+Their mutual products are at most $(B^2-h^2)/(1-h^2)\le0$.
+With $T=\cot r$, the same integral bound by $t$ gives
+$V_*<T(1/2-T^2/50)\le5/(3\sqrt3)<\sqrt{15}/4$.
+At the actual positive points $T>29/5$ since
+$r\le\arcsin(1/\sqrt6)-\arcsin(1/4)$, or the point is the center.
+The polynomial is below $-1$ from $29/5$ onward. Negative points satisfy
+$x+c<0$. This covers $h\le1/\sqrt{n+1}$.
+
+For $n=4$ use $m=3$. Now $V_*=S+LT-ST^2$ with
+$S=c\sin^3 R$, $L=B+c\cos R(1+2\sin^2 R)$. Use the following rows.
+Here $H$ bounds the actual height, $T_0$ bounds
+$\cot(\arcsin H-\arcsin B)$ strictly from below, and $M,N$ strictly
+bound $S+L^2/(4S)$ and $S+LT_0-ST_0^2$ from above.
+\[
+\begin{array}{c|cccc|rrr}
+ &B&c&\tan R&H&T_0&M&N\\\hline
+1&.20&.21&1&.30&9.64&.907&-2.02\\
+2&.21&.24&1.05&1/3&7.75&.920&-1.12\\
+3&.36&.148&1.70&\sqrt{1-3(.15)^2}/2&7.32&.883&-.982\\
+4&.09&.148&.62&.15&16.52&.964&-1.16
+\end{array}
+\]
+For the four rows, respectively, the following rational triples enclose
+$S$ and $L$ by $S_-<S<S_+$ and $0<L<L_+$:
+\[
+\begin{array}{c|rrr}
+ &S_-&S_+&L_+\\\hline
+1&.0742&.0743&.4971\\
+2&.0911&.0912&.5492\\
+3&.09477&.09478&.54655\\
+4&.02165&.02166&.28565
+\end{array}
+\]
+To check the enclosures, set $\cos R=(1+\tan^2R)^{-1/2}$ and
+$\sin R=\tan R\cos R$. Writing $a_h=\sqrt{1-h^2}$, the cotangent to
+be bounded below is $(a_H a_B+HB)/(Ha_B-Ba_H)$ with positive denominator.
+For each nonnegative rational endpoint $p/q$, enclose its square root
+between $j/10^9$ and $(j+1)/10^9$, where
+$j=\lfloor\sqrt{\lfloor 10^{18}p/q\rfloor}\rfloor$.
+Substitution gives $T_0>\cot R$ and $2S_-T_0>L_+$ in every row, with
+\[
+ S_++L_+^2/(4S_-)<M<a_B,\qquad
+ S_++L_+T_0-S_-T_0^2<N<-a_B.
+\]
+The first bound controls the vertex of the parabola; the second controls
+its decreasing branch for $T\ge T_0$. Hence a point
+of height $B<h\le H$ is negative after smoothing. For $h\le b=.22$ use
+the centered construction above with $m=3$; the integral test is
+$(1-2b^2)/(b\sqrt{1-b^2})>4$. For $.22<h\le.30$ use row 1 and for
+$.30<h\le1/3$ row 2. The new centers have product at most
+$(B^2-h^2)/(1-h^2)\le\cos(2R)$, and $c<h$.
+
+This covers $\sum d_i^2\ge9$. The remaining partitions of five are
+$(2,1,1,1)$ and five ones. For the first, the two positive vertices
+of the triangle block have height $b\le1/2$ in the block and product
+$2b^2-1\le-1/2$. If $b\le1/\sqrt6$ then $h\le1/3$. Otherwise use
+$z=t z_\triangle+.15(e_1+e_2+e_3)$ with $t=\sqrt{1-3(.15)^2}$ and
+the three orthogonal axes labeled $e_i$. The two positive triangle points
+have height $tb>.394$ and use row 3. The three positive axes use row 4.
+For points of heights $h_i,h_j$ their unit horizontal directions have
+product $(y_i\cdot y_j-h_i h_j)/\sqrt{(1-h_i^2)(1-h_j^2)}$.
+Substitution for the moved centers gives products $<-.5<\cos(2R_3)$
+in row 3, at most $.09^2<\cos(2R_4)$ in row 4, and
+$<-.026<-.024<\cos(R_3+R_4)$ across rows. Negative heights are
+at most $-.15$. Only the five pairs of orthogonal axis endpoints remain.
+
+\subsection{Configurations on meridians}
+\begin{proposition}\label{prop:meridians}
+Fix $z\in S^n$, set $x(y)=z\cdot y$, and for a unit $\omega\in z^\perp$
+write $p_\omega(s)=\sin s\,z+\cos s\,\omega$, $|s|<\pi/2$.
+Every nonempty finite subset of
+\[
+ \{x\le-c\}\ \cup\
+ \{p_\omega(s):\omega\in\mathcal W,\ -c<\sin s\le h\}
+\]
+has mapping and fixed-source rigidity in the following cases.
+
+\smallskip\noindent
+\textup{(i)} In $n=3,4$, $\mathcal W$ consists of $n+1$ unit vectors
+of pairwise inner product $-1/n$. Take $(h,c)=(.22,.3742)$ in dimension
+three and $(h,c)=(1/\sqrt5,.343)$ in dimension four.
+
+\smallskip\noindent
+\textup{(ii)} In $n=3$, take $(h,c)=(39/200,.307)$, $B=.139$ and
+$R=\arctan(1.373)$. The unit vectors in $\mathcal W\subset z^\perp$
+may have any directions such that distinct vectors have inner product
+at most $(\cos(2R)-B^2)/(1-B^2)$.
+\end{proposition}
+\begin{proof}
+For \textup{(i)}, write $\mathcal W=\{\omega_1,\ldots,\omega_{n+1}\}$
+and $p_i(P)=p_{\omega_i}(P)$. The parameters of the nested caps are
+\[
+\begin{array}{c|ccccc}
+ n&h&c&P_1&P_2&P_3\\\hline
+4&1/\sqrt5&.343&.2632&.3910&.4497\\
+3&.22&.3742&.14357&.19491&.21718
+\end{array}\qquad
+\begin{array}{c|cc}
+ n&t_1&t_2\\\hline4&.3285&.1092\\3&.17471&.0524
+\end{array}
+\]
+\[
+\begin{array}{c|cccc}
+ n&R_-&R_+&R_2&R_3\\\hline
+4&.6588&1.0778&.2006&.0504\\
+3&.6797&1.2019&.12331&.03007
+\end{array}
+\]
+Use $m=n-1$ and \eqref{eq:profile} with outer constant $C$. To leave
+an affine core of radius $t>0$, exhaust $(\log\sin t,\log\sin R)$ by
+the cutoff plateaus, supporting the cutoffs inside that interval. Then
+$H_j$ is constant up to $t$, $u_j=H_j+k_j\cos r$ there. On $[t,R]$
+the integral loss tends uniformly to zero, hence $H_j\to C(\sin R/\sin r)^m$,
+$u_j/\cos r\to CJ_m$ uniformly. Profiles are linear in $C$.
+
+Start with $x+c$, adding $(u_j-c)/2$ in each cap of the first pair
+$R_-,R_+$ about every $p_i(P_1)$, leaving core $t_1$. On its core
+the result has form $W\cdot y+C$. About $p_i(P_2)$ replace $C$ by
+the profile with radius $R_2$, core $t_2$. In the resulting affine
+core do the same about $p_i(P_3)$ with radius $R_3$ and unrestricted
+small inner cutoff. The strict containments follow from
+$P_2-P_1+R_2<t_1<R_-$ and $P_3-P_2+R_3<t_2<R_2$. Each replacement
+decreases $D$, so $D\le x+c$.
+
+For the first-layer centers let $b=\sin P_1$, $g_0=b^2-\cos^2 P_1/n$,
+$d_0=\arccos g_0$. The inequalities
+$g_0<\cos(R_-+R_+)$ and $\sqrt{(1+2g_0)/3}<\cos R_+$ exclude a
+small cap meeting another row and exclude triple overlap by testing
+the centroid of three centers. Both poles lie outside by $b<\cos R_+$.
+Outside the small caps let $p_i$ be the $l\le2$ active centers.
+Writing $\widehat u_i$ for the large profile as a function of
+$s_i=p_i\cdot y$, set $k_i=\widehat u_i'\le0$, $H_i=\widehat u_i-s_i k_i$,
+\[
+ W=z+\tfrac12\sum k_i p_i,\qquad H=(1-l/2)c+\tfrac12\sum H_i .
+\]
+Then $D=W\cdot y+H$, $\nabla D=\operatorname{pr}_{y^\perp}W$ and
+$K_D\le HI$ has positive hyperplane traces by convex combination of the
+constant and radial tensors. Projection perpendicular to two centers
+(complete the pair if necessary) gives
+$|W|\ge\rho=(1-2b^2/(1+g_0))^{1/2}$. Moreover
+$H\le H_o=c[1+(\sin R_+/\sin R_-)^m]/2$. For two active centers
+$r_1+r_2\ge d_0$. The decreasing convex function $(\sin r)^{-m}$ has
+maximal sum, after decreasing radii to sum $d_0$, at the endpoints
+$d_0-R_+,R_+$, where $d_0-R_+>R_-$. This gives the bound, also
+immediate for at most one center. Here $\rho>H_o$ and
+$\rho\cos R_+>b$, so $S_D-2DH=|W|^2-H^2>0$. At a nonnegative critical
+point $W=|W|y$. Taking its product with $\sum p_i$ gives a contradiction
+if $l>0$, since the product is at most $lb$ by $k_i\le0$ and
+$1+(l-1)g_0>0$, and at least $l|W|\cos R_+$.
+
+For a single meridian in one layer, write the entering affine coefficient
+$W=w_z z+w_\omega\omega_i$. At its center of latitude $P$, set
+$B=w_z\sin P+w_\omega\cos P$, $a_B=w_z\cos P-w_\omega\sin P>0$.
+Average over the radius list in this layer and set
+\[
+ U(r)=C\langle J_m(r;R)\rangle,\qquad \alpha=C\langle\sin^m R\rangle,
+ \qquad G_*(r)=a_B\tan r-B-U(r).
+\]
+On $[t,\min R]$ its minimum is at $\sin r_*=(\alpha/a_B)^{1/(m-1)}$
+because $G_*'=\sec^2r(a_B-\alpha/\sin^{m-1}r)$. Below we check the
+minimum is interior and positive and $\cos(\min R)>B/|W|$.
+Thus \eqref{eq:radidentity}, with $u_j$ averaged if needed, gives the
+plane inequalities and the same meridian derivative test excludes all
+nonnegative critical points. Uniform convergence on the annulus suffices
+in the first two layers. In layer three choose $r_0$ small enough that
+$B+U(r_0)<-2$ and $a_B\tan r_0<1$. Monotonicity of $u_j/\cos r$
+makes the inner core strictly negative and convergence treats the rest.
+An affine core updates the coefficients by
+\begin{equation}\label{eq:nest}
+ C'=\alpha/\sin^m t,\quad k=U(t)-C'/\cos t,\qquad W'=W+kp_i(P).
+\end{equation}
+Actual core coefficients converge to these values, so strict tests survive
+simultaneous smoothing in the three layers. In the part of either core
+outside the next cap $K_D=C'I$ and $|W'|^2-C'^2>0$. Its possible positive
+critical direction $W'/|W'|$ is outside the core since $B+k<0$.
+
+For reproducibility the following enclosures give the outer-cap data and
+the minima and core tests. Entries are within $10^{-5}$ of the quoted
+values.
+\[
+\begin{array}{c|rrrr}
+n&g_0&\cos(R_-+R_+)&\sqrt{(1+2g_0)/3}&\cos R_+\\\hline
+4&-.165388&-.165045&.472308&.473268\\
+3&-.306039&-.305824&.359594&.360586
+\end{array}
+\]
+The corresponding outer margins are
+\[
+\begin{array}{c|rrr}
+ n&H_o&\rho&\rho\cos R_+-b\\\hline
+ 4&.682545&.915311&.173015\\
+ 3&.599092&.970053&.206710
+\end{array}
+\]
+The entering pairs $(C,B)$ in the three layers are
+\[
+\begin{array}{c|rr|rr|rr}
+ n&C&B&C&B&C&B\\\hline
+ 4&.343&.260172&4.662893&-4.466973&28.498431&-28.396427\\
+ 3&.3742&.143077&7.833833&-7.735546&43.201969&-43.163781
+\end{array}
+\]
+Write $\delta_R=\cos(\min R)-B/|W|$, $D_c=|W'|^2-C'^2$.
+\[
+\begin{array}{cc|rrrrrr}
+n&\text{layer}&a_B&\sin r_*&G_*(r_*)&\delta_R&D_c&B+k\\\hline
+4&1&.965562&.402700&.007263&.530556&.606055&-4.627777\\
+ &2&1.547509&.154395&.006867&1.924852&4.558197&-28.536363\\
+ &3&3.218966&.033645&.006190&1.992366&&\\
+3&1&.989712&.239154&.004857&.634684&.397696&-7.796609\\
+ &2&1.388510&.085353&.004732&1.976676&2.225639&-43.205414\\
+ &3&2.350270&.016616&.004507&1.998069&&
+\end{array}
+\]
+To compute, start at $(W,C)=(z,c)$ and update from the input radii by
+\eqref{eq:nest}, using $s=\sin r$, $b_r=\cos r$, $S=\sin R$, $L=\cos R$:
+\begin{align*}
+ J_3&=L(1+2S^2)+S^3(s/b_r-b_r/s),\\
+ J_2&=1/L+S^2[\mathcal Q(S,L)-\mathcal Q(s,b_r)],\quad
+ \mathcal Q(s,b_r)=\log((1+b_r)/s)-1/b_r .
+\end{align*}
+In layer three evaluate the endpoint with $e_h=\sqrt{1-h^2}$,
+$s=h\cos P-e_h\sin P$, $b_r=h\sin P+e_h\cos P$.
+The value $w_z h+w_\omega e_h+b_rU(r)$ is in $(-.00600,-.00598)$
+in dimension four, $(-.00444,-.00442)$ in dimension three, with $s$
+in $(.01394,.01396)$ and $(.00463,.00464)$ respectively. These lie
+inside the last cap. All entries can be obtained by endpoint interval
+arithmetic outward to multiples of $10^{-38}$, using integer square roots
+on the $10^{-76}$ grid. Evaluate sine and cosine by Taylor polynomials of
+degree 54 on $[0,2]$ with remainder bounded by $2^{55}/55!<10^{-50}$.
+For $X=2^j v$, $1\le v<2$, use $j\log2+\log v$ and the sum
+$2\sum_{l=0}^{38}u^{2l+1}/(2l+1)$ at $u=1/3,(v-1)/(v+1)$,
+with remainder bounded by $2(1/3)^{79}/[79(1-1/9)]$.
+Use the input rationals throughout the recursion.
+
+This exhausts the sphere. The north pole is the unique nonnegative critical
+point, giving the disk by the regular level flow. The meridian from
+$-\arcsin c$ to $\arcsin h$ lies in the small first cap, by
+$c<\sin(R_--P_1)$ and $\sin P_1<h<\sin(P_1+R_-)$. There all centers of
+active corrections lie in the meridian plane and reflection makes the
+gradient tangent along it. The southern endpoint has $D\le0$, the northern
+one $D<0$. A nonnegative interior maximum would be a critical point,
+so the whole segment satisfies $D\le0$. Together with $D\le x+c$ this
+places the stated union in $\{D\le0\}$. Lemma~\ref{lem:disk} and
+Theorem~\ref{thm:diskfinite} give \textup{(i)}.
+
+For \textup{(ii)} use $m=2$ and take the meridians used by the given
+finite set. The bound on horizontal inner products makes the open caps
+of radius $R$ at height $B$ disjoint. Set
+$a_B=\sqrt{1-B^2}$, $\alpha=c\sin^2 R$.
+At $r_*=\arcsin(\alpha/a_B)$ the minimum of
+$a_B\tan r-B-cJ_2$ exceeds $.0019$. At
+$r_p=\arcsin(39/200)-\arcsin B$ the value of
+$-a_B\tan r_p-B-cJ_2(r_p)$ exceeds $.0017$. Both bounds follow from
+the displayed primitive and the rational logarithm bounds above,
+using angle differences via sine and cosine. Monotonicity of $\tan r,J_2$
+handles the north segment, $V_*<a_B$ handles the south segment, and
+$\arcsin B+\arcsin c<R$. The smoothed profiles satisfy $u_j\le c$, so
+$D\le x+c$ on the southern cap. Lemma~\ref{lem:disk} and
+Theorem~\ref{thm:diskfinite} give \textup{(ii)}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nonacute}]
+The separated cap argument leaves only the five orthogonal pairs in $S^4$.
+Take $z=(\sum_{i=1}^5e_i)/\sqrt5$. The positive endpoints have height
+$1/\sqrt5$ and unit horizontal directions of mutual product $-1/4$.
+The negative endpoints lie below $-.343$. Thus the four-dimensional
+case of Proposition~\ref{prop:meridians}\textup{(i)} completes the proof.
+\end{proof}
+
+\section{The five vertices in dimension three}\label{sec:simplex}
+Fix $z\in S^3$, and in $z^\perp$ take the four unit tetrahedral directions
+$\omega_i$ of mutual product $-1/3$. As above $p_i(P)=\sin P\,z+\cos P\,\omega_i$,
+$x=z\cdot y$. Put $F_c(s)=c+s\log((c-s)/c)$,
+$(P_1,P_2)=(.16,.236)$, $(w_1,w_2)=(.101635,.027293)$,
+$c=1.0002$, $c_s=1.025$, $w_s=.091841$, $a_0=-.020226$, $k_0=-.068565$.
+Use the nine centers $(p,w,c_p)$ consisting of the eight ring points
+$(p_i(P_l),w_l,c)$ and $(-z,w_s,c_s)$. Our smooth function is
+\begin{equation}\label{eq:simpD}
+ D=x+a_0 x^2+k_0+\sum wF_{c_p}(p\cdot y).
+\end{equation}
+Write $s=p\cdot y$, $m_p=p-sy$, $v=z-xy$. We have
+$F'_c=\log((c-s)/c)-s/(c-s)$,
+$-F''_c=B_c(s)=(2c-s)/(c-s)^2$, and $F'''_c=-(3c-s)/(c-s)^3<0$.
+Consequently
+\begin{align*}
+ \nabla D&=(1+2a_0x)v+\sum wF'_{c_p}m_p,\qquad K_D=HI-J,\\
+ H&=k_0-a_0x^2+\sum w(c_p+s^2/(c_p-s)),\\
+ J&=-2a_0 v\otimes v+\sum w B_{c_p}m_p\otimes m_p .
+\end{align*}
+Here $J\ge0$. Let $L=2H-\tr J$. The identity
+$2(c+s^2/(c-s))-(1-s^2)B_c=-3s+(c^2-1)B_c$ gives
+\[
+ L=-3(4w_1\sin P_1+4w_2\sin P_2-w_s)x+
+   2k_0+2a_0(1-2x^2)+\sum w(c_p^2-1)B_{c_p}.
+\]
+For a unit normal $e$ the plane trace is $L+J(e,e)$, while the full
+trace is $H+L$. Thus the complete tests are
+\begin{align}
+ LI+J&\succ0 &&\text{everywhere},\label{eq:simptrace}\\
+ [S_D+D(H-L/2)]I-\tfrac32 DJ&\succ0,\qquad
+ 3S_D-D(H+L)>0 &&\text{on }D\ge0.\label{eq:simpcomp}
+\end{align}
+Indeed these are \eqref{eq:disk} for a plane with arbitrary normal and,
+after multiplying by $3/2$, for the full tangent space.
+
+\subsection{Axes and topology of the positive region}
+Off the poles write $y=xz+b\xi$, $b=\sqrt{1-x^2}$, $\xi$ horizontal
+and unit. The four $u_i=\xi\cdot\omega_i$ satisfy
+$\sum u_i=0$, $\sum u_i^2=4/3$ and parametrize the whole resulting
+two-sphere by the tetrahedral second moment $\sum\omega_i\otimes\omega_i=4I/3$.
+The varying part at fixed height is $\sum_i f(u_i)$ where
+$f(u)=\sum_l w_lF_c(x\sin P_l+bu\cos P_l)$ has $f'''<0$.
+At a critical point the independent constraints give
+$f'(u_i)=\lambda+\mu u_i$. Strict concavity allows at most two distinct
+values. Their multiplicities and the two moment constraints leave only
+\begin{equation}\label{eq:axes}
+ (1,-1/3,-1/3,-1/3),\quad(-1,1/3,1/3,1/3),\quad
+ (1,1,-1,-1)/\sqrt3
+\end{equation}
+up to permutation. Along each such meridian differentiate in northward
+latitude $\theta$, $x=\sin\theta$, $b=\cos\theta$. Here $\ddot s=-s$,
+$\dot s=b\sin P_l-xu_i\cos P_l$ or $-b$ for the south center. Hence
+\[
+ \dot D=(1+2a_0x)b+\sum wF'\dot s,\quad
+ \ddot D=-x+2a_0(b^2-x^2)+\sum w(F''\dot s^2-sF').
+\]
+The supplement \nolinkurl{axis_certificate.py} evaluates these expressions
+on both closed charts $0\le t\le1$, $x=\pm(1-t^2)/(1+t^2)$,
+$b=2t/(1+t^2)$. Start with sixteenths and bisect any undecided interval.
+In the northern $t\le1/16$ require $\ddot D<0$. Else require $D<0$ or
+$\dot D>0$. The terminal interval counts in order \eqref{eq:axes} are
+$(130,16,16)$ in the south and $(96,16,16)$ in the north. Endpoint tests give
+\begin{equation}\label{eq:vertices}
+ D(-z)<-.83,\qquad D(z)>1.44,\qquad D((z+\sqrt{15}\,\omega_i)/4)<-.005 .
+\end{equation}
+The implementation asserts failure at an unresolved axis interval of
+depth 20 and also checks $D>.66$ at height $1/2$ on each of the three
+axes. The arithmetic rounds outward on the $10^{-24}$ grid. Enclose sine and
+cosine at the input angles by Taylor polynomials of degrees 25 and 24
+expanded by one grid unit. Reduce logarithms by powers of two to $[1,2]$,
+and use the series in $(v-1)/(v+1)$ through denominator 51, whose tail is
+at most $2(1/3)^{53}/[53(1-1/9)]<10^{-24}$. Integer square roots enclose
+radicals. At the north pole the symmetry forces zero gradient and scalar
+Hessian by the tetrahedral second moment, and the meridian second derivative
+is negative there. Concavity on the adjoining interval gives $\dot D>0$
+up to the pole from below. Thus \eqref{eq:axes} and the interval tests
+exclude every other nonnegative critical point, including on $D=0$.
+The normalized gradient flow extends the Morse disk down to the regular
+zero level.
+
+\subsection{The plane certificate}
+We specify the reduction and the enclosure tests in
+\nolinkurl{plane_certificate.cpp}. Write $t=\tan(\theta/2)\in[-1,1]$,
+$h=1+t^2$, $x=2t/h$, $b=(1-t^2)/h$. Choose the horizontal directions
+\[
+ (0,0,1),\quad (2\sqrt2/3,0,-1/3),\quad
+ (-\sqrt2/3,\pm\sqrt6/3,-1/3).
+\]
+Order $\xi\cdot\omega_i$ decreasingly by symmetry. With
+$r=u^2+v_0^2$, $\xi=(2u,2v_0,1-r)/(1+r)$ the closed chamber is exactly
+$v_0\ge0$, $v_0\le\sqrt3 u$, $r+\sqrt2 u\le1$. It lies in $[0,1]^2$,
+and the missing stereographic point has first product $-1$, outside
+the chamber. Latitude poles are included. An orthonormal tangent basis is
+$(b,-x\xi),(0,E_1),(0,E_2)$, with $E_j=e_j-\xi_j(u,v_0,1)$ in the
+horizontal frame. Dot products give $E_j\perp\xi$, $E_i\cdot E_j=\delta_{ij}$,
+including at the latitude endpoints. Put $d=\xi\cdot\omega$. The components
+of $m_p$ for a ring center are
+\[
+ b\sin P-xd\cos P,\quad
+ \cos P[\omega_j-\xi_j(\omega_3+u\omega_1+v_0\omega_2)]\quad(j=1,2).
+\]
+For the south center they are $(-b,0,0)$. Intersect the direct enclosure
+$s=x\sin P+bd\cos P$ with the one from
+\[
+ 1-s=\frac{2(t-\tan(P/2))^2}{h(1+\tan^2(P/2))}+b\cos P(1-d).
+\]
+For the first direction $1-d=2r/(1+r)$, and $|s|,|d|\le1$.
+
+On each box evaluate $D,\nabla D,H,J,L$ by interval arithmetic.
+First certify \eqref{eq:simptrace} by one of three sufficient tests.
+Use $\inf L>0$, or prove positive definiteness of the ambient matrix
+\[
+ (\inf L)I_4-2a_0 z\otimes z+\sum w\min(4,\inf B_{c_p})\,p\otimes p ,
+\]
+or test the leading principal minors of $LI+J$ directly. The ambient
+matrix restricts on $y^\perp$ to a lower bound by positivity of the
+discarded rank-one terms. Eliminate successively with strictly positive
+interval pivots. Only after this global trace check may $\sup D<0$ terminate
+the box. Otherwise intersect with $D\ge0$, enclose $S_D$, and test the scalar
+in \eqref{eq:simpcomp} and the leading principal minors of its matrix.
+If a test is undecided, bisect the longest edge, breaking ties in order
+$t,u,v_0$. Only boxes strictly excluded by a chamber inequality may be
+discarded without these tests.
+
+For partition 19, numbered from zero, a second bound reduces cancellation.
+Write $W=(1+2a_0x)z+\sum wF' p$; then $D=H+W\cdot y$,
+$\nabla D=\operatorname{pr}_{y^\perp}W$. The plane matrix becomes
+\[
+ (|W|^2-H^2+DL)I+\tfrac32D[(\tr J)I-J].
+\]
+With $*$ denoting the $\omega_1$ component, subtract
+$(H+W_*)(H-W_*)$ from the sum of squares of the other three components,
+using
+\[
+ H\pm W_*=k_0-a_0x^2+\sum w\left[c_p\pm p_*\log((c_p-s)/c_p)
+                         +s(s\mp p_*)/(c_p-s)\right].
+\]
+For the first direction $s-p_*=x\sin P+\cos P[-2t^2/h-2br/(1+r)]$.
+In the complementary matrix keep the full $-2a_0$ term and replace
+each $B_{c_p}$ by $\min(550,\inf B_{c_p})$. The discarded multiples
+of $|m_p|^2I-m_p\otimes m_p$ are nonnegative and $D\ge0$. Positivity
+of this lower matrix suffices when the direct test is undecided.
+
+Use IEEE binary64 in round-to-nearest mode. Disable reassociation and fused multiply-add. Each elementary arithmetic endpoint $d$ is padded
+by $\pm10^{-15}(1+|d|)$, exceeding the operation and padding rounding
+errors (unit roundoff $2^{-53}$). A square crossing zero uses lower bound
+zero. The exact denominators $c_p-s\ge.0002$ are bounded away from zero
+also by intersecting the computed enclosure with $c_p-1$ as a lower bound.
+The explicit coordinate and minor computations are within finite range.
+For ambient elimination $\inf L\le0$ and the clipped coefficients give
+initial entries bounded by 32 (using the formula for $L$ for its lower
+bound). A positive lower pivot exceeds $2^{-104}$: in a padded lower
+endpoint less than one and positive, the two subtracted floating numbers
+are at least $2^{-51}$, with positive difference at least $2^{-103}$.
+Three Schur steps then bound entries by $2^{117},2^{342},2^{792}$
+successively. The last pivot only needs its sign. Square the supplied
+endpoints for $\sqrt2,\sqrt3$; sine and cosine series through degrees
+15 and 14 give
+\[
+\begin{aligned}
+ .080171104708071&<\tan(.08)<.080171104708074,\\
+ .118550744966005&<\tan(.118)<.118550744966009
+\end{aligned}
+\]
+with margin for conversion to binary64. For log endpoints decompose
+exactly as $2^e m$, $1\le m<2$, put $u_0=(m-1)/(m+1)$, and use Horner's
+rule through degree 15 in $u_0^2$ for the odd series. The truncation error
+is below $2(1/3)^{33}/[33(1-1/9)]$. The subtraction $m-1$ is exact,
+the relative errors in $u_0$ and $u_0^2$ are below $3$ and $8$ units
+of roundoff respectively (zero is exact). All terms are nonnegative,
+and accumulating the 15 powers and at most 35 other roundings bounds
+relative error by
+$(1+8\cdot2^{-53})^{15}(1+4\cdot2^{-53})^{36}-1<4\cdot10^{-14}$.
+The reduced sum is less than one. The constant for $\log2$ is accurate
+to $2\cdot10^{-16}$ by the longer rational series. Adding $e\log2$,
+truncation and all rounding costs are enclosed by $2\cdot10^{-13}(1+|e|)$.
+
+The 32 root boxes are $[-1+j/16,-1+(j+1)/16]\times[0,1]^2$ for
+$j=0,\ldots,31$. Both children include the dyadic midpoint. Thus each
+successful tree covers its entire closed chamber portion, including
+$D=0$, while an undecided box at depth 67 aborts. In the recorded
+computation 178,333,358 boxes were visited, with 89,166,695 leaves.
+Splits due to trace, plane and full-space tests numbered 10,811,
+89,155,015 and 837 respectively. Maximum split depth was 34.
+Partition 19 used 38,713,033 visits and 19,356,517 leaves. With only
+direct tests it took 384,091,217 visits there, giving 523,711,542 visits,
+261,855,787 leaves and maximum split depth 41 for that alternative
+full covering. To reproduce, compile as C++17 with \texttt{-O3}
+and \texttt{-ffp-contract=off}, without fast math, and run with arguments
+$j$ and 32, adding \texttt{-DUSE\_FACTORED\_BOUND} at compilation for
+the first version of partition 19. The supplement
+\nolinkurl{replay_certificate.py} checks the source hashes and rounding
+mode, builds both versions, and checks every partition and the totals
+against the archived replay.
+
+\begin{theorem}\label{thm:simp}
+For $D$ in \eqref{eq:simpD}, every nonempty finite subset of
+$\{D\le0\}$ has mapping and fixed-source rigidity. This region contains
+the south pole $-z$ and the four points $h_i z+\sqrt{1-h_i^2}\,\omega_i$
+for independently chosen $0<h_i\le1/4$. It also contains the five open
+balls of radius $1/7000$ centered at the vertices of the regular simplex
+with south vertex $-z$ and remaining vertices $(z+\sqrt{15}\,\omega_i)/4$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:disk} and Theorem~\ref{thm:diskfinite} to the
+certified function.
+With south vertex $-z$ the other regular vertices have height $1/4$;
+their normalized horizontal products are $(-1/4-1/16)/(15/16)=-1/3$.
+The meridian arcs from the south pole up to these points are negative:
+their endpoints satisfy \eqref{eq:vertices}, and any nonnegative interior
+maximum would violate the axis derivative test. Finally
+$(c-s)^2-(c^2-1)(1-s^2)=(cs-1)^2$ gives
+$|F'_c|\sqrt{1-s^2}\le|\log((c-s)/c)|+1/\sqrt{c^2-1}$.
+The two summands are below $9,50$ for a ring and $4,5$ in the south.
+Thus $|dD|\le1+2|a_0|+4(w_1+w_2)59+9w_s<33$.
+Since $33/7000<.005$, the five balls are in the strict negative set.
+\end{proof}
+
+\section{Counterexamples and empty balls}\label{sec:counter}
+We first construct quantitative counterexamples for dense finite deletions,
+then localize the construction to prescribe an empty ball. The degree and
+isotopy consequences use the same metrics. Finally we compare configurations
+with equal covering radius and bound the possible scalar curvature.
+
+\subsection{A quantitative construction and its localization}
+\begin{theorem}\label{thm:net}
+For every $n\ge3$ there are explicit $s_n,c(n)>0$ such that for every
+$0<s\le s_n$ and nonempty finite $A$ with $d(A)\le s$, there is a smooth
+metric on $Y_A$ with $g\ge4q$ and $R_g\ge c(n)s^{-2}>R_n$.
+\end{theorem}
+\begin{proof}
+Let $E(t)=\exp(-1/t)$ for $t>0$ and zero otherwise,
+$H(t)=E(t)/(E(t)+E(1-t))$, $\psi(t)=1-H(t-2)$ and
+$\chi(t)=1-H(8t-2)$. Assume $s\le1/16$. A maximal $s$-separated
+subset $P\subset A$ satisfies $d(P)\le2s$. Delete the closed balls of
+radius $a=s/8$ about $P$, leaving the open $\Omega$. At most
+$J_n=2^{n-1}7^n$ centers lie within $3s$ of any point, by packing disjoint
+$s/2$-balls in a $7s/2$-ball and using $t/2\le\sin t\le t$ up to one.
+On $a<r<3s$ put
+\[
+ D_s(r)=\frac{\int_r^{3s}\psi(t/s)\sin^{n-1}t\,dt}{s^2\sin^{n-1}r},
+ \qquad F_s(r)=-\int_r^{3s}D_s(t)\,dt .
+\]
+Extend $F_s$ by zero farther out. It is smooth at the join and constant
+near the cut locus. Radial differentiation gives $-\Delta F_s=\psi(r/s)s^{-2}$.
+Since $D_s\le3^n16^{n-1}/(ns)$, each profile is between $-M_n$ and
+zero, $M_n=3^{n+1}16^{n-1}/n$. Summing the profiles of all centers
+gives $-J_nM_n\le V\le0$ and $-\Delta V\ge s^{-2}$, as at least one
+distance is at most $2s$.
+
+On disjoint annuli $a<r<3s/8$ change radius to $r-a\chi(r/s)$ and
+keep angles, extending by identity elsewhere. This orientation-preserving
+diffeomorphism $b:\Omega\to S^n\setminus P$ has radial singular value in
+$[1,K]$, $K=1+\|\chi'\|_\infty/8$, and angular singular values at most
+one since the radius decreases below $\pi/2$. Put
+\[
+\begin{gathered}
+ U=(2K)^{(n-2)/2},\quad B_n=U+J_nM_n,\quad u=B_n+V,\\
+ p_n=(n+2)/(n-2),\qquad A_n=4(n-1)/(n-2).
+\end{gathered}
+\]
+Thus $U\le u\le B_n$ and on the model domain
+$\gamma=u^{4/(n-2)}q\ge4K^2q\ge4b^*q$.
+The conformal scalar formula gives
+$R_\gamma=u^{-p_n}(-A_n\Delta u+R_n u)\ge A_n B_n^{-p_n}s^{-2}$.
+Take $c(n)=A_n B_n^{-p_n}$, $s_n=\min(1/16,\frac12\sqrt{c(n)/R_n})$.
+Push \emph{both sides} of the length comparison forward by $b$ and
+restrict to $Y_A$. This gives the stated global comparison with the
+round metric in the original puncture positions.
+\end{proof}
+Near each selected point the new radius is $R=r-a$. The end metric is
+$(u\circ b^{-1})^{4/(n-2)}(dR^2+\sin^2(R+a)\sigma_{n-1})$.
+Radial lengths are finite, while the angular coefficient relative to $q$
+diverges. The eigenvalue ratio in the point compactification is unbounded.
+The other deletions were smooth metric points. The identity is proper
+of degree one, and the connected finite-punctured sphere inherits its
+spin structure. Thus both rigidity properties fail. A rigid finite set
+must leave an empty open ball of radius greater than $s_n$.
+
+An explicit net for $s=s_n$ is formed by the normalized nonzero integer
+vectors of sup norm at most $m=\lceil4\pi\sqrt{n+1}/s\rceil$.
+Rounding $my$ for a unit $y$ gives normalized chordal error at most
+$\sqrt{n+1}/m$, with round distance at most $\pi/2$ times this.
+One may start the separated subset with all signed coordinate axes and
+then proceed in lexicographic order. The full integer net is antipodally
+symmetric and spans $\R^{n+1}$. Any larger prescribed cardinality is realized by
+adding points and restricting the metric.
+
+The next construction requires density only outside a prescribed compact
+region. Its strict margins need not have the explicit size in
+Theorem~\ref{thm:net}; in return, it permits any prescribed covering radius
+below $\pi/2$.
+
+\begin{theorem}\label{thm:localnet}
+Let $K\subset S^n$ be compact, $E=S^n\setminus\operatorname{int}K$
+nonempty, and $H>0$ smooth on $S^n$ with $(-\Delta-n)H>0$ on $K$.
+There is $s_*>0$ such that every nonempty finite $A$ with
+$\sup_E\dist(\cdot,A)\le s\le s_*$ admits a smooth metric on $Y_A$ with
+$g\ge\ell^2 q$ and $R_g\ge R_n+\sigma$ for some $\ell>1,\sigma>0$.
+For every $0<R<\pi/2$ there is such a counterexample with $d(A)=R$.
+\end{theorem}
+\begin{proof}
+Put $\lambda=n(n-2)/4$ and $\mathscr S(u)=-\Delta u-\lambda(u^{p_n}-u)$.
+Then $R_{u^{4/(n-2)}q}-R_n=A_n u^{-p_n}\mathscr S(u)$.
+For small $\alpha>0$, $u_0=1+\alpha H$ has $\mathscr S(u_0)\ge c_0>0$
+on $K$ by $\lambda(p_n-1)=n$. Choose $D_0>1+\max_E|\mathscr S(u_0)|$.
+Take a maximal $s$-separated $P\subset A$ and delete closed balls of
+radius $\kappa s$, $0<\kappa<1/8$. Use the profiles $s^2F_s$ in the
+preceding proof, defined by the same integrals all the way to $\kappa s$.
+Their sum $V_s$ has $-\Delta V_s\ge0$ everywhere and at least one on
+$E\cap\Omega$ because $\dist(y,P)\le2s$ on $E$.
+The radial derivatives are at most
+$3^n2^{n-1}\kappa^{1-n}s/n$ by the same sine bound. Overlap control yields
+$-C'_n\kappa^{1-n}s^2\le V_s\le0$, $C'_n=3^{n+1}2^{n-1}J_n/n$.
+Use $b$ with radius $r-\kappa s\chi(r/s)$, now Lipschitz with
+$L=1+\kappa\|\chi'\|_\infty$.
+
+First decrease $\kappa$ to make $L<(1+\alpha\min H/2)^{2/(n-2)}$, then
+choose $s_*\le1/16$ with $D_0 C'_n\kappa^{1-n}s_*^2\le\alpha\min H/2$.
+The corrected $u=u_0+D_0V_s$ lies between $1+\alpha\min H/2$ and $u_0$.
+Monotonicity of $t^{p_n}-t$ for $t\ge1$ implies
+$\mathscr S(u)\ge\mathscr S(u_0)-D_0\Delta V_s\ge\min(c_0,1)$.
+After pushing forward and restricting we can take
+$\ell=(1+\alpha\min H/2)^{2/(n-2)}/L$ and
+$\sigma=A_n(\max u_0)^{-p_n}\min(c_0,1)$. These are existence margins.
+
+For $K=\overline B(z,R)$ use $H=z\cdot y-c$ near $K$,
+$0<c<\cos R$, continued by blending to a positive constant. Then
+$(-\Delta-n)H=nc$ there. Place marks on $\partial K$ whose meridian
+directions form a finite $\pi/3$-net. Extend to a maximal $s$-separated
+set $A$ in $E$ for positive $s$ below their separation, $R$, and $s_*$. One may complete
+the set by scanning a countable dense sequence in the closed exterior,
+including a dense sequence on its boundary. Packing bounds the number
+of acceptances and density gives the closed $s$-cover. The exterior
+is $s$-covered. At polar radius $0<r\le R$ a boundary mark has distance
+cosine at least $\cos r\cos R+\frac12\sin r\sin R\ge\cos R$, since
+$\cot R\tan(r/2)\le\cos R/(1+\cos R)<1/2$. The center has exact distance
+$R$. This gives the asserted covering radius.
+\end{proof}
+A compact subset of a smooth connected domain of first Dirichlet eigenvalue
+$>n$ also qualifies, by cutting off its positive first eigenfunction to a
+positive constant outside the compact set. On a closed hemisphere an $H$
+as above cannot exist: integration against the positive interior height
+$x$ yields $\int x(-\Delta-n)H=\int_{\partial}H\partial_\nu x<0$.
+
+\subsection{Degree and isotopy}
+\begin{corollary}\label{cor:degree}
+For every $n\ge3$ and each nonzero integer $d$ there is a finite-punctured
+target admitting a degree $d$ comparison map with strict length and scalar
+bounds. Any closed set containing a net of Theorem~\ref{thm:net} also
+gives a strict identity counterexample if its complement is nonempty
+and connected. In $n\ge4$ every ambient isotopy class of a nonempty
+positive-dimensional smooth closed embedded submanifold of codimension
+at least three has such a representative, as does every such finite
+Lipschitz embedded complex with a positive-dimensional simplex.
+\end{corollary}
+\begin{proof}
+For $d>0$ use $F_d(z,x)=(z^d,x)/\sqrt{|z|^{2d}+|x|^2}$ in
+$\mathbb C\oplus\R^{n-1}$. This smooth open map has finite fibers:
+with $z=\sin t\,e^{i\theta}$, $x=\cos t\,\xi$, it multiplies $\theta$
+by $d$ and sends $\tan t$ to $\sin^dt/\cos t$ increasingly onto
+$(0,\infty)$. At $z=0$ it is open by radial complex stretching and
+multiplication of the angle, and at $x=0$ by angle multiplication and
+increasing real radial stretching. Regular interior fibers count $d$
+positive points. Set $L=\max(1,\sup\|dF_d\|)$ and choose $s\le s_n$
+with $c(n)/(L^2s^2)>R_n$. Cover the source by finitely many $s/3$-balls.
+Each image contains a ball of positive radius. A finite target net $A$
+finer than the smallest such radius meets each image. Its finite preimage
+has covering radius at most $2s/3$. Multiply the metric supplied for
+this preimage by $L^2$ to get $\widetilde g\ge4L^2 q\ge4F_d^*q$ with
+$R_{\widetilde g}>R_n$. Restriction off the preimage is proper by compactness
+on the whole sphere and the degree is unchanged by regular count.
+Reverse source orientation for negative degree. The target may depend on $d$.
+
+For the inclusion assertion restrict the metric. To obtain an isotopic
+representative, mark as many distinct points of the embedded set as there
+are net points, disjoint from the net. Move them successively to the net
+points by flows in tubes of embedded arcs avoiding the remaining marks,
+destinations and fixed points. This moves the deletion set into position
+to restrict the original counterexample metric. Complement connectedness
+follows from path transversality in the smooth case and from the
+measure-zero ray argument of Theorem~\ref{thm:convex} in the Lipschitz case.
+\end{proof}
+In particular the great $S^2$ of Theorem~\ref{thm:equator} in $S^5$
+has a smoothly isotopic nonrigid position.
+
+\subsection{Covering radius and scalar bounds}
+\begin{corollary}\label{cor:sameradius}
+In each fixed $n\ge3$ both rigidity properties can hold or both can fail
+at exactly the same covering radius, for radii approaching $\pi/2$
+from below.
+\end{corollary}
+\begin{proof}
+Set $v=\sum_{i=1}^n e_i/\sqrt n$ and
+$A_t=\{\pm e_i:1\le i\le n\}\cup\{\pm(\cos t\,v+\sin t\, e_{n+1})\}$.
+For $0<t<\min(1/4,\beta(1/2))$ the separation exceeds $1/2$ and the
+band condition holds. The matrix $T$ of positive representatives as rows
+satisfies $\cos d(A_t)=1/\max_{\|s\|_\infty\le1}|T^{-1}s|$.
+By convexity the maximum occurs at a sign vertex. The first $n$ entries
+of the inverse image are $s_i$ and the last is
+$(s_{n+1}-\cos t\sum_{i\le n}s_i/\sqrt n)/\sin t$.
+Thus
+\[
+ d(A_t)=\arccos\left[\left(n+(1+\sqrt n\cos t)^2/\sin^2t\right)^{-1/2}\right]
+ \uparrow\pi/2\quad(t\downarrow0).
+\]
+Use Theorem~\ref{thm:localnet} at this very radius for the other configuration.
+\end{proof}
+
+\begin{proposition}\label{prop:empty}
+For a smooth proper nonzero-degree map as in Section~\ref{sec:intro} to a
+finite-punctured sphere, $g\ge\ell^2 f^*q$, $\ell>0$, implies
+\[
+ \ell^2\inf R_g\le R_n\max(1,\pi^2/(4d(A)^2)).
+\]
+\end{proposition}
+\begin{proof}
+Set $g_1=\ell^{-2}g$, so $g_1\ge f^*q$ and $R_{g_1}=\ell^2 R_g$.
+Take an empty ball of radius $r<\min(d(A),\pi/2)$.
+Radially multiply distances by $L=T/r$ onto a cap of radius
+$\pi/2<T<\pi$. This diffeomorphism has radial stretch $L$ and all angular
+stretches strictly smaller away from the center since $\sin t/t$ decreases.
+If $\ell^2\inf R_g\ge L^2 R_n$, compose on a nonzero-degree component
+over the empty ball with the metric $L^2g_1$, of scalar curvature
+$L^{-2}\ell^2 R_g$. Proposition~\ref{prop:cap} forces isometry,
+impossible over a noncentral point by angular contraction if full rank,
+and by degeneracy otherwise. Let $T\downarrow\pi/2$ and
+$r\uparrow\min(d(A),\pi/2)$ to obtain the bound.
+\end{proof}
+In particular $d(A)\ge\pi/2$ rules out a uniform length factor $\ell>1$
+at $R_g\ge R_n$, or a uniform scalar gap when the length factor is one.
+For $C_3=\{\pm e_i:1\le i\le4\}$ the covering radius is $\pi/3$ by
+$\min_{|z|=1}\max_i|z_i|=1/2$. Thus $\ell^2\inf R_g\le27/2$, so
+$\ell\le3/2$ at the scalar threshold six. For the three-dimensional
+simplex the bound is $6\pi^2/(4\arccos(1/4)^2)$ (its centered inscribed
+ball has radius $1/4$ in the ambient Euclidean convex hull).
+If $\mathcal R_{\Rig},\mathcal R_{\MapRig}$ are the suprema of $\inf R_g$
+in the fixed and mapping length comparisons, then for
+$c_*=\min(c(n),R_n s_n^2)$,
+\[
+ \max(R_n,c_*/d(A)^2)\le\mathcal R_{\Rig}(A)\le\mathcal R_{\MapRig}(A)
+ \le R_n\max(1,\pi^2/(4d(A)^2)).
+\]
+The lower bound uses the identity round metric and Theorem~\ref{thm:net}.
+
+\section{Point ends and conditional rigidity}\label{sec:ends}
+\subsection{Conformal extension and weighted cutoff energy}
+\begin{theorem}\label{thm:conf}
+Let $A\subset S^n$ be nonempty and finite, $n\ge3$, and let
+$f:(M^n,g)\to(Y_A,q)$ be a smooth proper map of nonzero degree from a
+connected oriented boundaryless spin manifold. Suppose $g\ge f^*q$ and $R_g\ge R_n$.
+Assume $M=X\setminus Z$ with the restricted spin structure on a closed
+connected spin $X$, and $g=\lambda^2\bar g$ with $\bar g$ a smooth metric
+on $X$ and $\lambda>0$ smooth on $M$. Suppose $f$ extends smoothly to
+$F_X:X\to S^n$, $Z=F_X^{-1}(A)$ has empty interior, and there are
+$\eta_j\in C_c^\infty(M)$, $0\le\eta_j\le1$, eventually one on each
+compact subset, with
+\begin{equation}\label{eq:weightedcap}
+ \int_M\lambda^{-1}|d\eta_j|_{\bar g}^2\vol_{\bar g}\longrightarrow0.
+\end{equation}
+Then $f:(M,g)\to(Y_A,q)$ is a global Riemannian isometry. Finite $Z$
+and $\inf_M\lambda>0$ suffice for the cutoff condition.
+\end{theorem}
+\begin{proof}
+When $Z$ is finite and $\lambda$ is bounded below, cutoffs on disjoint
+$\bar g$-balls of radii $\epsilon,2\epsilon$ about its points have
+gradients $O(\epsilon^{-1})$ and weighted energy
+$O(\epsilon^{n-2})$. They are eventually one on every compact subset
+of $M$, proving the sufficient condition in the statement.
+
+A regular fiber off $A$ computes both $\deg F_X$ and $\deg f$, so these
+degrees coincide. We choose a target bundle with curvature of norm
+at most $1/2$ on every orthonormal pair such that the corresponding
+twisted Dirac operator on $(X,\bar g)$ has a nonzero harmonic section $\phi$.
+
+For even $n$ use $S_X\otimes F_X^*S_{S^n}^*$ with product chirality.
+On a closed even-dimensional spin manifold $X$, the Atiyah--Singer
+formula for the positive spin Dirac operator with smooth Hermitian
+twist $E$ is
+\[
+ \ind D^+_E=\langle\widehat A(TX)\operatorname{ch}(E),[X]\rangle .
+\]
+Apply this to the two pulled-back dual half-spin bundles and subtract,
+as in the sphere calculation of \cite[proof of Proposition 2.4]{BBHW}.
+Their character difference on $S^n$ is
+$\pm\prod_j(e^{x_j/2}-e^{-x_j/2})=\pm e(TS^n)/\widehat A(TS^n)$
+in terms of the formal roots $x_j$. Only the top degree contributes,
+and $\int_{S^n}e(TS^n)=2$. Thus the product-graded index is
+$\pm2\deg F_X$.
+Target spin curvature on a unit plane is a unit Clifford product
+times $1/2$ up to sign, also on the dual.
+
+For odd $n=2k-1$, let $\bar c$ denote Euclidean Clifford multiplication
+on the spinors of $\R^{2k}$ and $\Delta^+_{2k}$ the positive half-spin
+space. On the trivial bundle over $S^{2k-1}$ with fiber $\Delta^+_{2k}$,
+set $U(y)=\bar c(e_{2k})\bar c(y)$ and $\omega=U^{-1}dU$. The maps $U$
+are unitary, and $\omega_y(V)=-\bar c(y)\bar c(V)$ on tangent vectors.
+The unitary connection $d+t\omega$, $0\le t\le1$, has curvature
+$-t(1-t)\omega\wedge\omega$ by the Maurer--Cartan identity.
+On an orthonormal pair $V,W$ this equals
+$-2t(1-t)\bar c(V)\bar c(W)$, of norm at most $1/2$
+\cite[\S2.3, (2.4)--(2.7)]{LSW}.
+
+Li--Su--Wang compute the spectral flow of the spin Dirac path with these
+pulled-back connections as the negative of the degree when its endpoints
+are invertible \cite[Proposition 3.3, (3.4)]{LSW}. In their pairing with
+$\widehat A(TX)$ the lower odd Chern character classes of $U$ vanish
+on the sphere, and the normalized top term integrates to $-1$ with
+the sign of the spectral-flow formula. To meet the area hypothesis in
+their setup choose $L\ge1$ with
+$L^2\ge\sup_X\|\Lambda^2dF_X\|_{\bar g,q}$ and use $(X,L^2\bar g)$.
+Compactness gives such an $L$. If an endpoint operator has a kernel,
+choose that endpoint. Otherwise both endpoints are invertible and the
+nonzero spectral flow forces an interior kernel. Under the frame rescaling
+$e_i\mapsto L^{-1}e_i$, the operators for $L^2\bar g$ are $L^{-1}$
+times those for $\bar g$. The selected parameter therefore gives a
+nonzero smooth harmonic section on $(X,\bar g)$.
+
+On $M$ the conformally identified section
+$\Psi=\lambda^{-(n-1)/2}I\phi$ is harmonic for $g$. For real compact
+cutoffs, $\|D_g(\eta\Psi)\|^2=\int\lambda^{-1}|d\eta|_{\bar g}^2
+|\phi|^2\vol_{\bar g}$. The target twist is fixed. For singular values
+$l_i\in[0,1]$ of $df$ the twisted curvature is at least
+$-\sum_{i<j}l_i l_j/2$ in singular bases. Hence
+\[
+ \|D_g z\|^2\ge\int_M\left(|\nabla z|^2+
+ \tfrac12\sum_{i<j}(1-l_i l_j)|z|^2\right)\vol_g .
+\]
+Apply to $\eta_j\Psi$ and use boundedness of $\phi$ and
+\eqref{eq:weightedcap}. On each compact set $\Psi$ is parallel and
+annihilated by the deficit. Its restriction is nonzero since $Z$ has
+empty interior, and its constant norm is positive. Thus all $l_i=1$.
+The proper covering has one sheet: any loop in $Y_A$ bounds a disk in
+$S^n$, which can be made transverse relative to the boundary to the
+finite set and therefore misses it since $2<n$. The proof uses compact
+tests in $g$ throughout.
+\end{proof}
+
+
+\subsection{First variations and local isolation}
+\begin{proposition}\label{prop:inf}
+For every nonempty finite $A$, a smooth symmetric tensor $H\ge0$ on
+$Y_A$ with $DR_q(H)\ge0$ vanishes identically.
+\end{proposition}
+\begin{proof}
+At one puncture let $a(r)$ be the sphere average of $H_{rr}$ and $b(r)$
+the average transverse trace divided by $n-1$. The average of the radial
+divergence component is $a'+(n-1)\cot r(a-b)$, by integration of angular
+divergence on the closed latitude. In \eqref{eq:linear} the divergence
+flux across the boundary of an excised ball, with normal $-\partial_r$, is
+\[
+ (n-1)|S^{n-1}|\sin^{n-1}r\,[b'+(b-a)\cot r].
+\]
+Its lower limit at zero is at most zero. Otherwise for all small $r$,
+$(b\sin r)'\ge C\sin^{2-n}r+a\cos r\ge C\sin^{2-n}r$, whose integral
+to a fixed radius diverges, contrary to $b\ge0$. For any compact $K$
+and any $\epsilon>0$ choose radii independently at each puncture, with
+disjoint balls missing $K$ and fluxes below $\epsilon$. Integration gives
+$(n-1)\int_K\tr H\le |A|\epsilon$, proving the assertion.
+\end{proof}
+The first nonzero Taylor coefficient of a one-sided smooth comparison
+family starting at $q$ would be such a tensor. Hence all coefficients
+vanish, and pointwise real analyticity in the parameter on a connected
+interval including the initial value implies constancy.
+
+\begin{corollary}\label{cor:isolation}
+There are $K\Subset Y_A$ and $\epsilon_A>0$ such that comparison metrics
+with $\|g-q\|_{C^2(K,q)}<\epsilon_A$ equal $q$ on $Y_A$.
+\end{corollary}
+\begin{proof}
+Take the function $H$ constructed in the proof of Theorem~\ref{thm:band},
+with $\Tmin(K_H)\ge\mu>0$. Choose $0<2\delta<\min(1/2,\mu/(2n))$.
+Take a smooth convex nondecreasing $F_0$ that is zero up to $\delta$
+and equal to $s-b$ above $2\delta$, with $\delta\le b\le2\delta$, by
+interpolating its derivative. Then $u=F_0(H)$ has compact support in $Y_A$.
+On $H\le2\delta$,
+\[
+ \Tmin(\Hess H)=\Tmin(K_H)-(n-1)H\ge\mu-2(n-1)\delta>0.
+\]
+The chain rule and $F_0',F_0''\ge0$ give nonnegative hyperplane traces
+for $\Hess u$ there, hence $\Tmin(K_u)\ge(n-1)u$.
+On $H\ge2\delta$ we have $\Tmin(K_u)\ge\mu-(n-1)b>0$.
+Since $u$ is bounded, these estimates give some $\kappa>0$ with
+$DR_q^*u=\Hess u-(\Delta u+(n-1)u)q\le-\kappa uq$.
+Choose $K$ containing a neighborhood of $\supp u$. For
+$J=g-q\ge0$ with $C^2(K)$ norm below $\epsilon$, the Taylor estimate
+of Lemma~\ref{lem:oneside} gives $|\nabla J|^2\le C\epsilon\tr J$ on
+the support. More precisely, measure $J(X,X)$ on parallel unit vectors
+along a short geodesic, choosing the decreasing direction and step
+$\min(r_*,\sqrt{J(X,X)/\epsilon})$. At the fixed maximal step use also
+the $C^1$ bound and then polarize. The quadratic remainder in curvature
+is at most $C'\epsilon\tr J$. Integrating against $u$ gives
+\[
+ -C'\epsilon\int u\tr J\le\int u DR_q J\le-\kappa\int u\tr J .
+\]
+Take $C'\epsilon<\kappa$. Then $g=q$ on $\{u>0\}$, including collars
+of the small puncture balls and their exterior. Glue each ball metric to
+$q$ outside it and apply the singleton case of Theorem~\ref{thm:band}.
+Consequently the parameters at which any $C^2_{\rm loc}$-continuous
+comparison family equals $q$ form an open and closed subset, giving
+constancy on a connected interval containing such a parameter.
+\end{proof}
+
+\subsection{Information from an individual end}
+For $n\ge4$, the conclusions below follow from
+Theorem~\ref{thm:nonacute}. The end argument also applies in dimension
+three, including configurations whose unconditional rigidity is still open.
+\begin{proposition}\label{prop:singleend}
+Under the mapping comparison for a nonempty finite nonacute $A$, for each
+$p\in A$ there is a finite $g$-length curve leaving every compact subset
+of $M$ with image tending to $p$. In the fixed-source comparison, if at
+one such $p$ the metric is $\lambda^2\gamma$ with $\gamma$ smooth positive
+definite across $p$, then $g=q$ on the entire complement.
+\end{proposition}
+\begin{proof}
+Take $z=p$. At height-zero punctures place the disjoint radius $\pi/4$
+caps of \eqref{eq:profile} with $m=2,B=0$. Take $c>0$ small enough that
+all strictly negative punctures have height below $-c$ and $cJ_2<\tan r$:
+$J_2<0$ for small $r$, and the remaining radii are compact. Without
+equatorial points just use $D=x+c$. We obtain a disk $U$ with
+$\overline U\cap A=\{p\}$, $D=\cos r+c$ near $p$.
+Take $h_0=D^\alpha$ with $\alpha>1$ as in Lemma~\ref{lem:disk} and
+$\alpha<1+c$. Modify $h_0$ near $p$ by $h(\epsilon)=h_0(\epsilon)$,
+$h'=\chi h_0'$, using $\chi=0$ for $r\le\epsilon^2$, one above $\epsilon$,
+nondecreasing with $0\le r\chi'\le C/|\log\epsilon|$ by a log-radius cutoff.
+In the changed ball, $v=-\nabla\log h=O(\epsilon)$ and
+\[
+ h^{-1}\Hess h=-\beta\chi q+O(\epsilon^2+|\log\epsilon|^{-1}),
+ \qquad \beta=\alpha/(1+c)<1 .
+\]
+This follows from $h''=\chi h_0''+\chi'h_0'$ and transverse value $h'\cot r$.
+For $k<n$, \eqref{eq:C} is $n-k-(n-2k+1)\beta\chi+o(1)>0$ there.
+For $k=n$ it is $(n-1)(|v|^2-\Delta h/(nh))$.
+The modified Hessian is nonpositive and negative definite where $\chi>0$.
+On the flat part of the weight and its seam, $v=0$ and the twist has
+round curvature, so $R_g/4-\sum_{i<j}l_i l_j/2$ is nonnegative and
+strictly positive at every nonisometric differential. Hence the twistor
+inequality holds everywhere with a continuous nonnegative lower term
+strict at nonisometric points, using the least eigenvalue as before.
+
+Select a nonzero-degree component $N$ over $U^\times=U\setminus\{p\}$.
+Set $w=D/|dD|$ in the outer collar and $w=1$ near $p$, extended smoothly
+and positively in between. Suppose no curve as asserted exists.
+Then $G=(w\circ f)^{-2}g$ is complete on $N$: any divergent curve of
+finite $G$-length has finite $g$-length, hence a spherical limit under $f$.
+The outer boundary is excluded by the bounded $G$-gradient of
+$\log(w\circ f)$, an interior limit by properness on $N$, and limit $p$
+would give the desired curve in $M$. This finite-length criterion follows
+also by joining a fast Cauchy subsequence by short paths.
+
+Use the operator $D_G+\mu\cH(wv)$, $\mu\ge n/2$. The outer collar has
+gap at least $\alpha/2-o(1)>1/2$. Near $p$ use a spin lift of a radially
+parallel target frame based at $p$. Here $G=g$, $v=0$, and the connection
+coefficients are $O(r)$. By contraction, $D_G$ differs from the Dirac
+operator $D_{\rm flat}$ with flat target connection by a zeroth order
+term of norm $O(r)$. For any constant frame components $e$,
+$D_{\rm flat}$ anticommutes with $\cH(e)$. Lichnerowicz gives, on
+compactly supported sections in this end,
+\[
+ \|(D_{\rm flat}+\mu\cH(e))z\|^2
+ \ge (R_n/4+\mu^2|e|^2)\|z\|^2 .
+\]
+On a sufficiently small inner collar the $O(r)$ error leaves a positive
+gap uniform in $e$ and $\mu\ge n/2$. The intervening closed band has
+compact preimage. With $e=0$, the two end estimates and the complete
+distance cutoffs of Lemma~\ref{lem:gap} give the common minimal and
+maximal domain on which the original operator is self-adjoint and Fredholm.
+
+For the index only, change the field near $p$. In oriented normal
+coordinates $u$, with the indicated frame, the original field is outward
+radial beyond its constant zero region. Choose $4\delta$ inside the latter
+and a regular value $\delta<|u_b|<3\delta/2$. Up to $2\delta$ use
+$-u_b+\theta(r)u$ with $\theta$ increasing from zero below $\delta/2$
+to one at $\delta$. Keep the radial term $u$ while cutting off $-u_b$
+between $2\delta$ and $3\delta$. Then continue with a positive radial
+coefficient until the field joins the original nonzero field.
+The sole zero is $u_b$ with derivative identity. At fixed $\mu$ the
+linear homotopy changes the operator by norm-continuous bounded
+potentials, so the domain is common. The potential has constant frame
+components near $p$ and is unchanged on the outer collar. The uniform
+inner gap and the unchanged outer gap give Fredholmness throughout and
+preserve the chiral index. After the change the pullback has positive
+norm away from finitely many zero balls and bounded covariant derivative
+in $G$ by the two collar estimates and compactness.
+The oscillator and complement proof of Proposition~\ref{prop:index}
+gives index $\pm\deg(N\to U^\times)\ne0$.
+
+Return to a kernel vector for the \emph{original} potential at $\mu=n/2$.
+At the outer end Proposition~\ref{prop:two}'s weighted test gives
+$w^{-\alpha'}\psi'\in L^2$ there for some $\alpha'>1/2$, with derivative
+of the fixed collar cutoff supported in a compact band. Cut off the outer
+collar first. With this cutoff fixed, $w^{-1}$ is bounded and complete
+distance cutoffs of gradient $O(1/j)$ give vanishing return error, also
+on the inner end where $w=1$. Then remove the collar cutoff by the
+weighted estimate. The twistor equation gives a nowhere-zero solution
+and forces $df$ isometric on $N$. The proper covering of the simply
+connected punctured $n$-disk is one-sheeted, and lifting a short radius
+towards $p$ gives the excluded finite-length escape.
+
+For the identity and the single conformally fillable end, instead use
+$G=(\Lambda w)^{-2}g$ with $\Lambda=\lambda$ near $p$, joined smoothly
+to one in the constant-weight region. On filling $p$, $G=\gamma$ extends
+smoothly, complete toward the outer boundary. Use the sphere spin
+structure at the filled point. The potential $\Lambda wv$ is zero near
+it and the target connection smooth. The preceding displacement of its
+zero region is now compactly supported, giving index $\pm1$. The original
+kernel is smooth across the filled point. In the punctured original
+metric the inner cutoff of scales $\epsilon',2\epsilon'$ costs
+$\int(\Lambda w)^{-1}|d\eta|_G^2|\psi_G|^2\vol_G=O((\epsilon')^{n-2})$,
+since $g\ge q$ bounds $\lambda$ below there. Use the same independent
+outer cutoff and twistor argument. This gives $g=q$ on $U^\times$.
+Fill $p$ by $q$. All other punctures lie in a closed hemisphere and
+Theorem~\ref{thm:band} applies (for a singleton apply it directly).
+\end{proof}
+
+The escape assertion gives a finite-length path to a specified target
+point. The argument supplies neither a controlled end chart nor bounds
+on the intrinsic capacity or the boundary turning of a separating surface.
+
+\begin{lemma}\label{lem:radend}
+On $0<r\le R$ in dimension three with $\pi/3\le R<\pi/2$, let
+$g=A(r)^2dr^2+V(r)^2\sigma_2$, $A\ge1$, $V\ge\sin r$, $R_g\ge6$.
+With dots denoting outward arclength derivatives, $\dot V(R)\ge\cos R$
+implies $g=q$.
+\end{lemma}
+\begin{proof}
+Here $R_g=2(1-\dot V^2-2V\ddot V)/V^2$. Thus
+$m=V(1-\dot V^2-V^2)/2$ is nondecreasing where $\dot V>0$, by
+differentiating. With $v_R=V(R)$ and $C=-2m(R)\ge v_R(v_R^2-\sin^2R)\ge0$,
+we have $\dot V\ge\sqrt{1-V^2+C/V}$ back from $R$. The radicand for
+$V\le v_R$ is at least $\dot V(R)^2>0$, so the increasing interval
+extends throughout. Integrate and use $v=v_R t$ to get
+\[
+\begin{gathered}
+ R\le\int_0^R A\,dr\le\int_0^{v_R}\frac{dv}{\sqrt{1-v^2+C/v}}
+ \le J(v_R^{-2}),\\
+ J(x)=\int_0^1\frac{\sqrt t\,dt}{\sqrt{1-t^3+x(t-\sin^2 R)}} .
+\end{gathered}
+\]
+The last inequality uses the lower bound on $C$. On $[0,\csc^2R]$ the
+integrand is strictly convex in $x$ for almost all $t$, bounded at
+interior parameters by convex combinations of the integrable endpoint
+functions. Thus $J$ is strictly convex. The substitution $s=t^{3/2}$
+gives $J(0)=\pi/3$, and $J(\csc^2R)=R$ by direct integration. Since
+$v_R^{-2}>0$, strict convexity forces $v_R=\sin R$, also when $R=\pi/3$.
+Equality gives $A=1$, $C=0$, $\dot V=\sqrt{1-V^2}$. The outer value
+yields $V=\sin r$.
+\end{proof}
+This hypothesis on one punctured ball of radius $\pi/3$ about a vertex
+of $C_3$ suffices in the fixed-source problem. Fill its center and apply
+the closed-hemisphere theorem to the seven others. The derivative
+condition matters locally: on $0<r\le R=\pi/3$ take $A=1$ and
+$V=L\cos^{2/3}(3(r-R/2)/2)$. For large $L$ this exceeds $\sin r$,
+satisfies $R_g=6+2/V^2$, and has $V'(R)<0$.
+
+\section{Area comparison on spherical complements}\label{area:sec}
+
+For a smooth map $F$ to the round sphere, write
+\[
+ \mathcal D_g(F)=\|\Lambda^2 dF\|_{g,q}.
+\]
+If $\ell_1\ge\ell_2\ge\cdots$ are the singular values of $dF$ counted
+with multiplicity, then $\mathcal D_g(F)=\ell_1\ell_2$. Replacing the length bound in
+\eqref{eq:comparison} by $\mathcal D_g(F)\le1$ gives the area comparison in
+\cite[Question~1.1]{WX}. Wang and Xie give a rotational metric on the
+twice-punctured sphere with $R_g>R_n\mathcal D_g(\Id)$
+\cite[Remark~1.6]{WX}. Their construction also permits independent
+control of the two bounds on the twice-punctured sphere. Indeed, with
+$s$ the round latitude, replace the metric parameter $n$ in their
+example by $L>1$ and set $h=L^{-2}ds^2+L^4\cos^2(s/L)\sigma_{n-1}$.
+The axial and spherical singular values of the identity are $L$ and
+$\cos s/(L^2\cos(s/L))$, respectively. Thus
+$\mathcal D_h(\Id)\le1/L$. In arclength $t=s/L$, the scalar curvature is
+\[
+ \frac{R_h}{n-1}=2-(n-2)\tan^2t+\frac{n-2}{L^4\cos^2t}.
+\]
+Rescaling $h$ by $L^{-1/2}$ gives two-dilation tending uniformly to zero
+and scalar curvature tending uniformly to infinity.
+
+The same model gives the one-puncture existence result after a chart
+restriction. In stereographic coordinates $(x,y)\in\R\times\R^{n-1}$
+on the once-punctured target, pull back $h$ by $(x,y)\mapsto
+(\arctan x,\pi^{-1}(y))$, where $\pi$ is stereographic projection on
+the round fiber $S^{n-1}$. The target conformal coefficient is
+$\Omega=2/(1+x^2+|y|^2)$ and the round fiber coefficient is
+$\omega=2/(1+|y|^2)$. Since $\Omega\le\omega$, the singular values of
+the identity from the pulled-back metric to the round target consist
+of an axial value $L(1+x^2)\Omega\le2L$ and $n-1$ transverse values
+$\Omega/(L^2\cos((\arctan x)/L)\omega)\le\sqrt{2}/L^2$ for $L\ge2$.
+Thus the two-dilation is at most $2\sqrt{2}/L$, with the same scalar
+curvature as $h$. The preceding rescaling yields both bounds on the
+once-punctured sphere, and restriction gives them for any larger deletion
+with connected complement. We record a flat-fiber realization with an
+exact supremum for the two-dilation and an explicit parameter bound.
+
+\begin{theorem}\label{area:puncture}
+Let $n\ge3$ and let $\Sigma\subset S^n$ be nonempty and closed with
+nonempty connected complement $Y_\Sigma$. For every $\delta>0$ and
+$K>0$ there is a smooth metric $g$ on $Y_\Sigma$ such that the proper
+degree-one identity map to $(Y_\Sigma,q)$ satisfies
+\[
+ \mathcal D_g(\Id)\le\delta,\qquad R_g\ge K.
+\]
+\end{theorem}
+
+\begin{proof}
+Choose $p\in\Sigma$ and use stereographic coordinates
+$(x,y)\in\R\times\R^{n-1}$ from $p$. Then
+$q=\Omega^2(dx^2+|dy|^2)$, where $\Omega=2/(1+x^2+|y|^2)$.
+Put $r=\arctan x$. For $L\ge3$ define on $S^n\setminus\{p\}$
+\[
+ h_L=L^{-2}dr^2+L^4\cos^2(r/L)|dy|^2,\qquad g_L=L^{-1/2}h_L.
+\]
+The identity from $h_L$ to $q$ has one axial singular value $a$ and
+$n-1$ transverse singular values $b$, given by
+\[
+ a=L(1+x^2)\Omega\le2L,\qquad
+ b=\frac{\Omega}{L^2\cos(r/L)}\le\frac{2}{L^2}.
+\]
+Indeed $\Omega\le2\cos^2r$ and $\cos(r/L)\ge\cos r>0$.
+Hence $\mathcal D_{h_L}(\Id)=\max\{ab,b^2\}\le4/L$, with equality at the
+origin. In the arclength variable $t=r/L$, the flat fibers have
+warping function $B(t)=L^2\cos t$, so
+\[
+ \frac{R_{h_L}}{n-1}=-2\frac{B''}{B}-(n-2)\frac{(B')^2}{B^2}
+ =2-(n-2)\tan^2t.
+\]
+Since $|t|<\pi/(2L)$, the right side converges uniformly to $2$.
+Multiplying $h_L$ by $L^{-1/2}$ multiplies its scalar curvature and
+the two-dilation by $\sqrt L$. Thus $\sup \mathcal D_{g_L}(\Id)=4/\sqrt L$
+and $\inf R_{g_L}\to\infty$. In particular, $\tan |t|\le2|t|$ on this
+interval, so it suffices to take
+\[
+ L\ge\max\left\{\pi\sqrt{n-2},\,16/\delta^2,\,(K/(n-1))^2\right\}.
+\]
+Restrict $g_L$ to $Y_\Sigma$. The identity is an orientation-preserving
+diffeomorphism of the underlying complements, hence proper of degree one.
+\end{proof}
+
+Taking $\delta<1$ and $K>R_n$ gives a counterexample to the area
+comparison of \cite[Question~1.1]{WX} even on the once-punctured sphere.
+In the flat-fiber metric, the ray $y=0$, $x\to+\infty$, has finite
+$g_L$-length. The axial length dilation of the identity along it is
+$2L^{5/4}$, so the length hypothesis of \eqref{eq:comparison} fails.
+There is also an obstruction to extending the conformal class across
+$p$ on the original sphere. The ratio of the transverse to the axial
+eigenvalue of $g_L$ relative to $q$ equals
+$L^6\cos^2(r/L)(1+x^2)^2$ along this ray. It diverges as $x\to\infty$,
+whereas a smooth positive definite representative on the compact sphere
+would have bounded eigenvalue ratios. These ratios are conformal invariants.
+
+For a smooth background metric $b$ on a closed manifold $X$, a closed
+set $Z$ has zero $W^{1,2}$ capacity if there exist
+$\eta_j\in C_c^\infty(X\setminus Z)$, $0\le\eta_j\le1$, converging
+to $1$ in $W^{1,2}(X,b)$ after extension by zero. The cutoff energy in
+\eqref{eq:weightedcap} depends on the conformal factor. Here the capacity
+is measured in the smooth background alone. We assume that the conformal
+class and the map extend smoothly across $Z$, with no a priori upper or
+lower bound on the conformal factor there.
+Wang--Xie treat the same pointwise inequality for two-sided
+$L^\infty$ metrics under codimension and wrapping hypotheses on finite
+complexes \cite[Theorem~1.3]{WX}. Wang--Wang--Xie treat the separate
+area and scalar bounds for two-sided $L^\infty$ metrics smooth off a
+finite Lipschitz subcomplex of codimension at least three
+\cite[Theorem~1.3]{WWX}. For compact sources with cone-like
+singularities and an even-dimensional sphere target, Cecchini--Hanke--
+Schick--Sch\"onlinner \cite[Theorem 1.8]{CHSS} prove rigidity under the
+separate scalar and area bounds.
+
+For a smooth closed spin source, the separate area and scalar bounds
+give Llarull's rigidity theorem \cite[Theorems B and C]{Llarull}, with
+the odd-dimensional spectral-flow proof in \cite[Theorem 1.1]{LSW}.
+For an even-dimensional sphere target, Listing
+\cite[Theorem~1]{Listing} proves the constant-scale covering
+conclusion under the same scalar--area inequality. The quantity
+$\sqrt{\operatorname{area}(F)}$ in his notation is $\mathcal D_g(F)$.
+The smooth closed spin case in every dimension $n\ge3$ also follows
+from Wang--Xie \cite[Theorem 1.3]{WX} by taking a single regular value
+as the target singular set. Its preimage is finite, and the wrapping
+and codimension conditions hold. For related spectral comparisons see
+Chow \cite[Theorem 3.1 and Remark 3.1]{Chow}, who uses a spectral condition
+with the constant $R_n$ and a separate area bound.
+
+With $b=q$ and $F=\Id$, the inequality below reduces to
+$-\Delta_q u\ge0$. The zero-capacity cutoffs give the usual parabolic
+Liouville argument \cite[\S5]{Grig}. In the general case, the smooth
+conformal background and the capacity cutoffs pass the quadratic form
+with potential $R_b-R_n\mathcal D_b(F)$ across $Z$. A closed comparison
+for the resulting ground-state metric then gives rigidity and allows
+recovery of the original conformal factor.
+
+\begin{theorem}\label{area:capacity}
+Let $(X^n,b)$ be a closed connected spin manifold with a smooth metric,
+$n\ge3$, and let $F:X\to S^n$ be smooth of nonzero degree. Let
+$Z\subset X$ be closed of zero $W^{1,2}$ capacity and suppose
+$M=X\setminus Z$ is connected. If $u$ is smooth and positive on $M$
+and $g=u^{4/(n-2)}b$ satisfies
+\begin{equation}\label{area:comparison}
+ R_g\ge R_n\mathcal D_g(F)\qquad\text{on }M,
+\end{equation}
+then $F$ is a diffeomorphism and $g=c^2 F^*q$ on $M$ for some constant
+$c>0$. In particular $g$ extends smoothly across $Z$. If $R_g\ge R_n$
+and $\mathcal D_g(F)\le1$ on $M$, then $c=1$.
+\end{theorem}
+
+\begin{proof}
+Write $a=4(n-1)/(n-2)$, $V=R_b-R_n\mathcal D_b(F)$ and $P=-a\Delta_b+V$,
+with $\Delta_b=\operatorname{div}_b\nabla_b$. The two-dilation scales
+as $\mathcal D_g(F)=u^{-4/(n-2)}\mathcal D_b(F)$, so the conformal scalar curvature
+formula gives $Pu\ge0$ on $M$. For real $\psi\in C_c^\infty(M)$,
+integration by parts yields
+\[
+ Q(\psi):=\int_X(a|d\psi|_b^2+V\psi^2)\vol_b
+ =\int_M\left(au^2|d(\psi/u)|_b^2+
+                   \frac{Pu}{u}\psi^2\right)\vol_b\ge0 .
+\]
+For every smooth $\psi$ on $X$, the capacity cutoffs give
+$\eta_j\psi\to\psi$ in $W^{1,2}(X,b)$. Hence $Q(\psi)\ge0$ on $X$.
+The lowest eigenvalue $\sigma$ of $P$ is nonnegative and has a positive
+eigenfunction $v$. In smooth orthonormal frames $\mathcal D_b(F)$ is the
+operator norm of a smooth matrix, hence locally Lipschitz. Elliptic
+regularity gives $v\in C^{2,\alpha}(X)$ for $0<\alpha<1$.
+The metric $h=v^{4/(n-2)}b$ on $X$ satisfies
+\begin{equation}\label{area:groundstate}
+ R_h-R_n\mathcal D_h(F)=\sigma v^{-4/(n-2)}.
+\end{equation}
+
+The sphere twists constructed in the proof of
+Theorem~\ref{thm:conf} give a connection on a target bundle whose
+curvature has norm at most $1/2$ on unit two-planes and whose pullback
+admits a nonzero $b$-harmonic twisted spinor. This part of that proof
+uses only the smooth closed spin source and the smooth nonzero-degree
+map: the even-dimensional index and the odd-dimensional endpoint-kernel
+or spectral-flow argument are independent of the weighted cutoff
+hypothesis.
+
+Fix such a twist. For smooth positive $v_j\to v$ in $C^2(X)$,
+conformal covariance carries the same $b$-harmonic spinor to harmonic
+spinors for $h_j=v_j^{4/(n-2)}b$. Under the conformal frame
+identifications these spinors converge in $C^1$ to a nonzero spinor
+$\Psi$ for $h$. The integrated twisted Weitzenb\"ock formula therefore
+passes to $h$ by uniform convergence of its coefficients and integrands.
+Let $\ell_i$ be the singular values of $dF$ for $h$ and $q$. In singular
+bases the twist contributes at least $-\frac12\sum_{i<j}\ell_i\ell_j$.
+Using \eqref{area:groundstate} and $R_n/4=\frac12\binom n2$ gives
+\[
+ 0\ge\int_X\left[|\nabla\Psi|_h^2+
+ \left(\frac{\sigma}{4}v^{-4/(n-2)}+
+ \frac12\sum_{i<j}\bigl(\mathcal D_h(F)-\ell_i\ell_j\bigr)\right)
+ |\Psi|^2\right]\vol_h .
+\]
+All summands are nonnegative. Thus $\Psi$ is parallel with positive
+constant norm, $\sigma=0$, and $\ell_i\ell_j=\mathcal D_h(F)$ for every $i<j$.
+
+Nonzero degree gives a full-rank point. On any component $U$ of the
+full-rank set, all singular values are equal because $n\ge3$.
+Consequently $F^*q=\rho^2 h$ with $\rho=\sqrt{\mathcal D_h(F)}>0$ on $U$.
+The volume ratio shows that $\rho$ is $C^{2,\alpha}$ there. Since
+$R_{F^*q}=R_n$ and $R_h=R_n\rho^2$, the conformal scalar curvature
+formula gives $\Delta_h(\rho^{(n-2)/2})=0$. At a boundary point of $U$
+at least one singular value is zero, so the pair identities force
+$\mathcal D_h(F)=0$. Thus $\rho^{(n-2)/2}$ attains a positive maximum on
+$\overline U$ at a point of $U$. The strong maximum principle makes it
+constant on $U$, and its positive value excludes any boundary point.
+It follows that $U=X$. The local diffeomorphism $F$ is a covering by
+compactness, and $S^n$ is simply connected. Hence $F$ is a
+diffeomorphism and $h$ is a constant multiple of $F^*q$.
+
+It remains to recover $u$. We use a direct ground-state argument
+(cf.\ \cite{PT}). For $w=u/v$ the inequalities $Pu\ge0$ and
+$Pv=0$ give $-\operatorname{div}_b(v^2\nabla_b w)\ge0$ on $M$.
+Testing with $\eta^2/w$ and applying Cauchy--Schwarz gives
+\[
+ \int_M\eta^2v^2|d\log w|_b^2\vol_b
+ \le4\int_M v^2|d\eta|_b^2\vol_b
+ \qquad (\eta\in C_c^\infty(M)).
+\]
+Take a subsequence of the capacity cutoffs converging to $1$ almost
+everywhere. Boundedness of $v$ makes the right side tend to zero.
+Fatou's lemma then gives $d\log w=0$. Since $M$ is connected, $w$ is
+constant and $g=c^2F^*q$. Thus $\mathcal D_g(F)=c^{-2}$ and
+$R_g=c^{-2}R_n$; the separate bounds give $c=1$.
+\end{proof}
+
+\begin{corollary}\label{area:fixedconformal}
+Let $A\subset S^n$ be nonempty and finite, $n\ge3$. Suppose $g$ is a
+smooth metric on $Y_A$ with $g\ge q$ and $R_g\ge R_n$. If the conformal
+class of $g$ has a smooth positive definite representative across each
+point of $A$ locally, then $g=q$ on $Y_A$.
+\end{corollary}
+\begin{proof}
+Choose disjoint neighborhoods of the points of $A$ and write
+$g=e^{2\varphi_p}b_p$ on each punctured neighborhood, where $b_p$
+extends smoothly and positively across $p$. Let $\chi_p$ be smooth,
+supported in that neighborhood and equal to one near $p$. On $Y_A$ set
+$\lambda=\exp(\sum_{p\in A}\chi_p\varphi_p)$ and $b=\lambda^{-2}g$.
+Then $b=b_p$ near each $p$ and is a smooth positive metric on $S^n$.
+Write $g=u^{4/(n-2)}b$ with $u=\lambda^{(n-2)/2}$. The finite set $A$
+has zero $W^{1,2}$ capacity, the identity extends smoothly with degree
+one, and $g\ge q$ implies $\mathcal D_g(\Id)\le1$. The separate bounds
+in Theorem~\ref{area:capacity} give $g=q$.
+\end{proof}
+
+Under the hypotheses of Theorem~\ref{thm:conf}, its isometry conclusion
+gives $g=F_X^*q$ on $M$. It follows that
+\[
+ \lambda^2=\tfrac1n\tr_{\bar g}(F_X^*q)\quad\text{on }M .
+\]
+The right-hand side is bounded on the closed manifold $X$, since
+$F_X$ and $\bar g$ are smooth. Writing $L=\sup_M\lambda<\infty$, we obtain
+\[
+ \int_X |d\eta_j|_{\bar g}^2\vol_{\bar g}
+ \le L\int_M\lambda^{-1}|d\eta_j|_{\bar g}^2\vol_{\bar g}\longrightarrow0,
+\]
+where each $\eta_j$ is extended by zero. On a fixed compact subset of
+$M$ of positive volume, $1-\eta_j$ vanishes for all sufficiently large
+$j$. Poincar\'e's inequality on the connected $X$ for functions vanishing
+on this subset gives $\eta_j\to1$ in $W^{1,2}(X,\bar g)$. Thus $Z$ has
+ordinary zero capacity. Theorem~\ref{area:capacity} applies with
+$b=\bar g$, $F=F_X$ and $u=\lambda^{(n-2)/2}$, since the length bound
+implies $\mathcal D_g(F_X)\le1$ on $M$. Consequently $F_X$ is a
+diffeomorphism and $Z=F_X^{-1}(A)$ is finite. The bound on $\lambda$ and
+the resulting ordinary capacity condition are consequences of the
+isometry in Theorem~\ref{thm:conf}.
+
+\appendix
+\section{The eight-point question}\label{app:open}
+For the exact set $C_3=\{\pm e_1,\dots,\pm e_4\}\subset S^3$ both
+$\Rig(C_3)$ and $\MapRig(C_3)$ remain open. A choice of antipodal poles
+leaves six neutral punctures. The five simplex vertices in
+Theorem~\ref{thm:simp} have a different geometry, and the counterexamples
+on denser supersets give no extension of the metric over the extra
+punctures. The nonacute block partitions of four are $(4),(3,1),(2,2),
+(2,1,1),(1,1,1,1)$, the last giving precisely the orthogonal images
+of $C_3$.
+
+One possible fixed-source approach perturbs the angular flux on a compact
+latitude band to detect a nonround patch. A direct stable crossing for
+that same perturbed flux would be needed. Another proposed reduction
+would allow each neutral end to choose its side in a single minimization.
+It seeks a single stable separator of finite area carrying positive
+angular period $4\pi$, with finite intrinsic escape length to a neutral
+point and excess total boundary turning in its Jacobi conformal metric.
+More precisely, on sufficiently large connected compact cuts containing
+the period support the proposed negative signed boundary turning would
+exceed $2\pi$ times the number of boundary circles by a uniform positive
+margin. Excluding this total loss in the common exterior of the six
+punctures is a missing global step. The puncture labels do not count
+surface ends or identify an escaping end with an end carrying the loss.
+Local annuli with finite escape length and large turning do not resolve
+this step. The Dirichlet capacity on the separator uses its induced two-dimensional
+metric. On a rotational annulus $d\rho^2+B(\rho)^2d\varphi^2$ the
+capacity between radii $s,t$ equals $2\pi/\int_s^t B^{-1}d\rho$,
+by the radial harmonic equation. In a local three-dimensional model with radial length $d\rho$ and
+level areas comparable to $B^2$, ambient radial tests have energy bounded
+above by a constant times $(\int_s^t B^{-2}d\rho)^{-1}$. For example
+$B=\rho^{3/5}$ gives positive limiting surface capacity and zero ambient
+capacity as $s\downarrow0$. The boundary turning in the proposed
+global estimate is measured in the Jacobi conformal metric. The source
+cutoff condition \eqref{eq:weightedcap} has its own specified weight.
+
+A different conditional approach would require a punctured-ball chart
+uniformly comparable to Euclidean space at one fixed-source end. In the
+mapping version it would require a nonzero-degree component over a
+punctured disk with finitely many disjoint such charts separated by compact
+coordinate spheres, mapping towards the specified point, and capturing
+every finite-length escape to that point at a chart origin. The escape
+conclusion of Proposition~\ref{prop:singleend} alone supplies none of this
+chart control. The general classification of rigid deletions remains
+open. The results concern part (a) of \cite[\S3.9]{Gromov}. Part (b)
+asks about distances between punctures under a scalar lower bound.
+Gromov's footnote there credits Cecchini's long-neck theorem \cite{Cecchini}.
+
+\section{Slice formulas and a local completion obstruction}\label{app:slices}
+\subsection{Slice identities}
+On each regular slice $S_z^2\times S_y^2$ of $S^5\setminus S^2$,
+$0<r<\pi/2$, the ambient round metric induces the product metric
+$h_0=\sin^2r\,\sigma_z+\cos^2r\,\sigma_y$.
+Write the general metric as $N^2dr^2+h_r(dy+\beta\,dr,dy+\beta\,dr)$,
+where $dy$ stands for the slice coordinates. Let
+$K=(\partial_rh-\mathcal L_\beta h)/(2N)$,
+$H=\tr_h K$, $\nu=N^{-1}(\partial_r-\beta)$. Testing the comparison on
+slice vectors and on $\partial_r-\beta$ gives $h\ge h_0$,
+$N^2\ge1+h_0(\beta,\beta)$. Gauss and the normal variation of mean
+curvature give
+\[
+ R_g=R_h-|K|^2-H^2-2\nu H-2N^{-1}\Delta_h N .
+\]
+On each slice put $J_z,J_y$ equal to the $h$-norms of the two pulled-back
+unit area forms. There is a nonzero twisted harmonic spinor $\phi$ with
+\[
+ \int N\{4|\nabla\phi|^2+
+ (R_g+|K|^2+H^2+2\nu H-2J_z-2J_y)|\phi|^2\}\vol_h\le0.
+\]
+Indeed twist by the tensor product of the two dual positive half-spin
+lines of the unit factors. Curvature is bounded below by $-(J_z+J_y)/2$.
+At the unit product the total curvature term is nonnegative, so harmonic
+spinors are parallel. Of the four product lines exactly the matching
+one is trivial with its flat connection, the others having nonzero
+curvature on some factor. The graded index thus has absolute value one
+and persists on deforming the slice metric. Integrate the norm
+Lichnerowicz formula against $4N$, transfer $\Delta_h$ from $|\phi|^2$
+to $N$ and insert the Gauss identity to obtain the inequality.
+
+For $g=N(r)^2dr^2+A(r)^2\sigma_z+B(r)^2\sigma_y$ this gives the scalar
+identity (directly from the Gauss formula)
+\[
+ R_g=2/A^2+2/B^2-4\ddot A/A-4\ddot B/B
+       -2(\dot A/A)^2-2(\dot B/B)^2-8\dot A\dot B/(AB)
+\]
+with derivatives in actual arclength. Under the original comparison,
+$A\ge\sin r$, $B\ge\cos r$ and $N\ge1$. With a smooth core at
+$\pi/2$ and open end at zero, Theorem~\ref{thm:equator} gives
+$A=\sin r$, $B=\cos r$ and $N=1$. This is an application of that
+theorem to the warped subclass; the slice identities require no such
+symmetry and are recorded for use in local models.
+
+\subsection{A local obstruction to conformal completion}
+A local power-law metric illustrates the role of the Clifford potential.
+Consider
+\[
+ h=dr^2+r^{2a_1}\sigma_z+r^{-2b_1}\sigma_y,\quad
+ 0<a_1<1,\quad b_1\ge0,\quad d_1=2(a_1-b_1),
+\]
+with $K_1=2d_1-d_1^2-2a_1^2-2b_1^2\ge0$. Its volume density is
+$r^{d_1}$ times the product density, and the double-warp formula gives
+$R_h=K_1/r^2+2r^{-2a_1}+2r^{2b_1}$. Thus on a sufficiently short end
+$h\ge q$, $R_h\ge20$. For $a_1=1/2,b_1=1/10$ one has $K_1=11/25$.
+Suppose $G_1=e^{2u}h$ admits a smooth weight $f_1$ with
+$R_{G_1}+2\Delta_{G_1} f_1-\mu|df_1|_{G_1}^2\ge0$, $\mu\ge4/5$.
+Then $e^{-\mu f_1/2}$ is a positive supersolution of
+$-4\Delta_{G_1}/\mu+R_{G_1}$, giving a nonnegative compact-test form
+by integration against the test square divided by this supersolution.
+The conformal Laplacian form in dimension five, tested on
+$e^{-3u/2}\eta$, therefore gives, for $c_5=16/3$, $\delta=c_5-4/\mu\ge1/3$,
+\[
+ \delta\int|d\eta-\tfrac32\eta\,du|_h^2\vol_h
+ \le\int(c_5|d\eta|_h^2+R_h\eta^2)\vol_h .
+\]
+Set $t=-\log r$, $D_1=(1-d_1)/2$ and $\eta=r^{D_1}\zeta(t)$
+where $\zeta=1$ on $[T_0,T]$ and goes to zero on adjoining unit intervals
+with uniformly bounded derivative. Discard the angular squares on the
+left. Writing angular average as $\mathbb E$, the resulting estimate is
+\[
+ \delta\int_{T_0}^T\mathbb E(D_1+3u_t/2)^2\,dt
+ \le(c_5D_1^2+K_1)(T-T_0)+O(1).
+\]
+Indeed $r^{d_1+2D_1-2}|dr|=dt$. Each unit-length cutoff interval
+contributes a uniformly bounded integral of $(D_1\zeta-\zeta')^2$;
+the two lower-order scalar terms are integrable after multiplication
+by $r^2$. Since $D_1+3/2>0$ and
+$(D_1+3/2)^2/3-(c_5D_1^2+K_1)=(a_1+b_1)^2>0$, Cauchy--Schwarz yields
+$\limsup_{t\to\infty}(\mathbb E u(t))/t<1$. If $u$ is radial or has slice oscillation
+$o(t)$, some $\gamma<1$ then bounds $u(t,\cdot)/t$ from above for large $t$.
+A fixed radial line has finite $G_1$-length by integrating
+$e^{-(1-\gamma)t}$. This obstruction concerns the specified local weighted
+curvature bound and conformal completion.
+
+\begin{thebibliography}{99}
+\bibitem{BB} C. B\"ar and W. Ballmann, Boundary value problems for
+elliptic differential operators of first order, arXiv:1101.1196v2.
+\bibitem{BBHW} C. B\"ar, S. Brendle, B. Hanke and Y. Wang,
+Scalar curvature rigidity of warped product metrics,
+\emph{SIGMA} \textbf{20} (2024), 035, 26 pp.
+\bibitem{Cecchini} S. Cecchini, A long neck principle for Riemannian spin
+manifolds with positive scalar curvature, \emph{Geom. Funct. Anal.}
+\textbf{30} (2020), 1183--1223.
+\bibitem{CHSS} S. Cecchini, B. Hanke, T. Schick and L. Sch\"onlinner,
+Abstract cone operators and Lipschitz rigidity for scalar curvature on
+singular manifolds, arXiv:2505.14054v2.
+\bibitem{CPW} X. Chai, J. Pyo and X. Wan, Spectral constant rigidity of
+warped product metrics, \emph{J. Lond. Math. Soc.} \textbf{110} (2024), e12958.
+\bibitem{Chow} T.-K. A. Chow, Scalar curvature rigidity for products of
+spheres and tori, preprint, arXiv:2511.04407 (2025).
+\bibitem{CLZ} J. Chu, M.-C. Lee and J. Zhu,
+Llarull's theorem on punctured sphere with $L^\infty$ metric,
+\emph{Ann. Sc. Norm. Super. Pisa Cl. Sci.}, published online (2025),
+\href{https://doi.org/10.2422/2036-2145.202406_004}{doi:10.2422/2036-2145.202406\_004}.
+\bibitem{Grig} A. Grigor'yan, Analytic and geometric background of
+recurrence and non-explosion of the Brownian motion on Riemannian
+manifolds, \emph{Bull. Amer. Math. Soc.} \textbf{36} (1999), 135--249.
+\bibitem{GromovMI} M. Gromov, Metric inequalities with scalar curvature,
+\emph{Geom. Funct. Anal.} \textbf{28} (2018), 645--726.
+Page reference is to arXiv:1710.04655v3.
+\bibitem{Gromov} M. Gromov, Four lectures on scalar curvature,
+in \emph{Perspectives in Scalar Curvature}, Vol.~1, World Scientific,
+2023, 1--514. Section and page numbers refer to arXiv:1908.10612v6.
+\bibitem{HKKZ} S. Hirsch, D. Kazaras, M. Khuri and Y. Zhang,
+Rigid comparison geometry for Riemannian bands and open incomplete manifolds,
+\emph{Math. Ann.} \textbf{391} (2025), 2587--2652.
+\bibitem{HLS} Y. Hu, P. Liu and Y. Shi,
+Rigidity of 3D spherical caps via $\mu$-bubbles,
+\emph{Pacific J. Math.} \textbf{323} (2023), 89--114.
+\bibitem{LSW} Y. Li, G. Su and X. Wang, Spectral flow, Llarull's rigidity
+theorem in odd dimensions and its generalization,
+\emph{Sci. China Math.} \textbf{67} (2024), 1103--1114.
+\bibitem{Listing} M. Listing, Scalar curvature on compact symmetric spaces,
+arXiv:1007.1832.
+\bibitem{Llarull} M. Llarull, Sharp estimates and the Dirac operator,
+\emph{Math. Ann.} \textbf{310} (1998), 55--71.
+\bibitem{PT} Y. Pinchover and K. Tintarev, A ground state alternative for
+singular Schr\"odinger operators, \emph{J. Funct. Anal.} \textbf{230}
+(2006), 65--77.
+\bibitem{PR} I. Prokhorenkov and K. Richardson, Perturbations of Dirac
+operators, arXiv:\allowbreak math/0307251v3.
+\bibitem{WWX} Jian Wang, Jinmin Wang and Zhizhang Xie, $L^\infty$-metrics on tori
+and Schoen's conjecture, arXiv:2606.21325v2.
+\bibitem{WX} J. Wang and Z. Xie, Scalar curvature rigidity of spheres
+with subsets removed and $L^\infty$ metrics,
+\emph{Adv. Math.} \textbf{499} (2026), 111039.
+Preprint: arXiv:2407.21312v4.
+\bibitem{WXband} J. Wang and Z. Xie, Scalar curvature rigidity of degenerate
+warped product spaces, \emph{Trans. Amer. Math. Soc. Ser. B} \textbf{12}
+(2025), 1--37.
+\bibitem{Xie} Z. Xie, A quantitative relative index theorem and Gromov's
+conjectures on positive scalar curvature (with an appendix by J.~Wang
+and Z.~Xie), \emph{J. Noncommut. Geom.} \textbf{17} (2023), 609--662.
+\end{thebibliography}
+\end{document}
