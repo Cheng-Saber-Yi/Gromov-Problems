@@ -1,0 +1,1534 @@
+% See README.md for the build order and the verification programs.
+% When available, the companion PDF and the 19 JSON files are embedded.
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.85in,headheight=14pt,headsep=18pt,centering]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage{tikz,needspace}
+\usetikzlibrary{arrows.meta}
+\definecolor{shade}{RGB}{228,238,244}
+\definecolor{accent}{RGB}{140,67,28}
+\definecolor{ink}{RGB}{22,62,96}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true,unicode=true]{hyperref}
+\hypersetup{pdftitle={A sharp sphere theorem and rigidity of tubes over tori in Euclidean balls},
+ pdfsubject={Differential geometry of immersed hypersurfaces},
+ pdfkeywords={principal curvature, immersed tori, scalar curvature, conformal Laplacian}}
+\usepackage{bookmark}
+\newif\ifcertificatefiles
+\IfFileExists{anc/manifest.json}{\certificatefilestrue\usepackage{embedfile}}{}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Sc}{\operatorname{Scal}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\UniformBound}{33/10}
+\numberwithin{equation}{section}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\step}[1]{\par\addvspace{.65\baselineskip}\Needspace{3.4\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}
+
+\title[Curvature in Euclidean balls]{A sharp sphere theorem and rigidity\\
+ of tubes over tori in Euclidean balls}
+% Author details in the supplied manuscript remain to be confirmed.
+\author{[Author name to be supplied]}
+\address{[Institution, city, country and correspondence email to be supplied]}
+\date{}
+\subjclass[2020]{Primary 53C42, Secondary 53C21}
+\keywords{Principal curvature, hypersurface immersions, immersed tori, scalar curvature, conformal Laplacian}
+
+\begin{document}
+\ifcertificatefiles
+  \embedfile[filespec=manifest.json,mimetype=application/json,
+    desc={Dimensions, radii, margins and subdivision counts}]{anc/manifest.json}
+  \foreach \certname in {n3,n4,n5,n6,n7,n8,n9,n10,n11,graph-322,graph-328,graph-330,graph-331,graph-332,graph-10-over-3,graph-10-over-3-positive,mean-71-20,trace-96-25}{%
+    \embedfile[filespec=\certname.json,mimetype=application/json,
+      desc={Rational coefficients for \certname}]{anc/data/\certname.json}%
+  }
+  \IfFileExists{supplement.pdf}{%
+    \embedfile[filespec=Gromov-373-preprint-supplement.pdf,mimetype=application/pdf,
+      desc={Supplementary proofs, examples and exact verification}]{supplement.pdf}}{}
+\fi
+\begin{abstract}
+Let $M^n$ be a closed connected manifold, $n\ge2$, smoothly
+immersed in the Euclidean unit $(n+1)$-ball. Answering a question
+of Gromov, we prove that if all principal curvatures lie in
+$(-3,3)$, then $M$ is diffeomorphic to $S^n$. The threshold is
+sharp in every dimension.
+For immersed two-tori the least possible maximum normal curvature
+is $3$ in the unit three-ball and $\sqrt2$ in the unit four-ball.
+In the four-ball the minimizers are precisely the Clifford torus
+and its finite covers, up to rigid motion.
+For immersed three-tori in the same ball with a fixed nonzero simple
+principal curvature, we prove the sharp lower bound $1+2\sqrt2$.
+Equality characterizes Gromov's tube over the Clifford torus and
+its finite covers. The proof recovers an immersed two-torus from
+the focal map and estimates its curvature ellipse.
+For unrestricted three-tori in the unit four-ball, a conformal
+argument with exact rational estimates places the infimum of
+the maximum normal curvature in $(167/50,1+2\sqrt2]$.
+\end{abstract}
+\maketitle
+\markboth{A SHARP SPHERE THEOREM AND RIGIDITY OF TUBES}{CURVATURE IN EUCLIDEAN BALLS}
+
+\section{Introduction}\label{s:intro}
+
+Can a closed connected $n$-manifold that is not diffeomorphic
+to $S^n$ be immersed in the Euclidean unit $(n+1)$-ball with
+all principal curvatures strictly between $-3$ and $3$?
+Gromov asked this question in \cite[\S\,10.D]{controlled}.
+We give a negative answer in every dimension $n\ge2$.
+For a prescribed topology the optimal lower bound can be larger.
+We study this phenomenon for tori, as proposed by Gromov
+in \cite[\S\,3.7.3, Question~III]{four}.
+
+Throughout, $M^n$ is smooth, compact, connected and without boundary.
+All immersions are smooth and may have self-intersections.
+For $F:M^n\to\R^N$ write
+\[
+ \rho(F)=\min_{p\in\R^N}\max_{x\in M}|F(x)-p|,
+ \qquad K_{\max}(F)=\max_{|v|=1}|\mathrm{II}_F(v,v)|,
+\]
+where $v$ ranges over the unit tangent bundle for the induced metric.
+The minimum exists by continuity and properness in $p$.
+In codimension one, $K_{\max}(F)$ is the largest absolute principal
+curvature, denoted by $\kappa(F)$.
+The product $\rho K_{\max}$ is invariant under similarities.
+Scaling a smallest enclosing ball to radius one gives
+\[
+ C_n:=\inf_{F:\T^n\looparrowright\R^{n+1}}\rho(F)\kappa(F)
+     =\inf_{F:\T^n\looparrowright\overline B^{n+1}(1)}\kappa(F).
+\]
+
+\subsection*{Two sharp bounds}
+Theorem~\ref{th:offset} states that
+\[
+    n\ge2,\qquad F:M^n\looparrowright\R^{n+1},\qquad
+    \rho(F)\kappa(F)<3
+      \quad\Longrightarrow\quad M\ \text{is diffeomorphic to }S^n .
+\]
+Gromov's unit tube about a circle of radius two attains the
+threshold on $S^1\times S^{n-1}$ \cite[\S\,4.A]{controlled}.
+Thus $C_2=3$, answering the question in \cite[p.~9]{expansion}.
+Classifying all nonspherical examples at equality is a separate
+question. After scaling to $\kappa<1$, we follow both unit normal
+offsets along the same gradient flow, on the normal double cover
+if necessary. Topology forces both distances to the center to
+reach at least two at a common point.
+
+For Gromov's upper bound on $C_3$, take the product of two circles of radius two
+in $\mathbb C^2$ and sweep out the unit normal circle at each point
+\cite[\S\,4.A, example~(2)]{controlled}. The resulting embedding is
+\begin{equation}\label{intro:G}
+ G(\theta,u,v)=\big((2+\cos\theta)e^{iu},(2+\sin\theta)e^{iv}\big).
+\end{equation}
+With unit normal $(\cos\theta\,e^{iu},\sin\theta\,e^{iv})$, the principal curvatures are $-1$,
+$-\cos\theta/(2+\cos\theta)$ and $-\sin\theta/(2+\sin\theta)$.
+Thus $\kappa(G)=1$. Central symmetry and
+$|G|^2=9+4(\cos\theta+\sin\theta)$ give
+$\rho(G)=1+2\sqrt2=:L_*$.
+
+\emph{Is $C_3=L_*$?} Theorem~\ref{t:focal} proves optimality and
+rigidity of $G$ among immersions for which one fixed nonzero number
+is a simple principal curvature everywhere. A normal offset then
+has rank two. Taking connected components of its fibers recovers
+the normal circles of an immersed two-torus, even when sheets of
+the focal image meet.
+
+For a regular sphere envelope over a two-torus,
+Theorem~\ref{t:defect} bounds the enclosing radius in terms of
+a weighted integral of Gaussian curvature on the core.
+For constant radii this integral vanishes by Gauss--Bonnet.
+For variable radii the same sharp bound and rigidity hold when
+the integral is nonpositive after scaling to $\kappa=1$ and
+centering a smallest ball (Corollary~\ref{t:sharp} and
+Theorem~\ref{m:canalequality}). Theorem~\ref{m:warped} gives a
+second rigidity result for doubly warped data by a planar argument.
+
+\subsection*{Unrestricted immersions}
+For general three-tori the exact value remains open. We prove
+\begin{equation}\label{intro:global}
+                    167/50<C_3\le L_* .
+\end{equation}
+The lower bound uses the obstruction to positive scalar curvature
+on tori \cite{gl}. For any $M^n$ with this obstruction and $n\ge3$,
+Corollary~\ref{cor:all} gives
+\begin{equation}\label{intro:psc}
+             \rho(F)\kappa(F)>\max\{\UniformBound,\sqrt{n+1/10}\}
+             \qquad (F:M^n\looparrowright\R^{n+1}).
+\end{equation}
+A radial change of metric reduces the low-dimensional estimates to
+polynomial inequalities. In dimension three, ten tests have a common
+positive margin, giving a strict bound even after taking the infimum.
+The sharp results in Sections~\ref{s:offset}--\ref{m:section}
+are independent of these computations.
+
+\subsection*{Other codimensions}
+Gromov asked whether an $m$-torus can be immersed in the unit
+$2m$-ball with $K_{\max}<\sqrt m$ \cite[p.~40]{expansionlater}.
+For $m=2$ the tube estimate answers this question.
+Given any immersion $f:\T^2\to\R^4$, we rescale it and take its
+unit normal tube. Corollary~\ref{cor:fourball} gives
+$\rho(f)K_{\max}(f)\ge\sqrt2$, with equality precisely for
+finite covers of the Clifford torus up to similarity.
+
+Mendes \cite{mendes} compared extrinsic diameter and focal radius
+and formulated the circumradius problem with variable ambient
+dimension. In sufficiently high codimension, Gromov
+\cite[\S\,2.A]{controlled} constructed flat $n$-tori attaining
+$K_{\max}=\sqrt{3n/(n+2)}$ in the unit ball. Petrunin \cite[Theorem~1.1]{petrunin} proved
+the matching lower bound in every codimension. Yakovlev
+\cite{yakovlev} constructed non-equivariant embedded minimizers
+for $n\ge3$. For $n\le4$, Petrunin \cite[Theorem~1.2(d)]{petrunin}
+proved that at some point the average of $|\mathrm{II}(v,v)|^2$
+over the unit tangent sphere is at least $3n/(n+2)$.
+Raffaelli \cite[Theorem~1.2 and Section~2]{raffaelli} extended
+this estimate through dimension $18$ and observed that it holds
+in this range for any closed source admitting no metric of
+positive scalar curvature.
+
+For $K_{\max}<\sqrt{4/3}$ in a Euclidean unit ball, Petrunin
+\cite[\S\S\,2 and~5]{petver} proved a topological sphere theorem
+for closed embedded submanifolds and asked for a differentiable
+conclusion. Chodosh and Li \cite[Theorem~5]{chodoshli} proved
+the differentiable statement for immersions.
+For closed connected orientable three-manifolds, Chow and Wan
+\cite[Theorem~1.2]{chowwan} raised the threshold to $\sqrt{3/2}$.
+At equality their classification also allows $\mathbb{RP}^3$
+and $S^2\times S^1$.
+
+\Needspace{8\baselineskip}
+\section{The sharp bound for nonspherical hypersurfaces}\label{s:offset}
+\Needspace{5\baselineskip}
+\begin{theorem}\label{th:offset}
+Let $n\ge2$ and let $M^n$ be a closed connected manifold that is not diffeomorphic to $S^n$. Every
+smooth immersion $F:M\to\R^{n+1}$ satisfies $\rho(F)\kappa(F)\ge3$. In every dimension $n\ge2$, a
+nonspherical hypersurface attains the bound.
+\end{theorem}
+\begin{proof}
+Translate the center of a smallest enclosing ball to the origin. If $\rho(F)\kappa(F)<3$, choose
+$\lambda$ with
+$\kappa(F)<\lambda<3/\rho(F)$. Replacing $F$ by $\lambda F$, we have $\kappa(F)<1$ and $\max|F|<3$.
+
+\step{The two offsets}
+Suppose first that $M$ is orientable. Let $N$ be a global unit normal and $S=-\dd N$ the shape
+operator, identifying tangent vectors with their images under $\dd F$.
+Write
+\[
+ h=\tfrac12|F|^2,\qquad s=\langle F,N\rangle,\qquad X=\nabla h=F-sN .
+\]
+For $G_\pm=F\pm N$ and $r_\pm=|G_\pm|$ we have
+\[
+ r_\pm^2=|X|^2+(s\pm1)^2,\qquad
+ \tfrac12\dd(r_\pm^2)(X)=\langle(I\mp S)X,X\rangle .
+\]
+Both derivatives are positive wherever $X\ne0$. Our goal is to find
+a point where \emph{both} $r_+$ and $r_-$ are at least $2$. At $s=1$
+we know this for $r_+$, and at $s=-1$ we know it for $r_-$. We first
+show that both support values occur.
+
+\step{The support values $1$ and $-1$}
+Since $\|S\|<1$, the differential $\dd G_\pm=\dd F(I\mp S)$ has
+image $N^\perp$. If $s$ never took the value $1$, then
+$\langle G_-,N\rangle=s-1$ would never vanish. Thus $G_-$ would avoid
+the origin and its radial projection to $S^n$ would be a local
+diffeomorphism. Compactness makes this projection a covering of $S^n$.
+Since $n\ge2$, the sphere is simply connected, contradicting the
+hypothesis on $M$. The same argument for $G_+$ gives the value $-1$.
+Choose $p_\pm$ with $s(p_\pm)=\pm1$.
+
+If $M$ is nonorientable, take $N$ on its connected normal double cover. The deck involution
+interchanges $s$ and $-s$. At a global maximum of $|F|$, we have $X=0$ and $\nabla^2h=I+sS\le0$, so
+$|s|\kappa(F)\ge1$. Since $\kappa(F)<1$, there are points on the cover where $s>1$ and where
+$s<-1$. Connectedness gives points $p_\pm$ with $s(p_\pm)=\pm1$. The rest of the proof takes place
+on $M$ in the orientable case and on the connected double cover in the nonorientable case.
+
+\step{A path on which at least one distance stays large}
+Let $\Phi_t$ be the forward flow of $X$. For $1<b<2$ put
+\[
+ E_b=\{\max(r_+,r_-)>b\}.
+\]
+This open set contains $p_+$ and $p_-$ and is forward invariant.
+A path between them inside $E_b$ must cross $s=0$, where the two
+distances agree. We use the flow to move a connecting path into $E_b$.
+
+On the complement of $E_b$, $|X|^2+(1+|s|)^2\le b^2$, whence $\nabla^2h=I+sS\ge(2-b)g$. Every
+critical point in the complement is an isolated nondegenerate minimum. Their set is compact and
+hence finite. A trajectory starting at any other point of the complement enters $E_b$ in finite
+positive time. Otherwise $\frac{\dd}{\dd t}|X|^2\ge2(2-b)|X|^2$ would make $|X|$ unbounded.
+
+In dimension at least two, we can join $p_+$ to $p_-$ by a path avoiding these finitely many
+points. The increasing family of open sets $\Phi_{-t}(E_b)$ covers the path. The compact path image
+is covered by finitely many of these sets. Taking the largest of their times gives one $T$ for
+which the entire path lies in $E_b$ after flowing for time $T$. Joining its endpoints to $p_+$ and
+$p_-$ along their flow lines gives a path in $E_b$ between the original endpoints. At some point on
+it, $s=0$ and hence $r_+=r_-=\sqrt{1+|F|^2}>b$. Letting $b\uparrow2$ and using compactness, we
+obtain a point where both distances are at least $2$.
+
+\step{The radius estimate}
+The function $\min(r_+^2,r_-^2)$ need not be differentiable.
+Nevertheless, at its maximum we must have $X=0$, since otherwise
+both terms would strictly increase along the flow. There $F=sN$, and the smaller of the two distances is
+$\big||F|-1\big|\ge2$. It follows that $|F|\ge3$, contrary to our normalization.
+
+\step{Sharpness}
+We check the normalization of Gromov's example
+\cite[\S\,4.A, example~(1)]{controlled}. Write $z=(z_1,z')\in S^{n-1}$ and consider the immersion of $S^1\times S^{n-1}$ given by
+\[
+ (u,z)\longmapsto\big((2+z_1)e^{iu},z'\big)\in\mathbb C\times\R^{n-1}.
+\]
+A unit normal is $(z_1 e^{iu},z')$. The principal curvature in the directions tangent to the sphere
+factor is $-1$, and the curvature in the circle direction is $-z_1/(2+z_1)$. The image is centrally
+symmetric, its greatest distance from the center is $3$, and its maximum absolute principal
+curvature is $1$. For $n=2$ the source is $\T^2$, so $C_2=3$.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\section{Rigidity from a simple constant principal curvature}\label{s:focal}
+
+For curvature spheres and focal maps see Cecil \cite[\S\,1]{cecil}.
+The quotient by connected components of fibers is the Stein
+factorization of a constant-rank map from a closed manifold
+\cite[\S\,2]{zanetic}. We describe its charts to separate the
+sheets of the focal image, identify the quotient as a two-torus
+and recover the full normal circles.
+
+\Needspace{5\baselineskip}
+\begin{theorem}\label{t:focal}
+Let $F:\mathbb T^3\to\mathbb R^4$ be a smooth immersion. Suppose that one fixed nonzero number is a
+simple eigenvalue of its shape operator at every point. If $\rho$ is its smallest enclosing radius
+and $\kappa$ its maximum absolute principal curvature, then $\rho\kappa\ge1+2\sqrt2$. Equality
+holds precisely for the standard tube about the Clifford torus and its finite covers, up to a
+Euclidean similarity.
+\end{theorem}
+
+We use the constant-radius case of Corollary~\ref{t:sharp} and
+Theorem~\ref{m:canalequality}, proved independently in
+Section~\ref{m:envelopes}. A regular tube of constant radius $r$
+on the full unit normal circle bundle of an immersed two-torus,
+with $\kappa\le1$ and contained in a ball of radius $R$, satisfies
+\[
+                 R\ge r+\sqrt2(r+1)\ge L_* .
+\]
+At $R=L_*$ the tube is a finite cover of~\eqref{intro:G}
+up to rigid motion. We show why this applies without any
+a priori assumption on the focal image.
+
+\begin{proof}
+The source and the ambient space are orientable, so the immersion has a global unit normal $N$.
+Reverse $N$ if necessary and write the given eigenvalue as $-1/r$ with $r>0$ constant. The focal
+map $C=F-rN$ has differential $dC=dF\circ(I+rS)$ of rank two everywhere. Each nonempty fiber is a
+compact one-dimensional manifold, and each of its components is a circle.
+
+\step{Separating the sheets of the focal image}
+We quotient by \emph{connected components} of fibers. Taking the image
+of $C$ directly could identify two sheets at a self-intersection. Fix a component $L$ of $C^{-1}(y)$. In overlapping constant-rank charts along
+$L$, the image of $dC$ at points of $L$ is a fixed two-plane $V$. Let $P$ be orthogonal projection
+onto $V$. Then $p=P(C-y)$ is a submersion near $L$ and $\ker dp=\ker dC$. The projection $P$ is
+locally invertible on each image sheet. Thus $p^{-1}(0)=L$ in a neighborhood of $L$. Take a small
+open tubular neighborhood $U$ of $L$ with closure in this neighborhood. Since $p(\partial U)$
+misses zero, choose an open disk $W\subset V$ about zero disjoint from
+$p(\partial U)$. For each compact $K\subset W$, its preimage in $U$
+is closed in $\overline U$ and hence compact. Thus the submersion
+$p:U\cap p^{-1}(W)\to W$ is proper. Its image is open and closed in
+$W$ and contains zero, so it is onto. After shrinking $W$, Ehresmann's
+fibration theorem gives a product $L\times W$.
+Equivalently, lift radial segments in the disk along the orthogonal complement of $\ker dp$.
+Properness ensures that the lifts exist for the full length of each segment. The map $C$ is
+constant on each circle, and $P(C-y)$ recovers the disk coordinate. Hence a given value of $C$
+corresponds to just one circle within this chart. Its fiber cannot cross $\partial U$, so the
+circle is an entire connected component of that fiber.
+
+\step{The quotient is a two-torus}
+These disks give charts on the quotient $B$ by the connected components of the fibers. The
+transition maps are smooth, being given by two projections of the same local image sheet. Distinct
+image points have disjoint neighborhoods in the ambient space. Two components over the same image
+point can be enclosed in disjoint tubular neighborhoods, and the saturated disk charts just
+constructed separate them in the quotient. Thus $B$ is Hausdorff. It is a continuous image of a
+compact space, so finitely many such charts cover it. The map $q:\mathbb T^3\to B$ is a circle
+bundle, and $C=c\circ q$ for an immersion $c:B\to\mathbb R^4$ of a closed connected surface. By the
+homotopy exact sequence of the bundle, $\pi_1(B)$ is the quotient of $\mathbb Z^3$ by a cyclic
+subgroup. It is abelian of free rank at least two. The classification of closed surfaces gives
+$B\cong\mathbb T^2$.
+
+\step{Recovering the full tube}
+Finally, $N$ is orthogonal to the image of $dC$, so $x\mapsto(q(x),N(x))$ takes values in the unit
+normal circle bundle of $c$. Along $\ker dq$ we have $dN=dF/r$, which is nonzero on nonzero
+vertical vectors, while $dq$ has full rank transversely. Hence this map is a local diffeomorphism.
+Its source is compact and the entire normal circle bundle is connected, so the map is a surjective
+finite covering. It follows that $F=c\circ q+rN$ covers the full constant-radius tube. The
+underlying envelope is everywhere regular and has the same enclosing radius and maximum absolute
+principal curvature as $F$. Dilation by $\kappa(F)$ gives maximum
+absolute principal curvature one and smallest enclosing radius
+$\rho(F)\kappa(F)$. Applying the tube estimate at this scale gives
+the bound and the asserted rigidity. Conversely, on~\eqref{intro:G}
+the two horizontal principal curvatures are at least $-1/3$.
+Thus the fiber curvature $-1$ is simple everywhere, also on each
+finite cover.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\section{Regular envelopes of spheres centered on a two-torus}
+\label{m:envelopes}
+
+In~\eqref{intro:G}, fixing $(u,v)$ and varying $\theta$ traces
+the unit normal circle over a point of a flat two-torus. We allow
+both the core and the radius to vary. For a classical constant-radius
+example over a torus of revolution in $\R^3\subset\R^4$, see
+Pinkall's construction in Cecil \cite[Example~1.1]{cecilcompact}.
+The fiber curvature bounds $r$ from below. The other two curvatures
+control the curvature ellipse of the core. We integrate this second
+estimate against the position vector to bound the enclosing radius.
+The Gaussian curvature term that survives the integration determines
+the sign condition for the sharp bound.
+
+\subsection*{Geometry of the envelope} Let $c:\mathbb T^2\to\mathbb R^4$ be a smooth immersion
+and let $g$ be its induced metric. A variable radius will mean a
+smooth positive function $r$ that may also be constant. For
+$|\nabla r|_g<1$, define on the unit normal circle bundle of $c$
+\begin{equation}\label{m:envelope}
+ q=\sqrt{1-|\nabla r|^2},\qquad
+ \nu=-\mathrm dc(\nabla r)+qn,\qquad F(y,n)=c(y)+r(y)\nu(y,n).
+\end{equation}
+Here $n$ ranges over all unit normal vectors at each point of the core. The identities $|\nu|=1$
+and $\langle\nu,\mathrm dc(v)\rangle=-\mathrm dr(v)$ imply $\nu\perp\mathrm dF$. We assume that $F$
+is an immersion, so it is a regular envelope of the spheres with centers $c(y)$ and radii $r(y)$.
+When the unit normal circle bundle is trivial the parameter manifold
+is a three-torus. In this section $g$ and $\nabla$ refer to the core.
+The symbols $h$ and $D$ will also denote quantities on the core, as
+specified below.
+
+\Needspace{11\baselineskip}
+\begin{lemma}\label{m:corelemma}
+Suppose that the regular envelope \eqref{m:envelope} lies in a ball of radius $R$ and has maximum
+absolute principal curvature at most $1$. Take the center of the ball as origin and write
+$r_{\min}=\min r$, $d_0=r_{\min}+1$ and $\rho_c=R-r_{\min}$. Then $r_{\min}\ge1$ and $|c|+r\le R$.
+Put
+\[
+ d=r+1,\qquad \phi=d^2/2,\qquad h=dq,\qquad D=g-\nabla^2\phi .
+\]
+The normal-vector-valued second fundamental form $\mathrm{II}_c$ of
+the core satisfies
+\begin{equation}\label{m:corebound}
+ h|\mathrm{II}_c(v,v)|\le D(v,v)\quad(v\in T\mathbb T^2),\qquad h\ge d_0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We will use the entire fiber twice, first to estimate the support
+function and then to optimize over all normal directions.
+
+\step{The ball constraint and the fiber curvature}
+Fix a unit vector $e\in\mathbb R^4$. At a maximum of $c\cdot e+r$, the tangential component of $e$
+is $-\mathrm dc(\nabla r)$. Its normal component has length $q>0$, so $e=\nu$ for some $n$. It
+follows that $\max(c\cdot e+r)=F(y,n)\cdot e\le R$. Taking the supremum over directions at each
+point gives $|c|+r\le R$. Along a normal circle fiber we have $\mathrm dF=r\,\mathrm d\nu$, so the
+principal curvature of the fiber direction is $-1/r$. Hence $r\ge1$.
+
+\step{The two remaining principal curvatures}
+At $(y,n)$ put $P_v=\mathrm dc(v)+\mathrm dr(v)\nu$. The map $v\mapsto P_v$ identifies the tangent
+space of the core with the two-plane in $\nu^\perp$ orthogonal to the tangent to the fiber. The
+form $g_*(v,w)=\langle P_v,P_w\rangle=g(v,w)-\mathrm dr(v)\mathrm dr(w)$ is positive definite. Lift
+$v$ to the normal circle bundle, adjusting its vertical component so that $\mathrm d\nu(v)$ is also
+orthogonal to the fiber tangent. This adjustment is possible since $\mathrm d\nu$ is a nonzero
+multiple of the fiber tangent in the vertical direction. Covariantly differentiating
+$\langle\nu,\mathrm dc(w)\rangle=-\mathrm dr(w)$ gives
+\[
+ -\langle\mathrm d\nu(v),P_w\rangle
+ =\nabla^2 r(v,w)+q\langle\mathrm{II}_c(v,w),n\rangle
+ =g_*(B_n v,w).
+\]
+The operator $B_n$ so defined is self-adjoint for $g_*$. Moreover, $\mathrm d\nu(v)=-P_{B_n v}$ and
+$\mathrm dF(v)=P_{(I-rB_n)v}$. If $b$ is an eigenvalue of $B_n$, regularity gives $1-rb\ne0$, and
+the corresponding principal curvature of the envelope is $b/(1-rb)$.
+
+\step{Choosing the sign of the denominator}
+At the maximum of $c\cdot e+r$ used above, with $\nu=e$, the form $g_*(B_n\,\cdot,\cdot)$ is
+precisely the Hessian of this function. Both eigenvalues of $I-rB_n$ are positive there. The normal
+circle bundle is connected and $I-rB_n$ is nonsingular throughout, so its number of positive
+eigenvalues is constant. Thus $1-rb>0$ everywhere, and the inequality $b/(1-rb)\le1$ gives
+$b\le1/(r+1)$. Choosing the unit normal on the full normal circle that maximizes
+$\langle\mathrm{II}_c(v,v),n\rangle$, we obtain
+\[
+ \nabla^2r(v,v)+q|\mathrm{II}_c(v,v)|
+ \le\frac{|v|^2-\mathrm dr(v)^2}{r+1}.
+\]
+Since $\nabla^2\phi=d\nabla^2r+\dd r\otimes\dd r$, multiplication
+by $d$ gives the first inequality in~\eqref{m:corebound}.
+
+\step{A lower bound for $h$}
+In particular $\nabla^2\phi\le g$. Starting at any $y$, follow the geodesic of initial velocity $-\nabla\phi(y)$
+up to time $1$. Compactness ensures that the geodesic exists, and integration of the Hessian bound
+gives $\min\phi\le\phi(y)-|\nabla\phi(y)|^2/2$. The identity $h^2=d^2-|\nabla\phi|^2$ now gives
+$h\ge d_0$.
+\end{proof}
+
+\subsection*{The Gaussian curvature term on the core}
+
+Gauss--Bonnet gives $\int K_g\,dA_g=0$ on the torus.
+For a variable radius we must integrate $K_g$ against a weight.
+We now compute that weight. Write $r_0=r_{\min}$ and keep the notation of
+Lemma~\ref{m:corelemma}. Thus $\rho_c=R-r_0$, $d_0=r_0+1$, $h\ge d_0$
+and $D\ge0$. We denote the center of the ball by $O$ and take it as
+the origin. All determinants, traces, and
+adjugates in this subsection are taken with respect to the metric $g$ of the core. We write $K_g$
+and $A$ for its Gaussian curvature and area, and $c^\top=\nabla(|c|^2/2)$ for the tangential
+component of the position vector.
+
+\Needspace{5\baselineskip}
+\begin{theorem}\label{t:defect}
+Suppose that the core is a closed connected two-torus and that the sphere envelope is regular on
+the entire unit normal circle bundle, with $|k_i|\le1$. Let
+$\overline B(O,R)$ contain its image and compute the core data of
+Lemma~\ref{m:corelemma} with $O$ as origin. Set
+\begin{equation}\label{t:E}
+ E_O=\int_{\mathbb T^2} K_g\!
+ \left(\frac{\rho_c d^2}{\sqrt2\,d_0}
+            -\langle\nabla\phi,c^\top\rangle_g\right)\,dA_g .
+\end{equation}
+Then
+\begin{equation}\label{t:area}
+ 2A\le \frac{\sqrt2\,\rho_c}{d_0}A+E_O .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We want to integrate the Hessian of $|c|^2/2$ against
+$\operatorname{adj}D$. This pairs the position vector with the
+weighted trace $\mathcal H_D=\operatorname{tr}(\operatorname{adj}D\,\mathrm{II}_c)$.
+The following pointwise estimate will keep track of the curvature
+term in that pairing.
+
+\step{The curvature ellipse}
+We claim that
+\begin{equation}\label{t:ellipse}
+                  \sqrt2\, h|\mathcal H_D|\le 2\det D+h^2K_g .
+\end{equation}
+Let $D_\varepsilon=D+\varepsilon g$ and choose a $D_\varepsilon$-orthonormal tangent basis
+$v_1,v_2$. Put $Q_{ij}=h\,\mathrm{II}_c(v_i,v_j)$ and write
+\[
+ m=(Q_{11}+Q_{22})/2,\qquad a=(Q_{11}-Q_{22})/2,\qquad b=Q_{12}.
+\]
+For $v=v_1\cos\theta+v_2\sin\theta$, inequality \eqref{m:corebound} gives
+$|m+a\cos(2\theta)+b\sin(2\theta)|\le1$. The Gram determinant of $g$ in this basis is
+$(\det D_\varepsilon)^{-1}$. The Gauss equation of the core therefore gives
+\[
+           |a|^2+|b|^2=|m|^2-\frac{h^2K_g}{\det D_\varepsilon}.
+\]
+Choose an orthonormal basis $w_1,w_2$ of the normal plane such that $m\cdot w_i=|m|/\sqrt2$. When
+$m=0$, any orthonormal basis will do. Projecting the curvature ellipse onto each $w_i$ and
+maximizing over $\theta$ gives
+\[
+       (a\cdot w_i)^2+(b\cdot w_i)^2\le(1-|m|/\sqrt2)^2 .
+\]
+Adding the two inequalities and using the Gauss equation yields
+$2\sqrt2\,|m|\le2+h^2K_g/\det D_\varepsilon$. Since
+$2m=h\operatorname{tr}(D_\varepsilon^{-1}\mathrm{II}_c)$, multiplication by $\det D_\varepsilon$
+and passage to the limit $\varepsilon\downarrow0$ prove \eqref{t:ellipse}. Its right-hand side is
+nonnegative even at points where $K_g<0$.
+
+\step{Integration on the core}
+On a surface, $\operatorname{adj}\nabla^2\phi=(\Delta\phi)I-\nabla^2\phi$. Commuting covariant
+derivatives gives
+\[
+ \operatorname{div}(\operatorname{adj}D)=K_g\nabla\phi,\qquad
+ 2\det\nabla^2\phi
+   =\operatorname{div}\!\left((\operatorname{adj}\nabla^2\phi)\nabla\phi\right)+K_g|\nabla\phi|^2 .
+\]
+Integrating $\det D=1-\Delta\phi+\det\nabla^2\phi$ on the closed core, we obtain
+\begin{equation}\label{t:det}
+ \int\det D\,dA_g=A+\tfrac12\int K_g|\nabla\phi|^2\,dA_g,\qquad
+ \int\operatorname{tr}(\operatorname{adj}D)\,dA_g=2A .
+\end{equation}
+Here and below, integrals without a specified domain are taken over the core. Contracting
+$\nabla^2(|c|^2/2)=g+\langle c,\mathrm{II}_c\rangle$ with $\operatorname{adj}D$ and integrating by
+parts gives
+\[
+ 2A=-\int\langle c,\mathcal H_D\rangle\,dA_g
+             -\int K_g\langle\nabla\phi,c^\top\rangle_g\,dA_g .
+\]
+Since $|c|\le\rho_c$ and $h\ge d_0$, we can use~\eqref{t:ellipse} to estimate
+the first term as follows.
+\[
+ -\int\langle c,\mathcal H_D\rangle\,dA_g
+ \le \frac{\rho_c}{\sqrt2\,d_0}\int (2\det D+h^2 K_g)\,dA_g .
+\]
+The sign of $K_g$ alone is immaterial here because the full
+integrand on the right is nonnegative. By~\eqref{t:det},
+\[
+ \int(2\det D+h^2K_g)\,dA_g
+ =2A+\int K_g\bigl(|\nabla\phi|^2+h^2\bigr)\,dA_g
+ =2A+\int K_gd^2\,dA_g .
+\]
+Combining the two curvature integrals yields~\eqref{t:area}.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\begin{corollary}\label{t:sharp}
+Under the hypotheses of Theorem~\ref{t:defect}, if $E_O\le0$ in
+\eqref{t:E}, then
+\[
+             R\ge r_0+\sqrt2(r_0+1)\ge1+2\sqrt2 .
+\]
+The sign condition holds for a flat core with variable radius, for a
+constant radius on any torus core, and more generally whenever $r$ takes a
+single constant value on a neighborhood of $\operatorname{supp}K_g$.
+
+To compare products $\rho\kappa$, first dilate by $\kappa$ and use a
+smallest enclosing ball of the rescaled envelope to compute $E_O$.
+The minimum of $\rho\kappa$ is $1+2\sqrt2$ in the class defined by
+$E_O\le0$ at this scale and in each of the three classes above.
+\end{corollary}
+
+\begin{proof}
+Inequality \eqref{t:area} gives $\rho_c\ge\sqrt2 d_0$. The bound on the fiber principal curvature
+gives $r_0\ge1$, which proves the estimate. If $K_g\equiv0$, then $E_O=0$. If $r$ takes a single
+constant value near $\operatorname{supp}K_g$, the term involving $\nabla\phi$ vanishes, and the
+other term is a constant multiple of $\int K_g\,dA_g=2\pi\chi(\mathbb T^2)=0$. In particular,
+$E_O=0$ for constant radii.
+
+For sharpness take $c(u,v)=(2e^{iu},2e^{iv})$ and $r=1$.
+The core is flat and the full envelope is~\eqref{intro:G},
+with $\rho\kappa=L_*$ as computed in the introduction.
+\end{proof}
+
+\subsection*{Equality for sphere envelopes}
+
+\Needspace{5\baselineskip}
+\begin{theorem}\label{m:canalequality}
+Under the hypotheses of Theorem~\ref{t:defect}, suppose $E_O\le0$
+and $R=1+2\sqrt2$. Then $r\equiv1$ and the core is
+a finite cover of the standard Clifford torus in the three-sphere of radius $2\sqrt2$. Up to a
+rigid motion, the full envelope is a finite cover of \eqref{intro:G}.
+\end{theorem}
+
+\begin{proof}
+The main issue is to pass from equality in the integrated bound
+to constancy of the radius on the entire core.
+
+\step{Where the weighted trace is nonzero}
+Equality in $R=r_0+\rho_c\ge r_0+\sqrt2(r_0+1)\ge1+2\sqrt2$ gives $r_0=1$ and
+$\rho_c=\sqrt2d_0=2\sqrt2$. Inequality \eqref{t:area} also forces $E_O=0$. The pointwise estimates
+used in its proof read
+\[
+ -\langle c,\mathcal H_D\rangle
+ \le |c|\,|\mathcal H_D|
+ \le\rho_c|\mathcal H_D|
+ \le\frac{\rho_c h}{d_0}|\mathcal H_D|
+ \le\frac{\rho_c}{\sqrt2 d_0}(2\det D+h^2K_g).
+\]
+The integrals of the two outer terms agree. The difference in each successive inequality is
+continuous and nonnegative and therefore vanishes everywhere. On the open set
+$U=\{y:\mathcal H_D(y)\ne0\}$, we have $|c|=\rho_c$ and $c$ points in the direction opposite to
+$\mathcal H_D$. Since $|c|+r\le R$, this gives $r=r_0$ throughout $U$. In particular $D=g$ there,
+and $\mathcal H_D=\operatorname{tr}_g\mathrm{II}_c$. Taking the Laplacian of $|c|^2/2$ on $U$, we
+find
+\[
+ 0=2+\langle c,\mathcal H_D\rangle,\qquad
+ |\mathcal H_D|=2/\rho_c\quad\text{on }U .
+\]
+Continuity thus makes $U$ closed as well.
+
+\step{Excluding an empty $U$}
+If $U$ were empty, equality in the last pointwise estimate would give $2\det D+h^2K_g=0$
+everywhere. Since $D\ge0$ and $h>0$, we would have $K_g\le0$. Gauss--Bonnet on the torus would then
+force $K_g\equiv0$ and hence $\det D\equiv0$. But at a maximum of $r$ we have $\nabla^2\phi\le0$
+and $D\ge g$. Thus $U$ is nonempty, and connectedness makes it the whole core. In particular,
+$r=r_0$, $|c|=\rho_c$, and the trace of the Euclidean second fundamental form is $-2c/\rho_c^2$.
+Subtracting the normal contribution of the sphere of radius $\rho_c$ shows that the core is minimal
+in this sphere.
+
+\step{Flatness in the sphere}
+Write its principal curvatures within the sphere as $\lambda,-\lambda$. Along either principal
+direction the Euclidean normal curvature vector has orthogonal radial and spherical normal
+components, with total squared length $\rho_c^{-2}+\lambda^2$. Since $h=d_0$ and $D=g$, inequality
+\eqref{m:corebound} gives
+\[
+ \rho_c^{-2}+\lambda^2\le d_0^{-2}=2\rho_c^{-2}.
+\]
+The Gauss equation in the sphere now yields $K_g=\rho_c^{-2}-\lambda^2\ge0$. Applying Gauss--Bonnet
+again gives $K_g\equiv0$, so the two principal curvatures are everywhere $1/\rho_c$ and
+$-1/\rho_c$.
+
+\step{Identifying the covering}
+To identify the flat minimal torus, choose orthogonal unit principal fields on its universal cover.
+The principal curvatures are distinct and constant. The Codazzi equation then makes the connection
+one-form vanish on both fields, so the principal frame is parallel. The lifted metric is complete
+and flat. The parallel frame therefore supplies arc-length coordinates $(a,b)$ on the Euclidean
+plane. In these coordinates its metric and its second fundamental form within the sphere agree with
+those of
+\[
+ c_*(a,b)=\frac{\rho_c}{\sqrt2}
+       \big(e^{i\sqrt2 a/\rho_c},e^{i\sqrt2 b/\rho_c}\big),
+\]
+after reversing the normal or interchanging the coordinates to order the principal curvatures.
+Uniqueness in the fundamental theorem of hypersurfaces in a sphere identifies the two immersions by
+an ambient isometry. The map from the core to the standard Clifford torus is consequently a local
+diffeomorphism and, by compactness and connectedness, a finite covering. The constant-radius
+envelope uses the entire unit normal circle at each core point and is the pullback of the standard
+envelope under this covering. With $r_0=1$ and $\rho_c/\sqrt2=2$, the standard envelope is
+precisely \eqref{intro:G}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+Applying the tube estimate to an arbitrary immersed core answers
+Gromov's Clifford tori extremality problem \cite[p.~40]{expansionlater}
+in dimension two.
+
+\begin{corollary}\label{cor:fourball}
+Every smooth immersion $f:\T^2\to\R^4$ satisfies
+\[
+             \rho(f)K_{\max}(f)\ge\sqrt2 .
+\]
+Up to similarity, equality holds precisely for finite covers of
+$S^1(1)\times S^1(1)$.
+\end{corollary}
+
+\begin{proof}
+We have $k=K_{\max}(f)>0$, since otherwise $\mathrm{II}_f=0$
+by polarization and the coordinates of $f$ would be harmonic,
+hence constant. For a smallest ball centered at $p$ set
+$c=2k(f-p)$, so $K_{\max}(c)=1/2$. For each unit normal $n$,
+the eigenvalues $a$ of $A_n$ satisfy $|a|\le1/2$ by
+$\langle A_nv,v\rangle=\langle\mathrm{II}_c(v,v),n\rangle$.
+
+On the full unit normal circle bundle of $c$ let $F(y,n)=c(y)+n$
+and $N(y,n)=n$. For the horizontal lift of $v$ under the normal
+connection and a vertical vector $w$, we have
+\[
+ \dd F(v,w)=\dd c((I-A_n)v)+w,\qquad
+ \dd N(v,w)=-\dd c(A_nv)+w .
+\]
+Since $I-A_n$ is invertible and the summands in $\dd F$ are
+orthogonal, $F$ is an immersion with unit normal $N$. Its
+principal curvatures $-1$ and $a/(1-a)$ lie in $[-1,1]$.
+This construction needs no trivialization of the circle bundle.
+
+Now $|F|\le R=2k\rho(f)+1$. Since $r\equiv1$, Gauss--Bonnet gives
+$E_O=0$ for $O=0$. Corollary~\ref{t:sharp} yields $R\ge1+2\sqrt2$.
+At equality, Theorem~\ref{m:canalequality} identifies $c$ as a
+finite cover of $S^1(2)\times S^1(2)$ up to rigid motion.
+
+Conversely, $S^1(1)\times S^1(1)$ has radius $\sqrt2$ by central
+symmetry. Its squared normal curvature in a unit direction $(u,v)$
+is $u^4+v^4\le1$, with equality along either factor. Finite covers
+preserve both quantities.
+\end{proof}
+
+Enomoto, Kitagawa and Umehara \cite[Theorem~A]{eku} prove rigidity
+for isometric immersions of a torus with the prescribed Clifford
+metric into the unit three-sphere. In Theorem~\ref{m:canalequality} and
+Corollary~\ref{cor:fourball} the metric on the core follows from
+equality in the radius estimate, and the covering degree can exceed one.
+
+Section~S2 of the supplement gives examples of both signs of $E_O$,
+proves nonattainment for flat cores with nonconstant radius, and
+treats a simple principal curvature constant only along its own
+principal direction. In that setting the focal construction yields
+a variable radius and the sign of $E_O$ remains a separate condition.
+
+\Needspace{8\baselineskip}
+\section{Sharp radius and equality for doubly warped three-tori}
+\label{m:section}
+
+In the usual construction of a rotational hypersurface one starts
+with a plane profile and computes the principal curvatures from it,
+as in Montaldo, Oniciuc and Ratto \cite[Equations~(2.7)--(2.8)]{mor}.
+For~\eqref{intro:G} the two circle radii trace the unit circle
+about $(2,2)$. Here we recover a plane curve from the meridional
+equations. The angular Gauss equation then fixes the angle between
+the two supporting lines.
+
+Take the ball center as origin. As in Section~\ref{s:offset}, put
+$s=\langle F,N\rangle$ and $X=F-sN$ for a global unit normal $N$.
+Use global product coordinates on $\T^3$, with meridional arclength
+$\theta$ of period $L$ and angles $u_1,u_2$ each of period $2\pi$.
+In these coordinates suppose that the induced metric
+and radial data have the form
+\begin{equation}\label{m:ansatz}
+ g=\mathrm d\theta^2+r_1(\theta)^2\mathrm du_1^2+
+                  r_2(\theta)^2\mathrm du_2^2,\qquad
+ X=x(\theta)\partial_\theta,\qquad s=s(\theta).
+\end{equation}
+Here $r_1,r_2$ are smooth positive periodic functions. We assume that the three coordinate unit
+vectors diagonalize the shape operator $S$ and that its eigenvalues $k_\theta,k_1,k_2$ depend only
+on $\theta$.
+
+\Needspace{5\baselineskip}
+\begin{theorem}\label{m:warped}
+Let $F:\T^3\to\overline B^4(R)$ be a smooth immersion with
+$\kappa(F)\le1$ and the above data relative to the ball center.
+Then $R\ge L_*=1+2\sqrt2$. If $R=L_*$, up to rigid motion and
+reparametrization, $F$ is a finite cover of
+the tube $G$ in~\eqref{intro:G}.
+Conversely, this embedding and all its finite covers have maximum absolute principal curvature $1$
+and smallest enclosing radius $L_*$.
+\end{theorem}
+
+\begin{proof}
+We first construct a plane curve from the intrinsic data. The
+coordinates of this curve will be the two warping functions, after
+constant rescalings, once we prove that the relevant axes are orthogonal.
+
+\step{A common rotation}
+Put $p_i=r_i'$ and $z_i=k_i r_i$, where the prime denotes differentiation with respect to $\theta$.
+The radial identities $\nabla X=I+sS$ and $\nabla s=-SX$, together with the Codazzi equation, give
+\begin{equation}\label{m:radial}
+ xp_i=r_i+sz_i,\qquad x'=1+sk_\theta,\qquad
+ s'=-k_\theta x,\qquad z_i'=k_\theta p_i .
+\end{equation}
+The last identity follows from $k_i'=(k_\theta-k_i)r_i'/r_i$. The plane spanned by the meridian and
+the $i$th circle direction has sectional curvature $-r_i''/r_i$, so its Gauss equation gives
+$p_i'=-k_\theta z_i$. These two linear equations show that the vectors $(p_i,z_i)$ have constant
+lengths and rotate together. Indeed, let $J(a,b)=(-b,a)$ and solve $O'=k_\theta JO$ with $O(0)=I$.
+Then
+\[
+ (p_i,z_i)=A_i O(\theta)\xi_i,\qquad A_i>0,\quad |\xi_i|=1 .
+\]
+Here $A_i$ denotes the constant
+length of $(p_i,z_i)$. If it vanished, \eqref{m:radial} would give $r_i=0$. A plane rotation is determined by its
+action on a single unit vector, so the periodicity of $(p_i,z_i)$ yields $O(\theta+L)=O(\theta)$.
+
+Consider the closed plane curve $\Gamma=O^{\mathsf T}(x,-s)$. Equation~\eqref{m:radial} gives
+\begin{equation}\label{m:gamma}
+ \Gamma'=O^{\mathsf T}(1,0),\qquad
+ |\Gamma''|=|k_\theta|\le1,\qquad
+ |\Gamma|^2=x^2+s^2\le R^2,\qquad
+ \Gamma\cdot\xi_i=r_i/A_i .
+\end{equation}
+At a minimum of $r_i$ we have $p_i=0$ and hence $A_i=|z_i|\le\min r_i$. Thus the entire unit-speed
+curve lies in the two half-planes $y\cdot\xi_i\ge1$.
+
+\step{A disk in the convex hull}
+For the classical rolling disk theorem for a convex domain, see
+Ayala \cite{ayala}. For a related decomposition as a Minkowski sum,
+see Boissonnat and Lazard \cite[Proposition~3]{bl}.
+Our curve may have self-intersections, so we give a support
+function argument for its convex hull. For a smooth closed
+immersed plane curve parametrized by arclength, if
+$|\Gamma''|\le1$, then
+\[
+ \operatorname{conv}(\Gamma)=K+\overline B^2(1)
+\]
+for some nonempty compact convex set $K$. To prove this, put $n(\alpha)=(\cos\alpha,\sin\alpha)$
+and let $H(\alpha)$ be the support value of the curve in direction $n(\alpha)$. At a point $p$
+attaining that value, the initial tangents for the two orientations are $\pm n'(\alpha)$. After
+traveling arclength $v\le\epsilon\le\pi/2$ in either orientation, the tangent has turned through an
+angle of magnitude at most $v$. Its projection on the corresponding direction
+$n(\alpha\pm\epsilon)$ is therefore at least $\sin(\epsilon-v)$. Integration gives
+\[
+ H(\alpha\pm\epsilon)\ge p\cdot n(\alpha\pm\epsilon)+1-\cos\epsilon .
+\]
+Writing $H_0=H-1$ and adding the inequalities yields
+$H_0(\alpha+\epsilon)+H_0(\alpha-\epsilon)\ge2H_0(\alpha)\cos\epsilon$. Hence $H_0''+H_0\ge0$ in
+the sense of distributions. Periodic mollification gives smooth $H_j\to H_0$ uniformly with
+$H_j''+H_j\ge0$. The curve $H_jn+H_j'n'$ has support value $H_j(\alpha)$ in direction $n(\alpha)$.
+Indeed, its derivative at $\beta$ equals $(H_j''+H_j)(\beta)n'(\beta)$, so its projection onto
+$n(\alpha)$ increases on $[\alpha-\pi,\alpha]$ and decreases on $[\alpha,\alpha+\pi]$. Each $H_j$
+is therefore the support function of a nonempty compact convex set. Uniform convergence of the
+support functions gives a Hausdorff limit $K$ for the corresponding convex sets. Adding the support
+functions of $K$ and the unit disk proves the decomposition.
+
+\step{The angular Gauss equation}
+For every $d\in K$, the disk $d+\overline B^2(1)$ is contained in the ball and in both half-planes
+obtained from \eqref{m:gamma}. Hence
+\begin{equation}\label{m:disk}
+ |d|\le R-1,\qquad d\cdot\xi_i\ge2 .
+\end{equation}
+If $\xi_1,\xi_2$ are orthogonal, these constraints immediately
+give $R-1\ge |d|\ge\sqrt{2^2+2^2}$. It remains to see why the angle
+must be a right angle.
+
+Set $c=\xi_1\cdot\xi_2$. The plane spanned by the two angular directions has sectional curvature
+$-p_1p_2/(r_1r_2)$. It follows that
+\begin{equation}\label{m:angledef}
+ k_1k_2-K_g(\partial_{u_1},\partial_{u_2})
+ =\frac{p_1p_2+z_1z_2}{r_1r_2}
+ =\frac{A_1A_2c}{r_1r_2},\qquad
+ 4\le (R-1)\sqrt{2+2c}.
+\end{equation}
+The inequality follows by adding the two inner product inequalities in \eqref{m:disk}. For an
+immersion the angular Gauss equation gives $c=0$, which proves the lower bound for $R$.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[c]{.46\linewidth}\centering
+\begin{tikzpicture}[scale=1.32,>=Stealth,font=\small]
+ \draw[->] (-.1,0)--(4.09,0) node[right] {$\xi_1$};
+ \draw[->] (0,-.1)--(0,4.09) node[above] {$\xi_2$};
+ \draw[black!55, densely dashed] (1,0)--(1,3.78) (0,1)--(3.78,1);
+ \draw[black!65] (3.82843,0) arc[start angle=0,end angle=90,radius=3.82843];
+ \draw[draw=ink,fill=shade,line width=.9pt] (2,2) circle[radius=1];
+ \draw[ink] (0,0)--(2,2) node[pos=.45,above,sloped,fill=white,inner sep=1.4pt] {$2\sqrt2$};
+ \draw[accent,line width=1.1pt] (2,2)--(2.707107,2.707107) node[midway,above left,inner sep=1.3pt] {$1$};
+ \fill[ink] (2,2) circle (1.55pt) node[below right,inner sep=1pt] {$d$};
+ \fill[accent] (2.707107,2.707107) circle (1.55pt) node[above right] {$L_*$};
+ \fill[ink] (1,2) circle (1.2pt) (2,1) circle (1.2pt);
+ \node[below left] at (0,0) {$0$};
+ \foreach \x in {1,2}{\draw (\x,.05)--(\x,-.05) node[below] {$\x$}; \draw (.05,\x)--(-.05,\x) node[left] {$\x$};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}
+\caption{The equality configuration in the plane of $\Gamma$.
+A unit disk inside both half-planes has center at distance at least
+$2$ from each coordinate axis. Its farthest point is therefore at
+distance at least $L_*=2\sqrt2+1$ from the origin. The dashed lines bound the half-planes.}
+\label{fig:disk}
+\end{minipage}
+\end{figure}
+
+\Needspace{9\baselineskip}
+\step{Equality}
+Suppose $R=L_*$. For each $d\in K$, orthogonality and
+\eqref{m:disk} give $8\le |d|^2\le (R-1)^2=8$. Thus both
+projections equal $2$ and $d=2\xi_1+2\xi_2$ (Figure~\ref{fig:disk}). Hence $\Gamma$ lies in the closed unit disk about this point. The periodic
+function $|\Gamma-d|^2/2$ has second derivative $1+(\Gamma-d)\cdot\Gamma''\ge0$. Its second
+derivative thus vanishes identically, and equality in the estimate gives $|\Gamma-d|=1$ and
+$\Gamma''=-(\Gamma-d)$. Taking $\xi_1,\xi_2$ as coordinate axes and choosing the origin and
+orientation of $\theta$, we obtain
+\[
+ \Gamma-d=(\cos\theta,\sin\theta),\qquad
+ r_1=A_1(2+\cos\theta),\quad r_2=A_2(2+\sin\theta).
+\]
+The meridian period $L$ is an integer multiple of $2\pi$, and $|k_\theta|=1$. Choose the normal so
+that $k_\theta=-1$. The equations $p_i'=-k_\theta z_i$ give $k_1=-\cos\theta/(2+\cos\theta)$ and
+$k_2=-\sin\theta/(2+\sin\theta)$. On the universal cover, $F$ and $G(\theta,A_1u_1,A_2u_2)$
+therefore have the same first and second fundamental forms. Uniqueness in the fundamental theorem
+of Euclidean hypersurfaces identifies the two immersions by a fixed rigid motion. The
+$2\pi$-periodicity of each $u_i$ forces $A_i$ to be a positive integer, proving the assertion about
+covers. The converse follows from the computation in the introduction,
+since a finite covering preserves the image and pulls back the
+principal curvatures.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\section{Radial estimates and the conformal Laplacian}\label{s:method}\label{s:data}
+Return to an arbitrary immersed hypersurface. Center the ball at
+the origin and dilate by $\kappa(F)$, positive by the Hessian test
+at a farthest point. Now $|k_i|\le1$ and $|F|\le R$, where $R$
+equals the original product $\rho\kappa$ for a smallest ball.
+Use the induced metric $g$ and $S=-\dd N$, taking local normals
+if needed. As in Section~\ref{s:offset}, put
+\[
+ h=|F|^2/2,\qquad s=\ip{F}{N},\qquad X=\nabla h=F-sN,\qquad t=|X|^2 .
+\]
+The Gauss--Weingarten formulas give
+\begin{equation}\label{eq:basic}
+ \nabla_vX=(I+sS)v,\qquad \nabla s=-SX,\qquad \nabla t=2(I+sS)X .
+\end{equation}
+Containment gives $s^2+t\le R^2$. The curvature bound improves this
+inequality away from the extreme values of $s$. For $R\ge2$ we have
+\begin{equation}\label{eq:lens}
+ |s|\le R,\qquad 0\le t\le (R-1)^2-(|s|-1)^2.
+\end{equation}
+Indeed, fix $0<a<1$. Wherever $X\ne0$, the derivatives of $|F+aN|^2$ and $|F-aN|^2$ along $X$ are
+both strictly positive, since $I-aS$ and $I+aS$ are positive definite. The minimum of the two
+squared distances is globally defined, and at a point where it attains its maximum we must have
+$X=0$. At that point the smaller distance is
+$\big||F|-a\big|\le\max\{a,R-a\}=R-a$. Hence, everywhere on $M$,
+\[
+ t+(|s|-a)^2=\min\{|F+aN|^2,|F-aN|^2\}\le(R-a)^2 .
+\]
+Letting $a\uparrow1$ proves~\eqref{eq:lens} (Figure~\ref{fig:radial}).
+Taking the limit last allows $|k_i|=1$.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[c]{.46\linewidth}\centering
+\begin{tikzpicture}[scale=1.26,>=Stealth, font=\small]
+ \fill[fill=shade] (0,0)--(3,0) arc[start angle=0,end angle=120,radius=2]--cycle;
+ \draw[densely dashed,black!65] (3,0) arc[start angle=0,end angle=90,radius=3];
+ \draw[ink,line width=1pt] (3,0) arc[start angle=0,end angle=120,radius=2];
+ \draw[->] (-.14,0)--(3.36,0) node[right] {$s$};
+ \draw[->] (0,-.13)--(0,3.29) node[above] {$\sqrt t$};
+ \draw[thin,black!50] (1,0)--(1,2) node[midway,right,ink] {$R-1$};
+ \fill[ink] (1,0) circle (1.35pt);
+ \foreach \x/\z in {0/0,1/1,3/R}{\draw (\x,.055)--(\x,-.055) node[below] {$\z$};}
+ \node[anchor=west] at (1.4,2.86) {$s^2+t=R^2$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.50\linewidth}
+\caption{The radial region for $s\ge0$, drawn at $R=3$.
+The dashed arc comes from containment alone. Taking the smaller
+offset distance replaces it by an arc of radius $R-1$ about $(1,0)$.
+Reflecting across $s=0$ gives the other half of the region.}
+\label{fig:radial}
+\end{minipage}
+\end{figure}
+
+\Needspace{9\baselineskip}
+\subsection*{A criterion for positive scalar curvature}
+Let $n\ge3$ and take $\Delta=\Div\nabla$. For a metric $\bar g$ and a vector field
+$Y$ on $M$, put $c_n=4(n-1)/(n-2)$ and define
+\[
+      Q=\Sc_{\bar g}+\Div_{\bar g}Y-|Y|_{\bar g}^2/c_n .
+\]
+Write $\bar\nabla u$ for the gradient with respect to $\bar g$. For any
+smooth real-valued $u$, integration by parts on the closed manifold gives
+\begin{equation}\label{eq:conformal}
+ \int_M(c_n|\bar\nabla u|_{\bar g}^2+\Sc_{\bar g}u^2)\,\dd\mu_{\bar g}
+ =\int_M\big(c_n|\bar\nabla u+uY/c_n|_{\bar g}^2+Qu^2\big)\,\dd\mu_{\bar g}.
+\end{equation}
+A positive $Q$ forces the first eigenvalue of
+$-c_n\Delta_{\bar g}+\Sc_{\bar g}$ to be positive. We can thus use a pointwise inequality to produce a metric of
+positive scalar curvature. For the corresponding vector-field
+estimate for the Laplacian, see Bessa and Montenegro \cite{bm}.
+
+\subsection*{Choosing the metric and the vector field}
+Petrunin \cite[\S\,4]{petrunin} used an exponential test function
+of $h$ for the induced metric. In~\eqref{eq:conformal}, taking
+$\bar g=g$ and $Y=2X$ gives precisely this type of test, since for
+$u=e^{-2h/c_n}$ one has
+$Q=(-c_n\Delta_g u+\Sc_g u)/u$.
+Raffaelli \cite[\S\,2]{raffaelli} varies the radial test function
+on the induced metric to estimate the spherical average of squared
+normal curvature.
+We change the metric along $X$ and build $Y$ from the divergence-free
+Newton transformations of $S$. This removes derivatives of the
+second fundamental form from $Q$.
+
+Let $B$ be a smooth function of $h$, with derivative $B'$. Set
+\[
+ \bar g=g+B(h)\dd h\otimes\dd h,\qquad D=1+B(h)t,\qquad A_i=1+sk_i ,
+\]
+and assume $D>0$. Thus $D$ is the metric factor along $X$ when
+$X\ne0$. Write $\sigma_r$ for the elementary symmetric polynomial of
+degree $r$ in the $k_j$, with $\sigma_0=1$, and $\sigma_r^{(i)}$ for the
+same polynomial with $k_i$ omitted. Define the Newton transformations
+by $T_0=I$ and $T_r=\sigma_r I-T_{r-1}S$. In a principal frame,
+$T_re_i=\sigma_r^{(i)}e_i$.
+
+Choose $C^1$ functions $f_r(s,t)$ with $f_r(-s,t)=(-1)^r f_r(s,t)$.
+For each choice define
+\begin{align*}
+ Y&=D^{-1}\sum_{r=0}^{n-1} f_r T_rX,\\
+ U_i&=\sum_{r=0}^{n-1}f_r\sigma_r^{(i)},\\
+ H_0&=\sum_{r=0}^{n-1} f_r\big((n-r)\sigma_r+s(r+1)\sigma_{r+1}\big).
+\end{align*}
+In this frame $(DY)_i=U_iX_i$ and $H_0=\sum_i A_i U_i$.
+The trace identity follows by counting monomials in the sums
+\[
+ \sum_i\sigma_r^{(i)}=(n-r)\sigma_r,\qquad
+ \sum_i k_i\sigma_r^{(i)}=(r+1)\sigma_{r+1}.
+\]
+
+Changing the unit normal reverses the signs of both $s$ and $S$ and multiplies $T_r$ by $(-1)^r$.
+Thus $Y$ is defined on all of $M$. The Codazzi equation for $S$ gives
+the classical identity $\Div_g T_r=0$ \cite[Proposition~B]{reilly}. This follows
+inductively by differentiating $T_r=\sigma_r I-T_{r-1}S$ and using
+$\dd\sigma_r(S)[V]=\operatorname{tr}(T_{r-1}V)$. The two remaining terms in the divergence cancel
+by Codazzi.
+
+\subsection*{Tests in principal directions}
+To clear denominators we multiply by $D^2$. For $X$ parallel to
+the $i$th principal direction, $D^2\Sc_{\bar g}$ equals
+\begin{equation}\label{eq:scalar}
+ S_i^*=2\sum_{\substack{j<\ell\\j,\ell\ne i}}
+       (D^2 k_j k_\ell+DB A_j A_\ell)
+   +2\sum_{j\ne i}\big[D k_i k_j+(B A_i+B't/2)A_j\big].
+\end{equation}
+The corresponding value of $D^2Q$ is
+\begin{equation}\label{eq:Pi}
+ \begin{aligned}
+ P_i={}&S_i^*+D H_0+Dt(-k_i\partial_sU_i+2A_i\partial_tU_i)\\
+       &-(BtA_i+B't^2/2)U_i-DtU_i^2/c_n .
+ \end{aligned}
+\end{equation}
+
+Here $B'$ is the derivative in $h=(s^2+t)/2$, and the partial
+derivatives of $U_i$ hold the principal curvatures fixed. We call the
+choice of $B$ and $f_r$ a \emph{certificate} at radius $R$ if it
+satisfies the tests below. Each test is an inequality in $s,t$.
+
+\Needspace{17\baselineskip}
+\begin{theorem}\label{thm:certificate}
+Fix $n\ge3$ and $R\ge2$. Take $B$ smooth on a neighborhood of
+$[0,R^2/2]$ and $f_r$ of class $C^1$ on a neighborhood of the closed
+region~\eqref{eq:lens}, with $f_r(-s,t)=(-1)^r f_r(s,t)$. Suppose
+$D>0$ on that region. On its half with $s\ge0$, assume the following
+inequalities at every vertex $k_j\in\{-1,1\}$ of the curvature cube.
+\begin{enumerate}
+\item Every principal-direction value $P_i$ is strictly positive.
+\item Whenever $B<0$ and both signs occur at the vertex, we have
+\[
+          P_i+\frac{Bt^2}{4c_n}(U_+-U_-)^2>0.
+\]
+Here $U_+$ and $U_-$ are the values of $U_i$ in directions with principal curvature $+1$ and $-1$,
+respectively, at that same vertex.
+\end{enumerate}
+Then for every smooth immersion $F:M^n\to\R^{n+1}$ of a closed
+manifold with $|F|\le R$ and $|k_i|\le1$, the conformal Laplacian of
+$\bar g$ has positive first eigenvalue. In particular $M$ admits a
+metric of positive scalar curvature.
+
+The tests have a common positive margin, and there is a $\delta>0$
+depending only on the certificate such that every immersion of a
+closed $n$-manifold admitting no metric of positive scalar curvature
+satisfies $\rho\kappa\ge R+\delta$. Up to permutation, the first test
+requires $2n$ inequalities and the second at most $2n-2$.
+\end{theorem}
+
+\begin{proof}
+We first derive~\eqref{eq:scalar} and~\eqref{eq:Pi}. We then show
+that mixing the directions adds a single variance term. This term
+explains the second test.
+
+\step{Scalar curvature of the deformed metric}
+Suppose first that $B>0$. Take $m=\sqrt B$ and choose $\Phi$ with $\Phi'=m$. The immersion
+$(F,\Phi(h))$ induces $\bar g$. The normal vectors $(N,0)$ and $(-m X,1)/\sqrt D$ are orthonormal.
+Their second fundamental forms are the bilinear form associated with $S$ and
+\[
+       D^{-1/2}\big(m(I+sS)+m' X\otimes X\big),
+\]
+respectively. Put $A=\mathrm{diag}(A_1,\ldots,A_n)$. The inverse
+metric $P=I-BXX^{\mathsf T}/D$ has principal minors of order two
+\[
+ P_{jj}P_{\ell\ell}-P_{j\ell}^2
+       =1-\frac{B}{D}(X_j^2+X_\ell^2).
+\]
+In the Gauss contraction these minors multiply
+$2(k_j k_\ell+B A_j A_\ell/D)$ for $j<\ell$. It remains to account
+for the rank-one term involving $m'$. Its square contributes zero.
+The cross term, using $2mm'=B'$ and $PX=X/D$, is
+\[
+ \frac{B'}{D^2}\Big(t\tr(PA)-X^{\mathsf T}AX/D\Big)
+ =\frac{B'}{D^2}\Big(t\tr A-X^{\mathsf T}AX\Big).
+\]
+Thus for fixed $t$ the scalar curvature is affine in the $X_i^2$.
+Setting $X_i^2=t$ gives~\eqref{eq:scalar}.
+
+To allow $B$ to change sign,
+replace it at a fixed point by $B+z$. The preceding graph construction applies for all sufficiently
+large $z$. Clearing denominators gives a polynomial identity in $z$, which also holds at $z=0$
+whenever $D>0$.
+
+\step{Dependence on the radial direction}
+Let $W=DY$. The relation $\dd\mu_{\bar g}=\sqrt D\,\dd\mu_g$ yields
+$D\Div_{\bar g}Y=\Div_g W-(2D)^{-1}\ip{\nabla D}{W}$.
+For $t>0$ set $w_i=X_i^2/t$, so $\sum_i w_i=1$. Differentiating
+$W=\sum_r f_rT_rX$ and $D=1+Bt$ using~\eqref{eq:basic} gives
+\begin{align*}
+ \Div_g W &= H_0+t\sum_i w_i
+   \big(-k_i\partial_sU_i+2A_i\partial_tU_i\big),\\
+ \tfrac12\ip{\nabla D}{W}
+   &=t\sum_i w_i\big(BA_i+B't/2\big)U_i.
+\end{align*}
+In the first line the derivatives of $T_r$ cancel by Codazzi.
+Thus both the divergence and the scalar curvature are weighted
+averages of their values in principal directions. The squared norm is
+\[
+ D^2|Y|_{\bar g}^2=t\left[\sum_i w_i U_i^2+Bt\left(\sum_i w_i U_i\right)^2\right].
+\]
+For $w_i=1$ the norm expression reduces to $DtU_i^2$,
+giving~\eqref{eq:Pi}. Subtracting the weighted average of these
+principal-direction potentials from the full expression gives
+\begin{equation}\label{eq:mix}
+ D^2Q=\sum_i w_iP_i+\frac{Bt^2}{c_n}\left[\sum_i w_i U_i^2-\left(\sum_i w_i U_i\right)^2\right].
+\end{equation}
+The bracket is a variance. It can lower the potential only where
+$B<0$. At $t=0$ the value in~\eqref{eq:Pi} is independent of the
+direction.
+
+\step{Reduction to the vertices}
+For fixed $s,t$ and $w_i$, the scalar curvature and divergence
+are affine in each $k_j$ separately. In particular $U_i$ omits $k_i$, so
+multiplying its derivatives by $k_i$ or $A_i$ preserves this property. The bracket in the squared norm is a nonnegative quadratic form in
+the $U_i$. For $B<0$ the weighted Cauchy--Schwarz inequality bounds it below by $D\sum_iw_iU_i^2$.
+Each $U_i$ is affine in each $k_j$ separately, so $D^2Q$ is concave in each coordinate. Minimizing successively in the coordinates therefore reduces the
+problem to the vertices of $[-1,1]^n$. At a vertex there are at most two values of
+$U_i$, denoted by $U_+$ and $U_-$. If $p$ is the total weight of the positive principal curvature
+directions, the variance is $p(1-p)(U_+-U_-)^2$, with $p(1-p)\le1/4$. This proves the sufficiency
+of the stated conditions. Once the sign of the distinguished principal curvature has been chosen,
+the remaining signs are determined up to permutation by the number of positive ones. The two
+vertices with all signs equal need no correction. There are thus at most $4n-2$ tests in all, and
+reversal of the unit normal leaves the identity unchanged.
+
+\step{From pointwise positivity to an excluded radius}
+Apply~\eqref{eq:conformal}.
+Since $Q>0$ on the compact manifold, the first eigenvalue is positive. If $u_1>0$ is a first
+eigenfunction with eigenvalue $\lambda_1$, the
+metric $u_1^{4/(n-2)}\bar g$ has scalar curvature
+$\lambda_1 u_1^{-4/(n-2)}>0$. If one verifies $P_i-D\eta>0$ and the corresponding corrected
+inequalities uniformly, then $Q\ge\eta/\max D$, which also bounds the first eigenvalue from below.
+On a nonorientable manifold the same integration uses the Riemannian volume density.
+
+For a vertex with both signs, combine the two tests by using
+\[
+ P_i+\frac{\min\{B,0\}\,t^2}{4c_n}(U_+-U_-)^2 .
+\]
+This expression is continuous across $B=0$. At vertices with only
+one sign use $P_i$. For $a\ge R$ parametrize the half-region of
+radius $a$ by
+\[
+ s=ax,\qquad t=y\big[(a-1)^2-(ax-1)^2\big],\qquad (x,y)\in[0,1]^2 .
+\]
+Keep $B$ and $f_r$ fixed, including the scales in their definitions.
+Their neighborhood domains make the resulting functions continuous
+in $(a,x,y)$ for $a$ close to $R$. At $a=R$ the finitely many tests
+and $D$ have a common positive minimum on the square. By uniform
+continuity they stay positive up to some $a=R+\delta$, independently
+of the immersion. If $\rho\kappa\le R+\delta$, centering a smallest
+ball and dilating by $\kappa$ would give an immersion to which the
+first conclusion applies at $a=R+\delta$. This excludes the entire
+interval for manifolds with the stated obstruction.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\section{An analytic bound and finite certificates}\label{s:bounds}
+The square-root bound in~\eqref{intro:psc} uses only $s^2+t\le R^2$.
+The finite checks use the smaller region~\eqref{eq:lens}.
+
+\subsection*{An estimate on the induced metric}
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:sqrt}
+Let $n\ge3$. If the product of the radius of an enclosing ball and the maximum absolute principal
+curvature of a closed immersed hypersurface is at most $\sqrt{n+1/10}$, its source manifold admits
+a metric of positive scalar curvature. At the normalized scale, the potential $Q$
+in~\eqref{eq:conformal} for the vector field chosen in the proof is at least $1/(100n)$. This bound
+admits a direct analytic proof.
+\end{lemma}
+\begin{proof}
+Set $B=0$ and write $R^2=n+1/10$ and $H=\sum k_i$. The choice $Y=2X$ gives
+\[
+ Q=(H+s)^2+(n-\textstyle\sum_i k_i^2)+(R^2-s^2-t)+t/(n-1)-1/10.
+\]
+Only the last term is negative. If the four preceding terms are
+small, then $H$ is close to $-s$, the curvatures are close in absolute
+value to one, and $s^2$ is close to $R^2$. To gain a positive multiple
+of $s^2$ in precisely this regime, take
+\[
+ Y=2X-\tau s T_1X,\qquad \tau=1/(5n^2).
+\]
+Write $z=H+s$, $g_0=n-\sum k_i^2$, and $d=R^2-s^2-t$. For $t>0$, set $w_i=X_i^2/t$. The $i$th
+eigenvalue of $T_1$ is $H-k_i$, so the combined change in the divergence and squared norm terms is
+\begin{align*}
+ &\tau s^2(n-1-g_0+n-s^2)
+  +\tau s[2s^2-(n-1)]z-\tau s^2z^2\\
+ &\quad+\tau t\sum_i w_i(k_i+4s/c_n)(H-k_i)
+     -\frac{\tau^2s^2t}{c_n}\sum_i w_i(H-k_i)^2.
+\end{align*}
+For $t=0$, the terms on the second line vanish. From $s^2\le R^2=n+1/10$ and $R^2\le4n/3$ we obtain
+$(1+|s|)^2\le4n$ and $|2s^2-(n-1)|\le(7/5)n$. We spend half of the original square $z^2$
+to control the two linear terms. Indeed, $a|z|\le z^2/4+a^2$ gives
+\begin{align*}
+ \tau |s[2s^2-(n-1)]z|&\le z^2/4+2\tau^2n^2s^2,\\
+ \tau t(1+|s|)|z|&\le z^2/4+6\tau^2n^2t.
+\end{align*}
+For the second line we used $t\le4n/3$. Since $H=z-s$,
+\[
+ (k_i+4s/c_n)(H-k_i)\ge-(1+|s|)|z|-(1+|s|)^2.
+\]
+The last square costs at most $4\tau nt$ after multiplication by
+$\tau t$. Finally $|H-k_i|\le n-1$ bounds the quadratic term in $\tau$
+from below by $-\tau^2n^3t/3$. Collecting terms gives
+\begin{align*}
+ Q\ge{}&(1/2-\tau s^2)z^2+(1-\tau s^2)g_0+d-1/10\\
+ &+s^2\big[\tau(n-1-1/10)-2\tau^2 n^2\big]
+   +t\big[1/(n-1)-4\tau n-6\tau^2n^2-\tau^2n^3/3\big].
+\end{align*}
+The coefficients of $z^2$ and $g_0$ are nonnegative. The coefficient of $s^2$ is at least $1/(10n)$ because
+$n-1-1/10-2/5\ge n/2$. The coefficient of $t$ is also at least $1/(10n)$, since
+$1-4/5-6/(25n)-1/75 \ge 1/10$ for $n\ge3$. Hence $Q\ge(d+s^2+t)/(10n)-1/10=1/(100n)>0$. This proves
+positivity of the conformal Laplacian. In each fixed dimension the uniform margin also permits a
+small increase in radius.
+\end{proof}
+
+\subsection*{Bounds in dimensions three through eleven}
+For a given radius $R$ we keep the curvature variables at the
+vertices specified by Theorem~\ref{thm:certificate}. To test the
+remaining variables we put
+\[
+ s=Rx,\qquad t=y\big[(R-1)^2-(Rx-1)^2\big],\qquad (x,y)\in[0,1]^2 .
+\]
+This covers the half-region $s\ge0$ in~\eqref{eq:lens}, including its
+boundary. Our choices of $B$ and $f_r$ make every test a polynomial
+in $x,y$. We subtract $D\eta$ before testing positivity, so the
+conclusion is $Q\ge\eta/\max D$.
+
+For example, in dimension three there are two choices for $k_i$ and
+three choices for the number of positive signs among the remaining
+two curvatures. This gives six tests. Four of the six have both signs
+present. Since the quintic weight changes sign, we also check the four
+variance corrections, each on the whole square. In dimension four
+$B=1/1000$, and in dimensions five through eleven $B=0$, so the
+principal directions suffice.
+
+\begin{table}[htbp]\centering
+\caption{Excluded radii for $\kappa\le1$ when the source admits
+no metric of positive scalar curvature. Each row uses a margin $D\eta$. The last column counts the rectangles over all tests in the row.}\label{tab:bounds}
+
+\begin{tabular}{ccccc}\toprule
+$n$ & Excluded radius $R$ & Margin $\eta$ & Tests & Terminal rectangles\\\midrule
+3&$167/50$&$1/100000$&10&831\\
+4&$33/10$&$1/1000$&8&157\\
+5&$7/2$&$1/1000$&10&75\\
+6&$18/5$&$1/1000$&12&37\\
+7&$19/5$&$1/1000$&14&23\\
+8&$4$&$1/1000$&16&49\\
+9&$7/2$&$1/1000$&18&47\\
+10&$7/2$&$1/1000$&20&74\\
+11&$7/2$&$1/1000$&22&81\\
+\bottomrule\end{tabular}
+\end{table}
+
+Section~S1 gives the rational coefficients, the basis for each parity
+of $r$ and the subdivision rule for Table~\ref{tab:bounds}. On each terminal
+rectangle all Bernstein coefficients of the test after subtraction
+of $D\eta$ are strictly positive. The basis functions are nonnegative
+and sum to one. In dimension three the weight satisfies
+$B\ge-9/100$, so $D\ge1-(9/100)(117/50)^2>1/2$.
+In the other rows $D\ge1$. The indicated parity extensions of $f_r$
+are $C^1$ on a neighborhood of the region and the weights are
+polynomials in $h$. Thus Theorem~\ref{thm:certificate} applies with
+a uniform margin in each dimension.
+
+\Needspace{5\baselineskip}
+\begin{corollary}\label{cor:all}
+Suppose that a closed manifold $M^n$, $n\ge3$, admits no metric of positive scalar curvature. Then
+every smooth immersion $F:M\to\R^{n+1}$ satisfies
+\[
+         \rho\kappa>\max\{\UniformBound,\sqrt{n+1/10}\}.
+\]
+In dimension three, $\rho\kappa>167/50$. These statements allow self-intersections and a nontrivial
+normal bundle. For example, the three-dimensional bound applies to $\T^3\#N^3$ for every closed
+orientable three-manifold $N^3$.
+\end{corollary}
+\begin{proof}
+For $3\le n\le11$, each excluded radius in Table~\ref{tab:bounds}
+is at least $\max\{\UniformBound,\sqrt{n+1/10}\}$. The strict margin in
+Theorem~\ref{thm:certificate} gives the assertion in these dimensions. For $n\ge12$ we have
+$\sqrt{n+1/10}>\UniformBound$, so Lemma~\ref{lem:sqrt} suffices. The first row gives the stronger
+bound in dimension three.
+For the connected sum, van Kampen's theorem gives a copy of
+$\mathbb Z^2$ in $\pi_1(\T^3\#N^3)$, so the obstruction of
+Schoen and Yau \cite{sy} applies. See also Fraser
+\cite[discussion following Theorem~2.14]{minsurf}.
+\end{proof}
+
+Applying the first row to $\T^3$ gives a single $\delta>0$
+that works for every immersion. Hence
+$C_3\ge167/50+\delta$. Together with~\eqref{intro:G} this
+proves~\eqref{intro:global}.
+
+\subsection*{Comparison and the remaining gap}\label{s:open}
+For tori, the bounds in Table~\ref{tab:bounds} improve on Gromov's
+band estimate \cite[\S\,1.3.C]{expansion} for $3\le n\le8$.
+The band estimate is stronger from dimension nine on. Section~S9
+of the supplement gives the comparison using the spectral formula in
+\cite[\S\,5.1]{expansionlater} and the band inequalities
+of \cite{cz,hkkz}. Section~S6 treats space forms and compares the
+estimates there with the average curvature bounds of \cite{raffdomain}.
+
+What would an immersion with $\kappa=1$ and $\rho<L_*$ look like?
+For a regular sphere envelope over a torus in a smallest ball,
+Theorem~\ref{t:defect} requires
+\[
+               E_O\ge A(2-\sqrt2\,\rho_c/d_0)>0 .
+\]
+This sign occurs at large radii (Section~S2). For immersed three-tori
+of constant mean curvature, Theorem~S7.1 gives a uniform lower bound
+strictly above $96/25>L_*$ for the product. Hence every minimizing sequence
+for $C_3$ eventually has nonconstant mean curvature.
+Section~S8 excludes an improvement by M\"obius transformations of $G$.
+
+The radial method faces a difficulty even for a fixed immersion.
+If $h$ is Morse on $\T^3$, some regular level has a closed component
+of genus at least two by \cite[Theorem~6.5 and Lemma~6.6]{saeki}.
+Its total curvature is negative by Gauss--Bonnet (Theorem~S3.1).
+If the weights tend uniformly to $+\infty$ on an interval about
+this level, the first eigenvalue of the conformal Laplacian is
+eventually negative (Theorem~S5.1).
+In the phase model~\textup{(S4.1)}, $x$ vanishes only at $0$ and
+$\pi$ modulo $2\pi$, so $\{x\ne0\}$ is dense as required in Section~S4.
+For any family of certificates as in Theorem~\ref{thm:certificate}
+with $R\uparrow L_*$, applying Theorem~S4.2 to this model gives
+\[
+ \sup_{0\le h\le R^2/2} B_R(h)
+ \ \ge\ \frac{b}{L_*-R}\log^2\!\frac{1}{L_*-R}
+\]
+for some $b>0$ and $R$ sufficiently close to $L_*$. This lower bound
+on the maximum gives no control over the location or width of an
+interval of large weights. The matching upper estimate in Section~S4
+applies only to the phase model.
+
+\Needspace{14\baselineskip}
+\section*{Statements and Declarations}
+\subsubsection*{Funding} To be supplied by the authors.
+\subsubsection*{Competing interests} To be supplied by the authors.
+\subsubsection*{Data and code availability}
+The companion supplement contains the auxiliary proofs and the
+verification of Table~\ref{tab:bounds} and the trace estimates in
+Section~S7. Online Resource~1 (the \texttt{anc/} directory in the
+source archive) contains the rational coefficients and verification code.
+The program \texttt{check\_all.py} uses exact arithmetic. A separate
+implementation, \texttt{independent\_3d.py}, reconstructs and verifies
+the ten tests at $167/50$ from the same coefficients using SymPy.
+\ifcertificatefiles
+The manifest and all 18 JSON tables are attached to this PDF.
+\IfFileExists{supplement.pdf}{The supplement is also attached.}{}
+\fi
+\subsubsection*{Use of generative artificial intelligence}
+GPT-6.2-Astra was used for mathematical exploration.
+GPT-6.3-Astra helped refine the language and presentation of the manuscript.
+
+\renewcommand{\bibliofont}{\small}
+\begin{thebibliography}{27}
+\raggedright
+\setlength{\itemsep}{3.5pt}
+
+\bibitem{ayala}
+J.~Ayala, \emph{On the Blaschke rolling disk theorem}, preprint (2021).
+\href{https://arxiv.org/abs/2104.05206}{arXiv:2104.05206}.
+
+\bibitem{bm}
+G.~P. Bessa and J.~F. Montenegro, \emph{An extension of Barta's
+theorem and geometric applications}, Ann. Global Anal. Geom.
+\textbf{31} (2007), 345--362.
+\href{https://doi.org/10.1007/s10455-007-9058-8}{doi:10.1007/s10455-007-9058-8}.
+
+\bibitem{bl}
+J.-D. Boissonnat and S.~Lazard,
+\href{https://www.cccg.ca/proceedings/1996/cccg1996_0003.pdf}{\emph{Convex hulls of bounded curvature}},
+in \emph{Proceedings of the 8th Canadian Conference on Computational
+Geometry}, Ottawa, 1996, 14--19.
+
+\bibitem{zanetic}
+V.~L. Carrara Zanetic, \emph{Submersions, maps of constant rank,
+submersions with folds and immersions}, RT--MAT 92-16,
+Universidade de S\~ao Paulo, 1992.
+\href{https://repositorio.usp.br/directbitstream/fe9c18b2-d50b-47fc-bdf6-6cb623beeb90/482274.pdf}{Technical report}.
+
+\bibitem{cecilcompact}
+T.~E. Cecil, \emph{Compact Dupin hypersurfaces}, Notices Int. Cong.
+Chin. Math. \textbf{9} (2021), no.~1, 57--68.
+\href{https://doi.org/10.4310/ICCM.2021.v9.n1.a4}{doi:10.4310/ICCM.2021.v9.n1.a4}.
+
+\bibitem{cecil}
+T.~E. Cecil, \emph{Using Lie sphere geometry to study Dupin hypersurfaces
+in $\mathbb R^n$}, Axioms \textbf{13} (2024), no.~6, article~399.
+\href{https://doi.org/10.3390/axioms13060399}{doi:10.3390/axioms13060399}.
+
+\bibitem{cz}
+S.~Cecchini and R.~Zeidler, \emph{Scalar and mean curvature comparison
+via the Dirac operator}, Geom. Topol. \textbf{28} (2024), 1167--1212.
+\href{https://doi.org/10.2140/gt.2024.28.1167}{doi:10.2140/gt.2024.28.1167}.
+
+\bibitem{chodoshli}
+O.~Chodosh and C.~Li, \emph{Immersions with small normal curvature},
+preprint (2026). \href{https://arxiv.org/abs/2602.15728}{arXiv:2602.15728}.
+
+\bibitem{chowwan}
+T.-K.~A. Chow and J.~Wan, \emph{Small normal curvature and three-manifold topology},
+preprint (2026). \href{https://arxiv.org/abs/2608.18002}{arXiv:2608.18002}.
+
+\bibitem{eku}
+K.~Enomoto, Y.~Kitagawa and M.~Umehara, \emph{Rigidity of the Clifford
+tori as immersed surfaces in the $3$-sphere}, preprint (2026).
+\href{https://arxiv.org/abs/2612.15986}{arXiv:2612.15986}.
+
+\bibitem{minsurf}
+A.~Fraser, \emph{Stability theory for minimal surfaces}, in
+\emph{Proceedings of the International Congress of Mathematicians 2026},
+vol.~4, SIAM, 2026, 139--159.
+\href{https://doi.org/10.1137/25M1805990}{doi:10.1137/25M1805990}.
+
+\bibitem{four}
+M.~Gromov, \emph{Four lectures on scalar curvature}, in
+\emph{Perspectives in Scalar Curvature}, vol.~1, World Scientific, 2023,
+1--514. \href{https://arxiv.org/abs/1908.10612}{arXiv:1908.10612}.
+\href{https://doi.org/10.1142/9789811273223_0001}{doi:10.1142/9789811273223\_0001}.
+
+\bibitem{expansion}
+M.~Gromov,
+\href{https://cims.nyu.edu/~gromov/lectures\%20on\%20Curvature\%202025/Expanding-Oct-13-2022-part\%201.pdf}{\emph{Curvature, expansion, Kolmogorov--Hilbert diameter and overtwisted immersions~I}},
+lecture notes, October~13, 2022.
+
+\bibitem{expansionlater}
+M.~Gromov, \emph{Curvature, expansion, Kolmogorov's diameter, Hilbert's
+rational designs and overtwisted immersions~I}, preprint, version~2 (2023).
+\href{https://arxiv.org/abs/2210.13256v2}{arXiv:2210.13256v2}.
+
+\bibitem{controlled}
+M.~Gromov, \emph{Lectures on immersions with controlled curvatures},
+preprint (2025). \href{https://arxiv.org/abs/2511.01796}{arXiv:2511.01796}.
+
+\bibitem{gl}
+M.~Gromov and H.~B. Lawson, Jr., \emph{Spin and scalar curvature in the
+presence of a fundamental group.~I}, Ann. of Math. (2) \textbf{111}
+(1980), 209--230. \href{https://doi.org/10.2307/1971198}{doi:10.2307/1971198}.
+
+\bibitem{hkkz}
+S.~Hirsch, D.~Kazaras, M.~Khuri and Y.~Zhang, \emph{Spectral torical
+band inequalities and generalizations of the Schoen--Yau black hole
+existence theorem}, Int. Math. Res. Not. IMRN \textbf{2024},
+no.~4, 3139--3175.
+\href{https://doi.org/10.1093/imrn/rnad129}{doi:10.1093/imrn/rnad129}.
+
+\bibitem{mendes}
+R.~A.~E. Mendes, \emph{Diameter and focal radius of submanifolds},
+Ann. Global Anal. Geom. \textbf{68} (2025), no.~2, article~4.
+\href{https://doi.org/10.1007/s10455-025-10010-7}{doi:10.1007/s10455-025-10010-7}.
+
+\bibitem{mor}
+S.~Montaldo, C.~Oniciuc and A.~Ratto, \emph{On cohomogeneity one
+biharmonic hypersurfaces into the Euclidean space}, J. Geom. Phys.
+\textbf{106} (2016), 305--313.
+\href{https://doi.org/10.1016/j.geomphys.2016.04.012}{doi:10.1016/j.geomphys.2016.04.012}.
+
+\bibitem{petrunin}
+A.~Petrunin, \emph{Gromov's tori are optimal}, Geom. Funct. Anal.
+\textbf{34} (2024), 202--208.
+\href{https://doi.org/10.1007/s00039-024-00663-0}{doi:10.1007/s00039-024-00663-0}.
+
+\bibitem{petver}
+A.~Petrunin, \emph{Veronese minimizes normal curvatures},
+preprint, version~2 (2025).
+\href{https://arxiv.org/abs/2408.05909v2}{arXiv:2408.05909v2}.
+
+\bibitem{raffdomain}
+M.~Raffaelli, \emph{Normal curvature bounds for immersions into
+Riemannian domains}, preprint (2026).
+\href{https://arxiv.org/abs/2606.03659}{arXiv:2606.03659}.
+
+\bibitem{raffaelli}
+M.~Raffaelli, \emph{Normal curvature of immersed tori of dimension at most
+$18$}, preprint (2026). \href{https://arxiv.org/abs/2608.13726}{arXiv:2608.13726}.
+
+\bibitem{reilly}
+R.~C. Reilly, \emph{Variational properties of functions of the mean
+curvatures for hypersurfaces in space forms}, J. Differential Geom.
+\textbf{8} (1973), 465--477.
+\href{https://doi.org/10.4310/jdg/1214431802}{doi:10.4310/jdg/1214431802}.
+
+\bibitem{saeki}
+O.~Saeki, \emph{Morse functions with sphere fibers}, Hiroshima Math.~J.
+\textbf{36} (2006), 141--170.
+\href{https://doi.org/10.32917/hmj/1147883401}{doi:10.32917/hmj/1147883401}.
+
+\bibitem{sy}
+R.~Schoen and S.-T. Yau, \emph{Existence of incompressible minimal
+surfaces and the topology of three dimensional manifolds with
+non-negative scalar curvature}, Ann. of Math. (2)
+\textbf{110} (1979), 127--142.
+\href{https://doi.org/10.2307/1971247}{doi:10.2307/1971247}.
+
+\bibitem{yakovlev}
+G.~Yakovlev, \emph{The existence of non-equivariant Gromov tori},
+preprint (2026). \href{https://arxiv.org/abs/2608.14688}{arXiv:2608.14688}.
+
+\end{thebibliography}
+\end{document}

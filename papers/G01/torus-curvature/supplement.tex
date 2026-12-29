@@ -1,0 +1,1307 @@
+% Compile main.tex first to supply the numbered cross-references.
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.85in,headheight=14pt,headsep=18pt,centering]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage{tikz,needspace}
+\usetikzlibrary{arrows.meta}
+\definecolor{shade}{RGB}{228,238,244}
+\definecolor{accent}{RGB}{140,67,28}
+\definecolor{ink}{RGB}{22,62,96}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true,unicode=true]{hyperref}
+\hypersetup{pdftitle={Supplement to A sharp sphere theorem and rigidity of tubes over tori in Euclidean balls},pdfsubject={Supporting proofs and exact computations}}
+\usepackage{bookmark}
+\externaldocument[P-][nocite]{main}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Sc}{\operatorname{Scal}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\UniformBound}{33/10}
+\numberwithin{equation}{section}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\step}[1]{\par\addvspace{.65\baselineskip}\Needspace{3.4\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\newcommand{\entry}[2]{\hyperref[#1]{\ref*{#1}} & \hyperref[#1]{#2} & \pageref{#1}\\}
+\title[Supplementary material]{Supplementary material for\\
+ A sharp sphere theorem and rigidity\\
+ of tubes over tori in Euclidean balls}
+\date{}
+\begin{document}
+\maketitle
+\markboth{SUPPLEMENTARY MATERIAL}{CURVATURE IN EUCLIDEAN BALLS}
+\noindent
+Numbers prefixed by S refer to this supplement. Other section,
+theorem, equation and table numbers refer to the article.
+The bibliography here lists the works cited in this file.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{}l@{\quad}l@{\extracolsep{\fill}}r@{}}
+\toprule
+\multicolumn{2}{@{}l}{Contents} & Page\\
+\midrule
+\entry{a:checks}{Exact verification of the radial inequalities}
+\entry{s:examples}{Variable radii and the sign of the curvature integral}
+\entry{s:leaf}{The Gauss equation on radial levels}
+\entry{m:limits}{Radial weights and the angular Gauss equation}
+\entry{l:section}{The conformal spectrum under radial stretching}
+\entry{a:space}{Stability in space forms}
+\entry{s:mean-constraint}{Mean curvature along minimizing sequences}
+\entry{a:mobius}{The standard tube under M\"obius transformations}
+\entry{a:bessel}{Torical band width in higher dimensions}
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent
+As in the article, $\rho$ is the smallest enclosing radius,
+$\kappa$ is the largest absolute principal curvature and $C_n$
+is the infimum of $\rho\kappa$ over immersed $n$-tori in $\R^{n+1}$.
+We write $G$ for the tube in~\textup{(\ref*{P-intro:G})} and $L_*=1+2\sqrt2$.
+Only Sections~\ref{a:checks} and~\ref{s:mean-constraint} use
+the radial coefficient files.
+
+\section{Exact verification of the radial inequalities}\label{a:checks}
+We detail the calculation behind Table~\ref*{P-tab:bounds}, using
+the notation and tests of Theorem~\ref*{P-thm:certificate}.
+Here $h=(s^2+t)/2$ and $D=1+B(h)t$. Each row
+uses rational coefficients. The radial weight is zero or a polynomial
+in $2h/R^2$. We form~\textup{(\ref*{P-eq:Pi})} and its variance correction before
+parametrizing the region by a square. This order matters because the
+partial derivatives in~\textup{(\ref*{P-eq:Pi})} keep $s$ or $t$ fixed.
+
+\subsection*{The certificate in dimension three}
+We give the details of the first row of Table~\ref*{P-tab:bounds}. Put $R=167/50$, $L=(R-1)^2$, and
+$z=(s^2+t)/R^2$. In terms of the Bernstein basis $b_{d,i}(z)=\binom di z^i(1-z)^{d-i}$, take
+\begin{gather*}
+ B(h)=10^{-8}\sum_{i=0}^5 a_i b_{5,i}(2h/R^2),\\
+ (a_i)=(128118347,65220528,-2489567,-9000000,-9000000,3956362).
+\end{gather*}
+Since $0\le z\le1$, we have $B\ge-9/100$ and hence
+$D=1+Bt\ge1-(9/100)(117/50)^2>1/2$. The sign change follows
+from $B(0)>0$ and $B(3R^2/8)<0$, the latter at $z=3/4$. The file
+\texttt{anc/data/n3.json} gives the concatenated numerators for the three Newton coefficients
+$f_0,f_1,f_2$. To specify their interpretation, set $x=s/R$, $v=2t/L-1$, and let $\mathcal T_j$
+denote the Chebyshev polynomial of the first kind. For $s\ge0$, take the functions of $x$ in the
+following order. For each such function take its products with
+$\mathcal T_0(v),\ldots,\mathcal T_5(v)$ in that order. The corresponding numerators are read
+from the $r$th block (starting at $r=0$), with 72 entries per block
+and common denominator $10^8$.
+\[
+ \begin{array}{ll}
+ r=0,2: & 1,\ x^2\mathcal T_0(2x-1),\ldots,x^2\mathcal T_{10}(2x-1),\\
+ r=1:   & x\mathcal T_0(2x-1),\ldots,x\mathcal T_{11}(2x-1).
+ \end{array}
+\]
+Extend the three coefficients across $s=0$ by even, odd, and even reflection, respectively. For the
+even coefficients the first $s$-derivative vanishes at zero, and the odd coefficient itself
+vanishes there. The extensions are therefore $C^1$, which suffices for the divergence calculation.
+In~\textup{(\ref*{P-eq:Pi})} the partial derivatives act on these coefficient functions with the principal
+curvatures held fixed. The derivatives of the shape operator have already been accounted for
+through the divergence identity for the Newton transformations.
+
+Subtract $D/100000$ from each of the six principal-direction polynomials and each of the four
+mixed-direction polynomials. Then set
+\[
+ s=Rx,\qquad t=y\{L-(Rx-1)^2\},\qquad (x,y)\in[0,1]^2 .
+\]
+The parametrization includes the boundary $t=0$. If the resulting polynomial has power expansion
+$\sum c_{ij}x^iy^j$ and bidegree $(d,e)$, its Bernstein coefficients are
+\[
+ b^*_{ab}=\sum_{i\le a,\,j\le b}c_{ij}
+       \frac{\binom ai}{\binom di}\frac{\binom bj}{\binom ej}.
+\]
+Strict positivity of all coefficients on a rectangle proves strict positivity of the polynomial
+there. Start each test on the unit square. Whenever a rectangle fails
+this coefficient test, bisect its $x$-interval at even depth and its
+$y$-interval at odd depth, counting the root as depth zero. Thus the
+first split is in $x$. Use the de Casteljau recursion at the midpoint
+to compute both children's coefficients by rational averaging. The
+reported counts use this order throughout, including in
+Section~\ref{s:mean-constraint}. Changing the initial axis can change
+the counts without changing the sign of the polynomial.
+
+\Needspace{23\baselineskip}
+\subsection*{Reading the ten tests}
+Read the table in row order, taking the principal test first and,
+when both signs occur, its corrected test second. Within each group
+the remaining curvatures are ordered by the number of positive signs.
+A dash indicates that all signs agree.
+\begin{center}
+\begin{tabular}{@{}ccrr@{}}
+\toprule
+$k_i$ & Other curvatures & Principal test & Corrected test\\
+\midrule
+$-1$ & $(-1,-1)$ & 96 & ---\\
+$-1$ & $(-1,+1)$ & 83 & 49\\
+$-1$ & $(+1,+1)$ & 105 & 68\\
+\addlinespace
+$+1$ & $(-1,-1)$ & 183 & 126\\
+$+1$ & $(-1,+1)$ & 58 & 45\\
+$+1$ & $(+1,+1)$ & 18 & ---\\
+\midrule
+\multicolumn{2}{l}{Terminal rectangles} & 543 & 288\\
+\bottomrule
+\end{tabular}
+\end{center}
+The ten tests use $543+288=831$ terminal rectangles.
+
+For example, the spectrum $(-1,-1,+1)$ occurs in the second and
+fourth rows. Omitting the distinguished curvature gives
+\[
+ U_-=f_0-f_2,\qquad U_+=f_0-2f_1+f_2.
+\]
+Since $c_3=8$, the correction added to each corresponding $P_i$ is
+$Bt^2(f_1-f_2)^2/8$. The distinguished curvature changes sign between the two rows.
+The corresponding pairs of counts are $(83,49)$ and $(183,126)$.
+
+\step{Comparison at a smaller radius}
+At $R=10/3$ a strictly positive degree-six Bernstein weight needs
+six tests and $354$ terminal rectangles. A signed weight at the same
+radius needs four additional mixed tests and $372$ rectangles in all.
+
+\step{Why the lower bound is strict}
+At $167/50$, freeze $B,f_r$ and their internal scales.
+Vary only the radius in the map from the square to the radial region.
+By continuity on this fixed square, $D$ and all ten tests remain
+positive for a common increase $\delta>0$, so $C_3\ge167/50+\delta$.
+
+\Needspace{22\baselineskip}
+\subsection*{Reproducing the computations}
+For tests without a trace constraint, use $x,v,z$ as above.
+The entries of \texttt{controls} divided by $10^8$ give the Bernstein
+coefficients of $B$ in $z$ in increasing index order. If \texttt{controls} is absent, use
+$B=b(1-z)^m$ with $b,m$ from \texttt{B}, \texttt{exponent} (default zero).
+Write $d_s,d_t$ for \texttt{ds}, \texttt{dt}. When \texttt{basis} is
+\texttt{half}, replace the upper Chebyshev indices $10,11,5$ above by
+$d_s-2,d_s-1,d_t$, respectively. Use the first list for even $r$ and
+the second for odd $r$, including $f_3$ in dimensions $4,9,10,11$.
+Extend by $f_r(-s,t)=(-1)^r f_r(s,t)$.
+In dimensions five through eight the basis consists
+of $\mathcal T_i(x)\mathcal T_j(v)$ with $0\le i\le d_s$,
+$i\equiv r\pmod 2$ and $0\le j\le d_t$. Read the arrays in increasing order of $r$, then of the first
+basis index, with $j$ varying fastest. Divide \texttt{numerators}
+by \texttt{denominator} or each row of \texttt{coef} by \texttt{scale}.
+The last index $r$ is \texttt{order} or, for row arrays, \texttt{nr}
+(the row count minus one). If neither is present, it is $n-1$.
+Unlisted Newton coefficients vanish. For the trace tests use the
+basis of Section~\ref{s:mean-constraint} with the same ordering.
+
+In Online Resource~1 (the \texttt{anc/} directory), each \texttt{file} entry in
+\texttt{anc/manifest.json} names a table in \texttt{anc/data/}.
+The manifest and all 18 JSON tables are also attached to the
+article PDF.
+From \texttt{anc/}, run \texttt{python3 check\_all.py} to check all rows of
+Table~\ref*{P-tab:bounds}, the intermediate bounds and the trace constraints
+of Section~\ref{s:mean-constraint}. The program verifies $200$ inequalities on $3{,}603$ terminal
+rectangles. For the first
+row, \texttt{python3 independent\_3d.py} uses SymPy to reconstruct the
+polynomials from the same coefficients. Its independent subdivision
+calculation gives the same ten counts. Neither program is needed to
+typeset the paper.
+
+\subsection*{An exact alternative to the variance bound}
+For a signed weight the direction variable can also be eliminated exactly. Fix a vertex with both
+signs present, and denote the two strictly positive principal-direction values by $P_+$ and $P_-$.
+When $B<0$, put $J=-Bt^2(U_+-U_-)^2/c_n$. By~\textup{(\ref*{P-eq:mix})}, positivity in every direction is
+equivalent to
+\[
+ J<(\sqrt{P_+}+\sqrt{P_-})^2.
+\]
+In fact, for $0<p<1$ divide the mixed-direction expression by $p(1-p)$. The condition becomes
+$P_+/(1-p)+P_-/p>J$, and the minimum of the left-hand side is the displayed square. The exact
+criterion thus consists of $2n$ principal-direction inequalities and $n-1$ coupled inequalities.
+For rational polynomial verification, the coupled inequality is automatic on the region
+$J\le P_++P_-$, and elsewhere it is equivalent to $4P_+P_--(J-P_+-P_-)^2>0$. The finite
+certificates in Table~\ref*{P-tab:bounds} use the simpler uniform bound on the variance in Theorem~\ref*{P-thm:certificate}.
+
+\Needspace{10\baselineskip}
+\section{Variable radii and the sign of the curvature integral}\label{s:examples}
+We use the full regular sphere envelope~\textup{(\ref*{P-m:envelope})} over an immersed
+two-torus $c$, with metric $g$ and positive radius $r$ satisfying
+$|\nabla r|_g<1$. To apply Theorem~\ref*{P-t:defect}, normalize so that
+$\kappa\le1$ and take the enclosing ball center $O$ as origin.
+Write $r_0=\min r$, $\rho_c=R-r_0$, $d=r+1$, $d_0=r_0+1$,
+$\phi=d^2/2$ and $c^\top=\nabla(|c|^2/2)$. Recall that
+\[
+ E_O=\int_{\T^2}K_g
+ \left(\frac{\rho_c d^2}{\sqrt2\,d_0}
+       -\langle\nabla\phi,c^\top\rangle_g\right)\,dA_g .
+\]
+
+\subsection*{What determines the sign of the curvature integral?}
+The support condition of Corollary~\ref*{P-t:sharp} allows both a nonflat core and a nonconstant radius. To construct an example,
+perturb $c(u,v)=(2e^{iu},2e^{iv})$, initially with $r=1$, in a normal direction within a small coordinate disk so that its Gaussian
+curvature becomes nonzero at a point of the disk. More explicitly, perturb along the radial
+direction of the first circle, using a function whose value, first derivatives, and $uu$ and $uv$
+derivatives vanish at that point and whose $vv$ derivative does not vanish. This changes
+$\langle\mathrm{II}_{uu},\mathrm{II}_{vv}\rangle$ in the Gauss equation. Vary $r$ in a second disk
+disjoint from the closure of the first. Sufficiently small smooth perturbations preserve
+regularity and $|\nabla r|<1$. Dilation by the new maximum absolute
+principal curvature preserves constancy near the curvature support.
+The normalized envelope thus has $E_O=0$, a nonflat core, and a
+nonconstant radius.
+
+For any normalized regular envelope as in Theorem~\ref*{P-t:defect} with $R<1+2\sqrt2$, the bound $r_0\ge1$ would imply
+$E_O\ge A(2-\sqrt2\rho_c/d_0)>0$. The sign depends on the correlation of the core curvature with
+the radius function. The vanishing total Gaussian curvature of the torus does not determine it.
+
+Both signs occur on actual envelopes. Take $0<\alpha<1$ and
+$c_*(u,v)=((2+\alpha\cos 2v)e^{iu},2e^{iv})$. Denote its curvature, metric, and area element by
+$K_*,g_*,dA_*$. The metric is a warped product with circle radius $a(v)=2+\alpha\cos 2v$ and arc
+element $\sqrt{4+(a')^2}\,dv$ in the $v$ direction. Thus $K_*=-a''/(4a)>0$ at $v=0$. Take $c=Lc_*$
+and $r=2+\varepsilon f$ with $f=K_*$ or $f=-K_*$ and $\varepsilon>0$. The map
+$(u,v)\mapsto(u+\pi,v+\pi)$ takes $c$ to $-c$ and preserves $f$. The entire envelope is centrally
+symmetric, so the center of its smallest enclosing ball is the origin.
+
+Fix $L$ sufficiently large and then take $\varepsilon>0$ sufficiently small. Before rescaling, both
+horizontal principal curvatures have absolute value less than $1/3$, and the fiber principal
+curvature is $-1/r$. The first bound holds at $\varepsilon=0$ because the shape operators of the
+core are $O(L^{-1})$. Compactness of the parameter domain preserves the bound under small
+perturbations. Consequently $\kappa=1/\min r$. To compute the sign at the normalized scale,
+multiply the entire envelope by this factor. With $f_0=\min f$, the normalized quantities satisfy
+\[
+ c=\frac{L}{2+\varepsilon f_0}c_*,\qquad
+ r=1+\frac{\varepsilon}{2}(f-f_0)+O(\varepsilon^2),\qquad
+ r_0=1,\quad d_0=2 .
+\]
+The center remains the origin and $\rho_c(0)=(L/2)\max|c_*|$. The enclosing radius is Lipschitz
+under uniform perturbations of the immersion, so $\rho_c(\varepsilon)=\rho_c(0)+O_L(\varepsilon)$.
+Using $K_g\,dA_g=K_*\,dA_*$ and $\int K_*\,dA_*=0$ in \textup{(\ref*{P-t:E})} yields
+\[
+ E_0(\varepsilon)=\varepsilon\left[
+ \frac{\rho_c(0)}{\sqrt2}\int K_* f\,dA_*
+ -\int K_*\langle\nabla f,\nabla(|c_*|^2/2)\rangle_{g_*}\,dA_*\right]+O_L(\varepsilon^2).
+\]
+The second integral is independent of $L$, since the core metric and the squared-distance potential
+scale by the same factor. The first integral equals $\pm\int K_*^2\,dA_*$, and its coefficient
+grows with $L$. The two choices of $f$ thus give envelopes with $E_0>0$ and $E_0<0$, respectively.
+These examples have large enclosing radii. They show why the sign
+condition in Corollary~\ref*{P-t:sharp} needs a separate argument if one
+hopes to use it near $L_*$.
+
+\step{If the radius must be nonconstant}
+For flat cores with nonconstant radius the infimum of $\rho\kappa$
+is still $L_*$, and it is not attained. Indeed, keep the standard core
+$c(u,v)=(2e^{iu},2e^{iv})$ and take $r_\varepsilon=1+\varepsilon f$
+for a fixed smooth nonconstant $f$. For small $\varepsilon>0$, $r_\varepsilon>0$ and
+$|\nabla r_\varepsilon|<1$. The resulting maps $F_\varepsilon$
+in~\textup{(\ref*{P-m:envelope})} converge to $G$ in $C^2$ on the compact normal
+circle bundle, so they remain immersions and $\kappa(F_\varepsilon)\to1$.
+Comparing the two images about each center gives
+$|\rho(F_\varepsilon)-\rho(G)|\le\sup|F_\varepsilon-G|\to0$.
+Normalization preserves flatness and nonconstancy. Thus
+Corollary~\ref*{P-t:sharp} gives the lower bound and
+Theorem~\ref*{P-m:canalequality} excludes equality throughout this subclass.
+
+\subsection*{A principal curvature constant along its own direction}
+Let $F:\T^3\to\R^4$ be a smooth immersion with a smooth simple
+principal curvature $\lambda$ that is everywhere nonzero and constant
+along its own principal direction. Choose the global normal so that $r=-1/\lambda>0$. The focal map
+$C=F-rN$ satisfies
+\[
+ dC=dF(I+rS)-dr\otimes N .
+\]
+The two terms are orthogonal, and $dr$ vanishes on the $\lambda$-eigenspace. Hence $dC$ has
+constant rank two, with this principal direction as its kernel. The Stein factorization
+\cite[\S\,2]{zanetic} takes the quotient by connected components of fibers.
+As in Theorem~\ref*{P-t:focal}, the quotient is a two-torus. Since $C$ and $r$ are constant on each fiber component and the
+quotient map is a submersion, they descend to a smooth immersion $c$
+and a smooth radius function, still denoted by $r$. Write $g$ for the
+metric induced by $c$ and $r_0=\min r$. Since $\langle N,dC\rangle=-dr$, the
+component of $N$ tangent to the core immersion $c$ is $-dc(\nabla r)$. If $|\nabla r|=1$ on a
+fiber, this tangent component already has unit length, so $N$ is constant on that fiber. This
+contradicts $dN=dF/r$ on its tangent line. Thus $|\nabla r|<1$. Write $\pi$ for the quotient map and
+put $n=(N+\dd c(\nabla r))/\sqrt{1-|\nabla r|^2}$ along each fiber.
+Its derivative in a nonzero vertical direction is the corresponding
+derivative of $N$ divided by $\sqrt{1-|\nabla r|^2}$, hence is nonzero.
+Since $\pi$ is a submersion, $(\pi,n)$ is a local diffeomorphism.
+Since the source is compact and the unit normal circle bundle is
+connected, this map is a finite covering of the entire bundle. The envelope in
+\textup{(\ref*{P-m:envelope})} is regular because its pullback is $F$.
+
+\step{Scale for the integral inequality}
+Let $O$ be the center of a smallest enclosing ball and $k=\kappa(F)>0$.
+Apply Theorem~\ref*{P-t:defect} to the rescaled data
+\[
+ \widehat F=k(F-O),\qquad \widehat c=k(c-O),\qquad
+ \widehat r=kr,\qquad \widehat g=k^2g,\qquad \widehat R=k\rho(F).
+\]
+Now $|\widehat k_i|\le1$. The unit in $\widehat d=1+kr$ is fixed
+by this curvature bound. In particular $\widehat d_0=1+kr_0$,
+$\widehat\rho_c=\widehat R-kr_0$ and $\widehat A=k^2A$, where $A$
+is the original core area. Recompute $\phi,h,D$ as in Lemma~\ref*{P-m:corelemma} and the integral
+$\widehat E_0$ of~\textup{(\ref*{P-t:E})} using the new data and origin.
+Inequality~\textup{(\ref*{P-t:area})} then reads
+\[
+ 2\widehat A\le
+ \frac{\sqrt2\,\widehat\rho_c}{\widehat d_0}\widehat A+\widehat E_0 .
+\]
+Corollary~\ref*{P-cor:fourball} gives
+$\rho(\widehat c)K_{\max}(\widehat c)\ge\sqrt2$ for the core,
+where $\rho(\widehat c)\le\widehat\rho_c$ by Lemma~\ref*{P-m:corelemma}.
+For the envelope, applying Corollary~\ref*{P-t:sharp} still requires
+$\widehat E_0\le0$.
+
+\Needspace{8\baselineskip}
+\section{The Gauss equation on radial levels in dimension three}\label{s:leaf}
+Write $h=|F|^2/2$, $X=\nabla h$ and $t=|X|^2$. For a local unit
+normal $N$, set $s=\langle F,N\rangle$ and $S=-\dd N$.
+Theorem~\ref*{P-thm:certificate} tests all angles between $X$ and the
+principal directions. On a regular level the Gauss equation constrains these angles.
+
+\Needspace{5\baselineskip}
+\begin{theorem}\label{th:leaf}
+Let $F:M^3\to\R^4$ be a smooth immersion of a closed manifold.
+Let $\Sigma$ be a connected component of $h^{-1}(L)$ on which
+$\dd h$ is nowhere zero. Put $e=X/\sqrt t$ and
+let $B_\Sigma$ be the compression of $S$ to $T\Sigma=e^\perp$. Then
+\[
+ tK_{\Sigma}=1+s\,\tr B_\Sigma+2L\det B_\Sigma,\qquad
+ \int_{\Sigma}\frac{1+s\,\tr B_\Sigma+2L\det B_\Sigma}{t}\,\dd A_g=2\pi\chi(\Sigma).
+\]
+\end{theorem}
+\begin{proof}
+Projecting $\nabla e$ onto $T\Sigma$ and using $\nabla X=I+sS$ gives
+the shape operator $-(I+sB_\Sigma)/\sqrt t$ of $\Sigma$ in $M$.
+The Gauss equations for $F$ and $\Sigma\subset M$ yield
+\[
+ K_\Sigma=\det B_\Sigma+t^{-1}\det(I+sB_\Sigma).
+\]
+Expand using $s^2+t=2L$. Reversing $N$ negates both $s$ and
+$B_\Sigma$, leaving the integrand unchanged. Since $\Sigma$ is
+closed in a compact level set and regular, it is a compact surface
+without boundary. Gauss--Bonnet gives the integral identity.
+\end{proof}
+
+\subsection*{A level of negative total curvature}
+For an immersion of $\T^3$, move the center to $p$ and write $h_p=|F-p|^2/2$. Whenever $h_p$ is Morse, some connected component of a
+regular level has genus at least two. On this component,
+\[
+ \int_\Sigma \frac{1+s\,\tr B_\Sigma+2L\det B_\Sigma}{t}\,\dd A_g\le-4\pi ,
+\]
+with all radial data taken relative to $p$. Indeed, Saeki's classification
+\cite[Theorem~6.5 and Lemma~6.6]{saeki} shows that a closed connected orientable three-manifold admitting a Morse
+function all of whose regular level components have genus at most one must be a connected sum of
+spheres, lens spaces and copies of $S^1\times S^2$. Its fundamental group is a free product of
+cyclic groups, which excludes $\mathbb Z^3$. The classification allows distinct critical points to
+have the same critical value.
+
+The function $h_p$ is Morse for almost every $p\in\R^4$. Its critical
+points satisfy $p=F(x)+zN(x)$. There the Hessian of $h_p$, as an
+endomorphism, is $I-zS$. The derivative of the normal endpoint map
+$(x,z)\mapsto F(x)+zN(x)$ takes $(v,a)$ to $\dd F((I-zS)v)+aN$.
+It has full rank precisely when this Hessian is nonsingular.
+Sard's theorem gives the assertion for almost every center, with no
+such guarantee for the center of a smallest ball.
+
+In the notation of Section~\ref*{P-s:method}, $\tr B_\Sigma=\ip{T_1e}e$ and $\det B_\Sigma=\ip{T_2e}e$, where $T_1=(\tr S)I-S$,
+$T_2=\sigma_2(S)I-T_1S$, and $\sigma_2$ is the second elementary symmetric polynomial.
+
+\subsection*{The missing component of the Gauss equation}
+What information is lost if we retain only the radial identities
+and Codazzi? Suppose that an abstract three-dimensional metric $g$, a symmetric
+field of endomorphisms $S$, and data $X,s$ satisfy \textup{(\ref*{P-eq:basic})} and the Codazzi equation. Let
+$\mathcal G_S(U,V)W=\ip{SV}{W}SU-\ip{SU}{W}SV$ be the curvature tensor prescribed by the Euclidean
+hypersurface Gauss equation. Commuting the covariant derivatives of $X$ gives
+\[
+ R_g(U,V)X=\dd s(U)SV-\dd s(V)SU=\mathcal G_S(U,V)X .
+\]
+The pair symmetry and skew symmetries of a curvature tensor now show that where $X\ne0$,
+$R_g-\mathcal G_S$ has at most one independent component, supported on the two-plane $X^\perp$. At
+such a point, $\Sc_g=2\sigma_2(S)$ is equivalent to the full Gauss equation.
+
+\Needspace{8\baselineskip}
+\section{Radial weights and the angular Gauss equation}
+\label{m:limits}
+
+As in Section~\ref*{P-m:section}, take the metric~\textup{(\ref*{P-m:ansatz})}
+and $S=\operatorname{diag}(k_\theta,k_1,k_2)$ in the coordinate unit
+frame, with all three curvatures depending only on $\theta$.
+The meridional coordinate $\theta$ has period $L_\theta$ and the angles
+$u_1,u_2$ have period $2\pi$. Write $X=x\partial_\theta$,
+$q=r_1r_2$, $p_i=r_i'$, $z_i=k_i r_i$ and $A_i=|(p_i,z_i)|$.
+Let $\xi_i$ be the initial direction of $(p_i,z_i)$ as in Theorem~\ref*{P-m:warped}.
+For the radial metric $g+B(h)\,\dd h^2$, put $t=x^2$ and $D=1+Bt$.
+The difficulty in closing the gap in~\textup{(\ref*{P-intro:global})}
+is that the angular Gauss equation forces $c=\xi_1\cdot\xi_2=0$,
+whereas Theorem~\ref*{P-thm:certificate} also tests data with $c>0$.
+
+\subsection*{A family of formal data}
+Retain~\textup{(\ref*{P-m:ansatz})}, the radial identities and the Codazzi equation,
+with $|k_i|\le1$ for all principal curvatures and $s^2+x^2\le R^2$.
+We do not assume these data arise from an immersion. If $\{x\ne0\}$ is dense, differentiation of $xp_i=r_i+sz_i$ gives
+$x(p_i'+k_\theta z_i)=0$, so the meridional Gauss equations still hold. Under this density assumption, the argument leading
+to~\textup{(\ref*{P-m:angledef})} gives
+\[
+ c\ge \frac{8}{(R-1)^2}-1 .
+\]
+For $R<L_*$ the discrepancy is strictly positive. In particular
+these data cannot supply an immersion with smaller radius.
+
+For the phase model take $L_\theta=2\pi$, so that each of $\theta,u_1,u_2$
+ranges over $\R/(2\pi\mathbb Z)$. Fix $0<\phi\le\pi/4$, put $v=\cos\phi$ and $b=2/v$, and set
+\begin{gather}
+ r_1=2+\cos(\theta-\phi),\quad
+ r_2=2+\cos(\theta+\phi),\notag\\
+ k_\theta=-1,\quad k_i=-(r_i-2)/r_i,\qquad
+ s=1+b\cos\theta,\quad x=-b\sin\theta .\label{m:phase}
+\end{gather}
+Direct differentiation verifies \textup{(\ref*{P-m:radial})}. Since $x^2+(|s|-1)^2\le b^2$, the data lie in the
+admissible region for $R=1+b$. Here $h=(x^2+s^2)/2$ satisfies $h'=x$.
+In the notation of Section~\ref*{P-m:section}, $A_1=A_2=1$ and
+$c=\cos(2\phi)$. Each regular radial level component is a flat torus
+of area $4\pi^2q$. The predicted angular sectional curvature $k_1k_2$
+minus the actual value $-r_1'r_2'/q$ is $c/q$. This difference is
+positive for $0<\phi<\pi/4$ and vanishes at $\phi=\pi/4$. Its integral
+over the component is $4\pi^2c$.
+
+\subsection*{A negative test on the undeformed metric}
+For the undeformed metric take $w=\cos\theta$ and $f=1-aw$. From \eqref{m:phase} we obtain
+$q=w^2+4vw+3+v^2$ and $2\sigma_2q=6w^2+8vw-6+6v^2$, where $\sigma_2=\sum_{i<j}k_ik_j$. Integrating
+over one period with $\langle w^2\rangle=1/2$ and $\langle w^4\rangle=3/8$ gives
+\[
+ (2\pi)^{-3}\int_{\mathbb T^3}(8|\nabla f|^2+2\sigma_2 f^2)\,\mathrm d\mu_g
+ =3(2v^2-1)-8va+(49/4+7v^2)a^2 .
+\]
+For $v=10/13$ and $a=1/5$ the right-hand side is $-419/16900$. Thus no divergence-based completion
+of squares using the undeformed metric and the scalar potential $2\sigma_2$ can prove nonnegativity
+on the entire admissible region at $R=18/5$. This model has $c=31/169>0$ and fails the angular
+Gauss equation of an actual immersion.
+
+\subsection*{The potential after radial deformation}
+Set $D=1+B(h)x^2>0$ and $\dd l=\sqrt D\,\dd\theta$. To compute the scalar potential $V_B$,
+replace the sectional curvatures of the base metric by the Gauss products of $S$.
+For the identity below we use both meridional Gauss equations $p_i'+k_\theta z_i=0$.
+They hold by continuity when $\{x\ne0\}$ is dense, as in \eqref{m:phase}.
+Since the deformation preserves area on the angular plane, we obtain
+\[
+ V_B=\operatorname{Scal}_{\bar g}+2A_1A_2c/q,\qquad
+ \bar g=\mathrm dl^2+r_1^2\mathrm du_1^2+r_2^2\mathrm du_2^2 .
+\]
+When $B>0$, this follows from the Gauss formula for the graph over the base metric. For
+sign-changing $B$, replace $B$ by $B+z$ at a fixed point. After clearing the powers of $D$ in the
+denominators, both sides are polynomials in $z$ that agree for all sufficiently large $z$ and hence
+at $z=0$.
+
+For these formal data the divergence calculation in
+Theorem~\ref*{P-thm:certificate} uses only the radial identities
+and Codazzi. Thus replacing $\Sc_{\bar g}$ by $V_B$ in
+\textup{(\ref*{P-eq:conformal})} gives exactly the same
+principal-direction tests. A certificate on the whole region
+therefore forces the first eigenvalue of $-8\Delta_{\bar g}+V_B$
+to be positive on every such model in that region.
+
+Put $\Psi=q^{-1/4}$. For $\alpha=\partial_l\log r_1$ and $\gamma=\partial_l\log r_2$ we have
+$\operatorname{Scal}_{\bar g}=-2(\partial_l\alpha+\partial_l\gamma+\alpha^2+\gamma^2+\alpha\gamma)$.
+Every radial function $f$ satisfies $\Delta_{\bar g}f=\partial_l^2f+(\alpha+\gamma)\partial_lf$. Thus
+\begin{equation}\label{m:ground}
+ \frac{(-8\Delta_{\bar g}+V_B)\Psi}{\Psi}
+ =\frac{2A_1A_2c}{q}-\frac{1}{2D}
+      \left(\frac{r_1'}{r_1}-\frac{r_2'}{r_2}\right)^2 .
+\end{equation}
+The first term records the angular defect. The second is nonpositive.
+Increasing $B$ suppresses it where $|x|$ is bounded away from zero.
+
+\step{The effect of a constant weight on a fixed model}
+Suppose $c>0$ and the zero set of $x$ has measure zero. For each fixed model, a sufficiently large
+constant weight $B=\beta$ makes the first eigenvalue of $-8\Delta_{\bar g}+V_B$ strictly positive.
+To see this, write an arbitrary test function as $f=\Psi u$ and integrate by parts. Its energy is
+the integral of $8|\nabla u|_{\bar g}^2$ plus the right-hand side of \eqref{m:ground} multiplied by
+$u^2$, against the density $\sqrt q\,\mathrm dl\,\mathrm du_1\,\mathrm du_2$. Fix the angular
+coordinates and discard the nonnegative angular gradient terms. The meridional integral is bounded
+below by
+\[
+ b_1\int |\partial_l u|^2\,\mathrm dl+b_2\int u^2\,\mathrm dl
+   -b_3 I_\beta\|u\|_\infty^2,\qquad
+ I_\beta=\int_0^{L_\theta} (1+\beta x^2)^{-1/2}\,\mathrm d\theta .
+\]
+The constants $b_1,b_2>0$ and $b_3\ge0$ depend only on the model, since $q$ is bounded above and
+away from zero and the two logarithmic derivatives with respect to $\theta$ are bounded. The
+meridian has total length at least $L_\theta$. On an interval of length $\min(1,L_\theta)$ beginning at a maximum
+of $|u|$, the fundamental theorem of calculus and Cauchy--Schwarz give
+$\|u\|_\infty^2\le C_{L_\theta}\int(u^2+|\partial_lu|^2)\,\mathrm dl$. By dominated convergence
+$I_\beta\to0$. Integrating in the angular variables proves the claim. At the endpoint $c=0$ in
+\eqref{m:phase}, the two logarithmic derivatives are not identical, so taking $u=1$ in
+\eqref{m:ground} gives strictly negative energy. The first eigenvalue there is strictly negative
+for every finite constant weight $\beta\ge0$.
+
+\subsection*{A first lower bound on the maximum weight}
+The previous argument allows the constant weight to depend on the
+model. We next ask how this dependence degenerates as $R$ tends to
+$L_*$. Testing with $\Psi$ gives an explicit lower bound. A localized
+test will then determine the order of growth.
+
+\Needspace{5\baselineskip}
+\begin{proposition}\label{m:blowup}
+Let $\mathcal R\subset(3,L_*)$ have $L_*$ as a limit point.
+For each $R\in\mathcal R$, suppose a radial weight $B_R$ with $D>0$
+and the completion of squares of Section~\ref*{P-s:method} give
+nonnegativity of the formal quadratic form for all admissible data
+at radius $R$. Put $M(R)=\max\{0,\sup_{0\le h\le R^2/2}B_R(h)\}$.
+Then
+\[
+ \liminf_{\substack{R\uparrow L_*\\ R\in\mathcal R}}
+ (L_*-R)M(R)\ge\frac{5\sqrt2}{864}.
+\]
+\end{proposition}
+\begin{proof}
+For each $R\in\mathcal R$ take $b=R-1$ in \eqref{m:phase}. Then $c=8/(R-1)^2-1>0$. These formal data satisfy
+the radial and Codazzi identities used in the divergence computation, so the criterion on the
+entire admissible region gives a nonnegative formal quadratic form on this model. Test with $\Psi$
+and put $W=r_1'r_2-r_2'r_1$. By \eqref{m:ground} the energy divided by $(2\pi)^3$ is
+\[
+ \left\langle-\frac{W^2}{2q^{3/2}\sqrt D}+\frac{2c\sqrt D}{\sqrt q}\right\rangle,
+ \qquad W=2\sin\phi(2\cos\theta+\cos\phi),
+\]
+where $\langle f\rangle=(2\pi)^{-1}\int_0^{2\pi}f(\theta)\,\dd\theta$. Hence
+$\langle W^2\rangle=(1-c)(5+c)$. Since $1\le q\le9$ and $D\le1+8M(R)$, nonnegativity requires
+\[
+ 0\le -\frac{(1-c)(5+c)}{54\sqrt{1+8M(R)}}+2c\sqrt{1+8M(R)} .
+\]
+Solving for $M(R)$ gives $M(R)\ge[(1-c)(5+c)-108c]/(864c)$. The conclusion now follows from
+$c=(L_*-R)/\sqrt2+O((L_*-R)^2)$.
+\end{proof}
+
+\subsection*{Sharp growth rate for the maximum weight in the phase model}
+\label{l:barrier-section}
+
+The choice $u=1$ in the preceding test averages over the whole
+meridian. To detect the contribution near $x=0$, we now localize $u$
+there. The logarithm in the answer comes from integrating
+$(1+8M\theta^2)^{-1/2}$ close to $\theta=0$. Fix the data \eqref{m:phase}, denote the first
+eigenvalue of $-8\Delta_{\bar g}+V_B$ by $\lambda(c,B)$, and define
+\[
+ \begin{gathered}
+ M_*(c)=\inf\{M\ge0:\ \exists B\in\mathcal W_M,\ \lambda(c,B)\ge0\},\\
+ \mathcal W_M=\{B(h)\ \text{smooth}:\ B(h)\le M,\ 1+B(h)x^2>0\}.
+ \end{gathered}
+\]
+The bound on the weight and the positivity condition need hold only over the range of the model.
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{l:barrier}
+There are absolute constants $b_-,b_+>0$ such that, as $c\downarrow0$, the phase model satisfies
+\[
+ b_-\,c^{-1}\log^2(1/c)\le M_*(c)\le b_+\,c^{-1}\log^2(1/c).
+\]
+The lower estimate allows sign-changing weights. In particular, for
+any family as in Proposition~\ref{m:blowup}, $M(R)$ is bounded below
+by a positive constant times $(L_*-R)^{-1}\log^2(1/(L_*-R))$ as
+$R\uparrow L_*$ in $\mathcal R$. Constant weights give the upper
+estimate for the phase model~\eqref{m:phase} alone. This supplies no
+sufficiency statement on the full admissible region.
+
+On the standard tube itself, where $c=0$, the first eigenvalue for a
+constant weight $B=M$ satisfies
+\[
+ d_1\frac{\log^2 M}{M}\ \le\ -\lambda(0,M)\ \le\ d_2\frac{\log^2 M}{M}
+ \qquad(M\text{ sufficiently large}),
+\]
+for some $d_1,d_2>0$.
+\end{theorem}
+
+\begin{proof}
+All the estimates below are uniform for $0\le c\le1/2$. In this range $\pi/6\le\phi\le\pi/4$,
+$2\le b\le\sqrt8$ and $1\le q\le9$. Write the test function as $\Psi u$, with $\Psi=q^{-1/4}$, and
+first take $u$ to depend only on the meridional coordinate. By \eqref{m:ground} the energy, divided
+by the angular factor $(2\pi)^2$, is
+\begin{equation}\label{l:localized-energy}
+ E(u)=\int\left(8\sqrt q\,|\partial_lu|^2+
+                 \frac{2c}{\sqrt q}u^2\right)\mathrm dl
+       -\int\frac{W^2u^2}{2q^{3/2}\sqrt D}\,\mathrm d\theta,
+ \qquad W=2\sin\phi(2\cos\theta+\cos\phi).
+\end{equation}
+The corresponding squared norm is $\int\sqrt q\,u^2\,\mathrm dl$. For any $B\le M$ with $D>0$ we
+have $D\le1+8M\sin^2\theta$. On $0\le\theta\le1/2$ we have $|W|\ge1$.
+
+\step{A necessary bound for arbitrary weights}
+For large $M$ put $\delta=1/\log M$ and $L=A\sqrt M/\log M$, where $A\ge1$ will be fixed below. Let
+$d(l,0)$ be the intrinsic distance along the deformed meridian circle to $\theta=0$, and take
+$u=\exp[-d(l,0)/L]$. This is an admissible $H^1$ test function and can be approximated by smooth
+functions. Integrating from zero along the two semicircles of a
+meridian of total length $P$ gives
+\[
+ \int u^2\,\mathrm dl=L(1-e^{-P/L})\le L,\qquad |\partial_lu|\le u/L\quad\text{almost everywhere} .
+\]
+For $0\le\theta\le\delta$, the arclength from zero in the positive direction is at most
+$\delta+\sqrt{8M}\,\delta^2/2$. This is less than $L$, so $u^2\ge e^{-2}$ there, even for an
+oscillating weight. The magnitude of the negative term is therefore at least
+\[
+ \frac{e^{-2}}{54}\int_0^\delta\frac{\mathrm d\theta}{\sqrt{1+8M\theta^2}}
+ =\frac{e^{-2}}{54\sqrt{8M}}\operatorname{arsinh}(\sqrt{8M}/\log M)
+ \ge k\frac{\log M}{\sqrt M}
+\]
+for an absolute constant $k>0$. For instance, one may take $k=e^{-2}/(216\sqrt8)$ for all
+sufficiently large $M$. It follows that
+\[
+ E(u)\le 24/L+2cL-k\log M/\sqrt M .
+\]
+Fix $A\ge48/k$. If $\lambda(c,B)\ge0$, this yields
+\begin{equation}\label{l:necessary}
+ c\ge \frac{k}{4A}\frac{\log^2 M}{M} .
+\end{equation}
+For $c=0$ the same energy is at most $-(k/2)\log M/\sqrt M$, and the squared norm is at most $3L$.
+We therefore obtain $\lambda(0,B)\le-(k/(6A))\log^2 M/M$ for the constant weight $M$ and, in fact,
+for every $B\le M$.
+
+\step{A sufficient bound for constant weights}
+For the reverse estimate, take the constant weight $B=M$. Write $P_M$ for the total length of the
+meridian and $I_M=\int D^{-1/2}\,\mathrm d\theta$. Using $b\ge2$ and $\sin\theta\ge2\theta/\pi$ in
+the first quadrant gives
+\[
+ P_M\ge4b\sqrt M,\qquad
+ I_M\le\frac{2\pi}{b\sqrt M}\operatorname{arsinh}(b\sqrt M)
+     \le C\frac{\log M}{\sqrt M} .
+\]
+Now allow $u$ to depend on all three variables and estimate along the meridian with the two angular
+coordinates fixed. With $Z=\|u\|_{L^2(\mathrm dl)}$ and $Y=\|\partial_lu\|_{L^2(\mathrm dl)}$, we
+have $\|u\|_\infty^2\le P_M^{-1}Z^2+2ZY$. Indeed, choose a point where $|u|^2$ does not exceed its
+average, and integrate $\partial_l(u^2)$ from that point. The magnitude of the negative term in
+\eqref{l:localized-energy} is at most $6I_M\|u\|_\infty^2$, since $|r_1'/r_1-r_2'/r_2|\le2$. The
+angular gradient terms are nonnegative. Using $12I_M ZY\le4Y^2+9I_M^2Z^2$ gives the meridional
+lower bound
+\[
+ 4Y^2+\left(2c/3-6I_M/P_M-9I_M^2\right)Z^2 .
+\]
+For $c>C'\log^2 M/M$, with $C'$ a suitable absolute constant, this is uniformly positive as a
+quadratic form. For $c=0$ the squared norm is at least the integral of $Z^2$ in the angular
+coordinates, so $\lambda(0,M)\ge-C''\log^2 M/M$. This proves the two-sided estimate at the
+endpoint.
+
+\step{The asymptotic bounds}
+The supremum of any weight making the phase model nonnegative must tend to infinity as
+$c\downarrow0$. Indeed, for $u=1$ in \eqref{l:localized-energy} and $M$ fixed, the magnitude of the
+negative contribution on $[0,1/2]$ is bounded below independently of $c$, while the positive
+contribution tends to zero. We can therefore apply \eqref{l:necessary} to the supremum of every
+weight with $\lambda(c,B)\ge0$. First $\log M\ge1$ gives
+$M\ge k'/c$. Thus
+$\log M\ge\tfrac12\log(1/c)$ for small $c$, and substituting back
+gives $M\ge b_-c^{-1}\log^2(1/c)$. Conversely, take
+$M=b_+c^{-1}\log^2(1/c)$. Since $\log M/\log(1/c)\to1$, choosing
+$b_+$ sufficiently large makes $C'\log^2 M/M<c$. This proves the
+upper bound on $M_*(c)$ for the specified phase model. For a family
+covering the full region, restriction to~\eqref{m:phase} gives
+$M(R)\ge M_*(c)$, where $c=8/(R-1)^2-1$. Substituting
+$c=(L_*-R)/\sqrt2+O((L_*-R)^2)$ in the lower bound proves the
+necessary growth rate along $\mathcal R$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\section{The conformal spectrum under radial stretching}
+\label{l:section}
+
+Section~\ref{m:limits} gives a necessary lower bound on the
+\emph{maximum} of a weight that works on all formal data. We now fix
+a metric and a function $h$. Stretching an entire interval of regular
+levels produces a different effect. A test function on one surface
+can be extended to a thin cylinder, where its tangential energy
+dominates. The estimate is intrinsic and applies to any smooth $h$.
+The key point is that it requires no bounds on derivatives of the
+stretching weights.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{l:stretch}
+Let $(M^3,g)$ be a closed Riemannian manifold, $h:M\to\mathbb R$ a smooth function, and $a_0$ a
+regular value. Let $\Sigma$ be a connected component of $h^{-1}(a_0)$, with induced metric
+$\gamma$. Suppose $I$ is an open interval containing $a_0$ and every value in $I$ is regular, and
+let $B_m$ be smooth weights such that $g_m=g+B_m(h)\,\mathrm dh^2$ is positive definite on $M$ and
+$\inf_{a\in I}B_m(a)\to+\infty$. Then
+\begin{equation}\label{l:leafspectral}
+ \limsup_{m\to\infty}\lambda_1(-8\Delta_{g_m}+\operatorname{Scal}_{g_m})
+ \le \lambda_1(-8\Delta_\gamma+2K_\gamma)
+ \le \frac{4\pi\chi(\Sigma)}{\operatorname{Area}_\gamma(\Sigma)} .
+\end{equation}
+Thus an orientable level component of genus at least two gives a uniform strictly negative upper
+bound for all sufficiently large $m$. If $\Sigma$ is a torus and $K_\gamma$ does not vanish
+identically, the first eigenvalue of the surface operator is again strictly negative.
+\end{theorem}
+
+\begin{proof}
+The weights may have large derivatives. We will remove these
+derivatives by integration by parts before passing to the limit.
+
+\step{Geometry of the slices}
+Use the flow of $\nabla h/|\nabla h|^2$ to identify a neighborhood of $\Sigma$ with
+$I'\times\Sigma$, where $a=h$ and $I'$ contains $a_0$ with closure in $I$. Put $q=|\nabla h|^{-2}$
+and write $\gamma_a$ for the slice metric. In these coordinates,
+\[
+ g_m=N^2\,\mathrm da^2+\gamma_a,\qquad N=(B_m(a)+q)^{1/2},\qquad
+ J=\tfrac12\partial_a\gamma_a,\qquad j=\operatorname{tr}_{\gamma_a}J .
+\]
+The quantities $J,j,q$ are independent of $m$, and $\partial_a\mathrm dA_a=j\,\mathrm dA_a$.
+For each slice we use the convention $\mathrm{II}_\nu(V,W)=g_m(\nabla^{g_m}_V\nu,W)$
+with $\nu=N^{-1}\partial_a$. Thus $\mathrm{II}_\nu=J/N$ with trace $j/N$.
+The Gauss equation and the first variation of this trace give
+\[
+ \operatorname{Scal}_{g_m}=2K_a-\frac{|J|^2+j^2}{N^2}
+       -\frac{2}{N}\partial_a(j/N)-\frac{2}{N}\Delta_{\gamma_a}N .
+\]
+Indeed, substitute
+\[
+ \partial_a(j/N)=-\Delta_{\gamma_a}N
+   -N\bigl(\operatorname{Ric}_{g_m}(\nu,\nu)+|J|^2/N^2\bigr)
+\]
+into the contracted Gauss equation.
+
+\step{An energy formula without derivatives of the weight}
+Let $v$ be a smooth function compactly supported in the interior of this cylinder and extend it by
+zero. Integrating the $\partial_a(j/N)$ term by parts and transferring the slice Laplacian onto
+$v^2$ on each closed slice, we obtain the conformal energy
+\begin{align*}
+ E_m(v)={}&\int N\bigl(8|\nabla_{\gamma_a}v|^2+2K_a v^2\bigr)\,\mathrm dA_a\,\mathrm da\\
+ &+\int \frac{8(\partial_a v)^2+4jv\,\partial_a v+(j^2-|J|^2)v^2}{N}\,\mathrm dA_a\,\mathrm da\\
+ &-2\int N\Delta_{\gamma_a}(v^2)\,\mathrm dA_a\,\mathrm da .
+\end{align*}
+Once the cylinder and $v$ are fixed, the error estimates are independent of derivatives of $B_m$.
+In fact, wherever $B_m\ge b>0$,
+\[
+ N-\sqrt{B_m}=\frac{q}{N+\sqrt{B_m}}=O(b^{-1/2}),\qquad 1/N\le b^{-1/2} .
+\]
+In the last integral we may replace $N$ by $N-\sqrt{B_m}$ because $\sqrt{B_m}$ is constant on each
+closed slice. Taking $b=\inf_{I'}B_m$, we obtain the absolute error bounds
+\begin{align*}
+ E_m(v)&=\int_{I'}\sqrt{B_m(a)}\int_{\Sigma_a}
+       \bigl(8|\nabla_{\gamma_a}v|^2+2K_a v^2\bigr)\,\mathrm dA_a\,\mathrm da+O_v(b^{-1/2}),\\
+ \|v\|^2_{L^2(g_m)}&=\int_{I'}\sqrt{B_m(a)}\int_{\Sigma_a}v^2\,\mathrm dA_a\,\mathrm da+O_v(b^{-1/2}) .
+\end{align*}
+
+\step{The Rayleigh quotient}
+Choose a positive first eigenfunction $w$ of the surface operator on $\Sigma$ and extend it by
+keeping it constant along the flow. Given $\epsilon>0$, shrink $I'$ so that the Rayleigh quotient
+of $w$ on each slice is at most $\lambda_1(-8\Delta_\gamma+2K_\gamma)+\epsilon$. Take a nonzero
+smooth cutoff $f$ compactly supported in $I'$ and test with $v(a,y)=f(a)w(y)$. The leading term in
+its squared norm is at least a positive constant times $\sqrt b$.
+Integrating the slice inequality against $\sqrt{B_m(a)}f(a)^2$ therefore gives
+\[
+ \frac{E_m(v)}{\|v\|^2_{L^2(g_m)}}\le
+ \lambda_1(-8\Delta_\gamma+2K_\gamma)+\epsilon+O_v(b^{-1}).
+\]
+Here $I'$ and $v$ are fixed before $m\to\infty$. Taking this limit
+first and then letting $\epsilon\downarrow0$ proves the first inequality
+in~\eqref{l:leafspectral}. For the second, use the constant test function
+on $\Sigma$ and apply Gauss--Bonnet. If the first eigenvalue on a torus attained the upper bound
+zero, that constant would minimize the Rayleigh quotient. Its eigenvalue equation would give
+$2K_\gamma\equiv0$. This proves the last assertion.
+\end{proof}
+
+\subsection*{Concentration on a smaller interval}
+The same calculation detects large weights concentrated in narrow intervals. Suppose the first
+surface eigenvalue is $-\alpha<0$. Shrink $I'$ so that the Rayleigh quotient of the extended $w$ is
+less than $-\alpha/2$ on every slice. For any fixed closed interval $L\subset I'$ of positive
+length, choose $f$ identically one on $L$. Assume $B_m\ge0$ throughout $I'$ and
+$\int_L\sqrt{B_m(a)}\,\mathrm da\to\infty$. Since $N-\sqrt{B_m}\le\sqrt q$ and $1/N\le1/\sqrt q$,
+both absolute errors above are now $O_v(1)$. The leading term in the squared norm still tends to
+infinity, so the limit superior of the first eigenvalue of the conformal Laplacian on $M$ is at
+most $-\alpha/2$.
+
+\subsection*{Dependence on the center of the ball}
+For a three-torus immersion and a generic center, Section~\ref{s:leaf}
+gives a regular level component of genus at least two. Its first
+surface eigenvalue is negative by~\eqref{l:leafspectral}. The preceding
+argument applies on a neighborhood of that level. The location and
+width of this neighborhood depend on the center.
+
+The standard tube \textup{(\ref*{P-intro:G})} shows explicitly how the interval can degenerate as the center
+moves. Set $h_p=|G-p|^2/2$ and $a_\pm=9/2\pm2\sqrt2$. At the origin,
+$h_0=9/2+2\sqrt2\cos(\theta-\pi/4)$, and each level strictly between its extremes consists of two
+flat tori. For $|p|=\epsilon$ and $0\le z\le1$, we have
+\begin{gather*}
+ |h_{zp}-h_0|\le L_*\epsilon+\epsilon^2/2,\\
+ 2\sqrt2\,|\sin(\theta-\pi/4)|\le\epsilon
+       \quad\text{at each critical point of }h_{zp}.
+\end{gather*}
+The latter estimate follows from $\partial_\theta h_{zp}=0$ and $|\partial_\theta G|=1$. Using
+$1-|\cos t|\le\sin^2t$, we find that every critical value is within $\eta=L_*\epsilon+\epsilon^2$
+of $\{a_-,a_+\}$. Thus each fixed $a\in(a_-+\eta,a_+-\eta)$ remains a regular value along the
+homotopy $0\le z\le1$. Smooth local triviality of the compact level sets shows that $h_p^{-1}(a)$
+is still the disjoint union of two tori. Together with the bound on the range, this confines the
+components of genus at least two produced by a generic center to two intervals of width $2\eta$
+about the endpoints. Their existence gives no positive lower bound for the width of such an
+interval as the chosen center approaches the optimal one. This
+argument concerns the genus of the components. A torus component with
+$K_\gamma\not\equiv0$ can still give a negative surface eigenvalue
+by Theorem~\ref{l:stretch}.
+
+\Needspace{10\baselineskip}
+\section{Stability in space forms}\label{a:space}
+We transfer the Euclidean estimates to the simply connected space
+form $X_K^{n+1}$ of sectional curvature $K$. Put
+\[
+ S_K(r)=
+ \begin{cases}
+ \sin(\sqrt K r)/\sqrt K,&K>0,\\
+ r,&K=0,\\
+ \sinh(\sqrt{-K}r)/\sqrt{-K},&K<0,
+ \end{cases}
+ \qquad
+ \begin{aligned}
+ C_K(r)&=S_K'(r),\\
+ h_K(r)&=\int_0^r S_K(x)\,\dd x.
+ \end{aligned}
+\]
+Here $r$ is the distance from the center of the enclosing ball. Set $h=h_K(r)$, $C=C_K(r)$ and
+$s=\ip{\nabla^{\mathrm{amb}}h}{N}$, and let $X$ be the tangential component of the ambient
+gradient, with $t=|X|^2$. For the stability statement below, $|K|R^2$ is small. In positive curvature the ball then
+avoids the antipode, and the radial potential extends smoothly across its center. The identity
+$\nabla^{2,\mathrm{amb}}h=Cg_{\mathrm{amb}}$ gives
+\[
+ \nabla X=CI+sS,\qquad \nabla s=-SX,\qquad
+ \nabla t=2(CI+sS)X,\qquad s^2+t=2h-Kh^2 .
+\]
+The Codazzi equation again implies that the Newton transformations are divergence-free. In
+\textup{(\ref*{P-eq:Pi})}, take $A_i=C+sk_i$ and replace $(n-r)\sigma_r$ in $H_0$ by $C(n-r)\sigma_r$. In
+\textup{(\ref*{P-eq:scalar})}, the ambient term in the Gauss contraction contributes $2D^2K$ for each
+coordinate two-plane orthogonal to the radial direction and $2DK$ for each coordinate two-plane
+containing that direction. The graph calculation is otherwise the same as in Euclidean space. The
+polynomial identity for $B+z$ again covers weights of either sign.
+
+\Needspace{5\baselineskip}
+\begin{theorem}\label{thm:ambient}
+Fix $n\ge3$. Take a radius $R$ with a Euclidean certificate as in
+Theorem~\ref*{P-thm:certificate}, or take $0<R\le\sqrt{n+1/10}$ and
+use the estimate of Lemma~\ref*{P-lem:sqrt}. There is an
+$\epsilon>0$, depending on the criterion and the dimension, with the following property. Let
+$F:M^n\to X_K^{n+1}$ be an immersion of a closed manifold admitting no metric of positive scalar
+curvature. If its image lies in a ball of radius $\rho$ with $|K|\rho^2<\epsilon$, then
+$\rho\kappa>R$.
+\end{theorem}
+\begin{proof}
+Suppose there is a sequence with $|K|\rho^2\to0$ and $\rho\kappa\le R$. Rescale each ambient metric
+by the length factor $R/\rho$. The new principal curvatures
+$(\rho/R)k_i$ have absolute value at most one, and the new ambient
+curvature $K\rho^2/R^2$ tends to zero. Denote this curvature again
+by $K$. For $K>0$ we may assume $R+1<\pi/(2\sqrt K)$, so the
+offsets below remain inside a hemisphere.
+
+\step{The offset inequality in the limit}
+For a certificate at $R\ge2$, fix $0<a<1$. The potentials at the
+normal offsets $\pm a$ are $C_K(a)h+h_K(a)\pm S_K(a)s$, by the equation
+$(h_K\circ r)''=1-K(h_K\circ r)$ along a unit geodesic. Their derivatives in the direction $X$ are the quadratic forms of
+$C_K(a)I\mp S_K(a)S$ evaluated on $X$. For $|K|$ small, both derivatives are strictly positive
+wherever $X\ne0$. At a maximum of the smaller potential one therefore has $X=0$. The normal
+geodesic is then radial and the smaller distance is $|r-a|\le R-a$ (at the center both distances
+equal $a$). Thus
+\[
+       C_K(a)h+h_K(a)-S_K(a)|s|\le h_K(R-a).
+\]
+This comparison is independent of the local normal. Let $K\to0$,
+use $s^2+t=2h-Kh^2$, then let $a\uparrow1$ to obtain
+\textup{(\ref*{P-eq:lens})}. For Lemma~\ref*{P-lem:sqrt}, the bound $s^2+t\le S_K(R)^2$ suffices.
+
+\step{Persistence of the strict margin}
+At any sequence of points, the bounded data $h,s,t,k_i,w_i$ have
+a convergent subsequence (choose any simplex weights at $t=0$).
+The limit is Euclidean with $2h=s^2+t$. Thus $D$ stays uniformly
+positive, since a sequence with limit $D\le0$ would violate the
+Euclidean bound. Now $Q$ is continuous in the data even at $t=0$,
+so $Q\le0$ along a subsequence would likewise contradict strict
+positivity in the limit. Completing the square gives a metric of
+positive scalar curvature, a contradiction.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\subsection*{Direct estimates without the small-curvature assumption}
+Raffaelli \cite[Theorem~1.5 and Corollary~1.7]{raffdomain} gives
+bounds for the average squared normal curvature in Riemannian
+domains. In a hyperbolic ball with $K<0$, his corollary assumes
+that the average scalar curvature of the induced metric is at most
+$n(n-1)K$. Here we control the maximum absolute principal curvature
+in codimension one under a topological obstruction to positive
+scalar curvature.
+\Needspace{5\baselineskip}
+\begin{corollary}
+Let $F:M^n\to X_K^{n+1}$ be an immersion of a closed manifold,
+$n\ge3$, admitting no metric of positive scalar curvature, where
+$X_K^{n+1}$ is the simply connected model above. For $K>0$, if the
+radius of the enclosing ball satisfies $0<\rho<\pi/(2\sqrt K)$, then
+\[
+             \kappa^2>\frac{n}{S_K(\rho)^2}-K .
+\]
+For $K<0$ the corresponding bound is
+$\kappa^2> (n-1)K+n/S_K(\rho)^2$.
+\end{corollary}
+\begin{proof}
+Work at the original scale with the induced metric. Write
+$H=\sum_i k_i$ and take $Y=aX$, $a>0$. Completing the square
+and using $c_n>4$ gives
+\[
+ Q\ge (H+as/2)^2+n(n-1)K-\sum k_i^2
+             +anC-\tfrac{a^2}{4}(s^2+t).
+\]
+Write $S_\rho=S_K(\rho)$. In the spherical case $C\ge C_K(\rho)>0$, and in the hyperbolic case
+$C\ge1$. Denote the respective lower bound by $C_*$ and set $a=2nC_*/S_\rho^2$. We obtain the
+uniform lower bound
+$n[(n-1)K-\kappa^2+nC_*^2/S_\rho^2]$
+for the potential. In the spherical case $C_*^2=1-KS_\rho^2$. In the hyperbolic case $C=1$ occurs
+only at the center, where $s^2+t=0$. Thus the bounds $C\ge1$ and $s^2+t\le S_\rho^2$ cannot be
+equalities at the same point. This gives the strict inequality in negative curvature.
+
+At the spherical endpoint $\kappa^2=n/S_\rho^2-K$, equality requires $t=0$, $s^2=S_\rho^2$,
+$H=-nC_*/s$ and $|k_i|=\kappa$ for every $i$. Replace $Y$ by $aX-\varepsilon s T_1X$. At equality
+data the additional divergence is
+\[
+ -\varepsilon s[(n-1)C_*H+s(H^2-n\kappa^2)]
+       =\varepsilon n(n-1)>0,
+\]
+while the norm term still vanishes. By compactness the first
+variation has a positive lower bound on a neighborhood of the zero
+set, and the coefficient of $\varepsilon^2$ is uniformly bounded.
+On the compact complement the original estimate has a positive
+margin. One sufficiently small $\varepsilon>0$ therefore gives
+$Q>0$ throughout.
+Conformal positivity again gives a contradiction.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\section{Mean curvature along minimizing sequences}\label{s:mean-constraint}
+A sign condition on mean curvature lets us use one normal offset
+throughout the three-torus. This gives a smaller region for the
+radial tests. Fix a global unit normal and put $\tau=\tr S$, so the
+mean curvature is $\tau/3$. Reversing the normal changes the sign
+of $\tau$.
+
+\Needspace{11\baselineskip}
+\begin{theorem}\label{th:mean-constraint}
+Let $F:\T^3\looparrowright\overline B^4(R)$ be a smooth immersion
+with $|k_i|\le1$. If $R\le71/20$, then $\tau$ takes both positive
+and negative values. If $R\le96/25$, no choice of global normal
+gives $\tau\ge3/R$ everywhere.
+
+There is a constant $\delta>0$ such that every smooth immersion
+$F:\T^3\looparrowright\R^4$ with constant mean curvature satisfies
+\[
+                 \rho(F)\kappa(F)>96/25+\delta .
+\]
+Consequently every minimizing sequence for $C_3$ eventually
+consists of immersions with nonconstant mean curvature.
+\end{theorem}
+
+In particular the infimum of $\kappa$ in the constant-mean-curvature
+class in the unit ball is at least $96/25+\delta$, with
+$\inf\varnothing=+\infty$. The theorem makes no assertion about
+existence in this class or attainment of its infimum.
+
+\begin{proof}
+The sign of $\tau$ constrains $(s,t)$, while a lower bound on
+$\tau$ restricts the curvature variables in the proof of
+Theorem~\ref*{P-thm:certificate}.
+
+\step{A one-sided offset bound}
+First suppose $\tau\ge0$. For $0<\theta<1$, the parallel immersion $G=F+\theta N$ has the same
+normal $N$ and principal curvatures $k_i/(1-\theta k_i)$. Their sum is
+\[
+ \tau_\theta=\tau+\theta\sum_i\frac{k_i^2}{1-\theta k_i}\ge0 .
+\]
+At a global maximum of $|G|^2/2$, we have $X=0$. Taking the Laplacian in the metric induced by $G$
+gives $0\ge3+(s+\theta)\tau_\theta$. Hence $s+\theta<0$, and $\max|G|=-s-\theta\le R-\theta$.
+Letting $\theta\uparrow1$ gives the following one-sided refinement of \textup{(\ref*{P-eq:lens})},
+\begin{equation}\label{e:mean-lens}
+ t+(s+1)^2\le(R-1)^2 .
+\end{equation}
+If $\tau$ is constant, then $3+s\tau\le0$ at a maximum of
+$|F|^2/2$. There $|s|\le R$, so $|\tau|\ge3/R$. Constancy lets us
+choose one normal for which $\tau\ge3/R$ everywhere.
+
+\step{A simplex cut out by the trace condition}
+Assume now that $\tau\ge m$ and take $(R,m)=(71/20,0)$ or $(96/25,3/R)$. An immersion in a smaller
+ball also lies in the ball under consideration. In the second case, increasing the radius decreases
+the required lower bound $3/R$. Fix a principal direction $i$ and denote by $E(k,j,\ell)$ the
+expression in \textup{(\ref*{P-eq:Pi})} with $B=0$, where $k=k_i$. It is concave in each principal curvature
+separately. Take independent random signs with expectations $k,j,\ell$ and apply concavity to one
+variable at a time. After identifying the terms that agree upon interchanging $j$ and $\ell$, we
+obtain $E(k,j,\ell)\ge\sum_{c=1}^6 p_c E_c$. The six vertices are ordered as
+\[
+ (---),\quad(--+),\quad(-++),\quad(+--),\quad(+-+),\quad(+++).
+\]
+Their curvature sums are $h_c=(-3,-1,1,-1,1,3)_c$. Moreover,
+$\sum p_c=1$, $p_c\ge0$ and $\sum p_ch_c=\tau\ge m$.
+We minimize the linear lower bound over all probabilities satisfying
+these constraints. This includes every distribution just constructed,
+even though the independent signs need not realize every such
+probability. Both cutoffs $m=0$ and $m=25/32$ lie strictly between
+$-1$ and $1$. Thus three original vertices survive. A new vertex
+lies on $\sum p_ch_c=m$ and has at most two nonzero entries, since
+otherwise one can vary the entries in both directions preserving the
+two equalities. The nine edges with $h_a<m<h_b$ each contribute one
+vertex. It suffices to test the three surviving values $E_c$ and the
+nine combinations
+\[
+ \frac{(h_b-m)E_a+(m-h_a)E_b}{h_b-h_a}.
+\]
+
+\step{The twelve tests}
+The files in \texttt{anc/data/} are
+\texttt{mean-71-20.json} and \texttt{trace-96-25.json}. Each Newton coefficient is
+expanded in the products of first-kind Chebyshev polynomials
+$\mathcal T_i((s+1)/(R-1))\mathcal T_j(2t/(R-1)^2-1)$.
+Here the chosen global normal distinguishes the two signs of $s$, so
+these coefficients need not have the parity imposed in Section~\ref*{P-s:method}.
+With $s=(R-1)(2x-1)-1$ and $t=y((R-1)^2-(s+1)^2)$, the unit square $0\le x,y\le1$ covers the closed
+region in \eqref{e:mean-lens}. The verification program subtracts $1/1000$ from each expression,
+converts to bivariate Bernstein coefficients in exact rational arithmetic
+and bisects as in Section~\ref{a:checks}, starting with $x$.
+For $R=71/20$ and $R=96/25$, respectively, it returns $97$ and $155$ terminal rectangles. Every
+coefficient on each terminal rectangle is strictly positive.
+With $B=0$ and $t>0$, equation~\textup{(\ref*{P-eq:mix})} expresses $Q$ as a
+convex combination of the positive principal-direction potentials.
+At $t=0$ they agree and equal $Q$ by~\textup{(\ref*{P-eq:Pi})}.
+Equation~\textup{(\ref*{P-eq:conformal})} would therefore give a metric of
+positive scalar curvature on $\T^3$, contradicting \cite{gl}.
+Reversing the normal rules out $\tau\le0$ in the first case.
+
+\step{A uniform gap for constant mean curvature}
+In the second test, vary $R$ near $96/25$ with $m=3/R$ and
+keep the rational coefficient arrays fixed. Since $-1<3/R<1$,
+the same nine edges are cut. The interpolation weights and all
+twelve tests depend continuously on $R$ and on the point of the
+fixed square. By compactness the strict margin persists at a
+single radius $R_1=96/25+\delta$ with $\delta>0$, independent of
+the immersion.
+
+Suppose a constant-mean-curvature immersion has
+$\rho(F)\kappa(F)\le R_1$. Center a smallest enclosing ball at the
+origin and dilate by $\kappa(F)>0$. The image now lies in
+$\overline B^4(R_1)$ and the maximum absolute principal curvature
+is one. The trace is still constant. The farthest-point argument
+gives $\tau\ge3/R_1$ for a suitable normal, contradicting the
+twelve tests at $R_1$.
+
+Finally, $C_3\le L_*<96/25$. Along a minimizing sequence
+$\rho(F_j)\kappa(F_j)\to C_3$, the product is eventually less
+than $96/25$, so the mean curvature is then nonconstant. This
+also applies to a sequence in the unit ball with
+$\kappa(F_j)\to C_3$, since
+$C_3\le\rho(F_j)\kappa(F_j)\le\kappa(F_j)$.
+The sign-change assertion has the smaller threshold $71/20$.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\section{The standard tube under M\"obius transformations}\label{a:mobius}
+Let $G(\theta,u,v)=((2+\cos\theta)e^{iu},(2+\sin\theta)e^{iv})$ and write $L=1+2\sqrt2$ and
+$l=2\sqrt2-1$, so that $Ll=7$.
+\Needspace{5\baselineskip}
+\begin{proposition}\label{prop:mobius}
+For every M\"obius transformation $M$ that is regular on $G(\T^3)$ and takes it into Euclidean space, we have
+\[
+  \kappa(M\circ G)\,\operatorname{rad}(M(G(\T^3)))\ge L,
+\]
+where $\operatorname{rad}$ denotes the radius of the smallest enclosing ball. Euclidean
+similarities and maps $S\circ I_0$, with $I_0(X)=X/|X|^2$ and $S$
+a Euclidean similarity, attain equality. A transformation with a
+nonzero finite pole gives a product strictly greater than $L$.
+
+\end{proposition}
+\begin{proof}
+Euclidean similarities preserve the product. Every M\"obius transformation with finite pole $P$ is
+the composition of $I_P(X)=(X-P)/|X-P|^2$ followed by a Euclidean similarity. Write
+$P=(P_1,P_2)\in\mathbb C^2$ and set $A=|P_1|, B=|P_2|, m=A+B, q=A^2+B^2$. Choose
+$n=(\cos\theta\,e^{iu},\sin\theta\,e^{iv})$. With the convention $S=-\dd n$, the absolute principal
+curvatures after inversion are
+\[
+ \big|\, |G-P|^2k_i+2\langle G-P,n\rangle\,\big|.
+\]
+This follows from the length scaling factor $|X-P|^{-2}$ of the inversion and the normal derivative
+of its logarithm. The meridional principal curvature is $k_\theta=-1$. Since
+$|G|^2-2\langle G,n\rangle=7$ and $G-n=(2e^{iu},2e^{iv})$, maximizing the absolute value over the
+two phases yields $\kappa(I_P\circ G)\ge7+q+4m$.
+
+\step{Two lower bounds for the enclosing radius}
+The tube contains antipodal pairs $X,-X$ at each of the radii $r=L,l$. For either radius we can
+choose the two phases perpendicular to $P_1,P_2$, respectively, so that $X\perp P$. After inversion
+the half-distance between these two points is $r/(r^2+q)$, a lower bound for the enclosing radius.
+Combining these bounds gives
+\[
+ \kappa(I_P\circ G)\,\rho(I_P\circ G)
+ \ge (7+q+4m)\max\left\{\frac{L}{L^2+q},\frac{l}{l^2+q}\right\}.
+\]
+For $m>L/2$ the first term gives a strict bound since
+$7+4m>L^2$. For $0<m\le L/2$ use the second term. Indeed, $Ll=7$,
+$L-l=2$ and $q\le m^2<2lm$ give
+\[
+ l(7+q+4m)-L(l^2+q)=4lm-2q>0 .
+\]
+Finally, inversion with $P=0$ sends the profile circle in the plane of the two radial coordinates,
+with center $(2,2)$ and radius $1$, to the circle with center $(2,2)/7$ and radius $1/7$. The two
+complex phases are unchanged. Thus the inverted image is $G(\T^3)/7$ and the product equals $L$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\section{Torical band width in higher dimensions}\label{a:bessel}
+Let $j_{\alpha,1}$ denote the first positive zero of the Bessel function $J_\alpha$ of the first
+kind. For tori, the codimension-one case of Gromov's comparison
+\cite[\S\,1.3.C]{expansion} gives
+\[
+ C_n\ge\frac{2j_{(n-1)/2,1}}{\pi}-1 .
+\]
+This is the case $m=n$, $k=1$ of the comparison for enlargeable
+manifolds in the 2022 notes. For the spectral formula on a ball,
+see also \cite[\S\,5.1]{expansionlater}. We recall the band argument to make the dependence on
+the topology of the source explicit.
+
+Let $F:\T^n\to\overline B^{n+1}(1)$ have maximum absolute principal curvature $k>0$. For $0<r<1/k$,
+consider the map $A(p,t)=F(p)+tN(p)$ on the band $V=\T^n\times[-r,r]$. Its differential in
+horizontal directions is $\dd F(I-tS)$, and it sends the unit vertical vector to $N$. The pullback
+Euclidean metric $g$ is flat, and its boundary components lie at distance $2r$ from one another.
+Indeed $|\nabla t|_g=1$ and each normal segment has length $2r$.
+
+Choose $L>1+r$ and let $u$ be the pullback by $A$ of a positive first Dirichlet eigenfunction on
+the Euclidean ball of radius $L$. Then $u$ is positive on the closed band, and
+$-\Delta_g u=\lambda u$ with $\lambda=j_{(n-1)/2,1}^2/L^2$.
+
+Equip $V\times\T^m$ with the metric $g+w^2g_{\T^m}$, where the fiber metric is flat and
+$w=u^{2/(m+1)}$. The warped product scalar curvature formula gives
+\[
+ -2m\frac{\Delta_gw}{w}-m(m-1)\frac{|\nabla w|^2}{w^2}
+       =-\frac{4m}{m+1}\frac{\Delta_g u}{u}
+       =\frac{4m}{m+1}\lambda .
+\]
+Projection to $V$ does not increase length, and a vertical segment with the fiber coordinate fixed
+still realizes width $2r$. The product is a spin band diffeomorphic
+to $\T^{d-1}\times[-r,r]$ with $d=n+1+m$, so this identification
+gives a degree-one map of bands. For odd $d$, the width of a
+$d$-dimensional torical band of scalar
+curvature at least $\sigma>0$ is bounded above by $2\pi\sqrt{(d-1)/(d\sigma)}$, by
+\cite[Corollaries~1.10 and~7.9]{cz}. Sending $m$ to infinity through integers for which $d$ is odd
+gives $2r\le\pi L/j_{(n-1)/2,1}$. Letting $L\downarrow1+r$ and then $r\uparrow1/k$ proves the
+comparison, since the limiting inequality reads
+$2/k\le\pi(1+1/k)/j_{(n-1)/2,1}$.
+
+\step{A spectral proof of the same comparison}
+The spectral band inequality of Hirsch, Kazaras, Khuri and Zhang
+\cite[Theorem~1.2]{hkkz} gives another derivation. Use the flat
+band $V$, multiplying by a flat circle if necessary to make its
+dimension $d$ odd. The resulting band is spin and maps with degree
+one to $\T^{d-1}\times[-r,r]$. Width is still $2r$.
+At $c=1/4>(d-1)/(4d)$ their bound is $\pi/\sqrt{\Lambda_{1/4}}$,
+where $\Lambda_{1/4}$ is the first Dirichlet eigenvalue of
+$-\Delta+\Sc/4$. Here $\Sc=0$. Lift $u$ to this band. For each
+smooth $v$ supported in the interior, integration by parts gives
+\[
+ \int (|\nabla v|^2-\lambda v^2)\,\dd\mu
+       =\int u^2|\nabla(v/u)|^2\,\dd\mu\ge0 .
+\]
+Thus $\Lambda_{1/4}\ge\lambda$, which again yields
+$2r\le\pi L/j_{(n-1)/2,1}$. This argument uses positivity of $u$
+up to the boundary, without imposing Dirichlet data on $u$ there.
+
+\step{Comparison with the radial estimates}
+Write $\nu=(n-1)/2$ and $b_n=2j_{\nu,1}/\pi-1$. For the radii
+$R_n$ in Table~\ref*{P-tab:bounds} we have
+\[
+ b_n<R_n\quad(3\le n\le8),\qquad
+ b_n>R_n\quad(9\le n\le11).
+\]
+For $n\ge12$, $b_n>\sqrt{n+1/10}$. These comparisons concern
+tori. The radial estimates apply to every closed source admitting
+no metric of positive scalar curvature.
+
+Here are details for checking the crossover without numerical
+root finding. For $x>0$ set $y=x^2/4$ and normalize $J_\nu$ by
+\[
+ \Gamma(\nu+1)(2/x)^\nu J_\nu(x)=
+ \sum_{i=0}^{\infty}\frac{(-y)^i}{i!\,(\nu+1)_i},
+ \qquad (\nu+1)_i=\prod_{k=1}^i(\nu+k).
+\]
+Let $P_m$ be the sum through $i=m$. On the intervals below the
+successive absolute term ratios $y/((i+1)(\nu+i+1))$ are less
+than one for $i\ge25$. Hence $P_{25}$ and $P_{26}$ are lower
+and upper bounds, respectively. The following rational tests use
+$Y=X^2/4$.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}\toprule
+$n$ & $X$ & Test\\\midrule
+$3,\ldots,8$ & $333(1+R_n)/212$ & $P_{26}(Y)<-1/100$\\
+$9,\ldots,11$ & $99/14$ & $\min_j a_j>1/50$\\
+$12,\ldots,17$ & $286/35$ & $\min_j a_j>1/50$\\\bottomrule
+\end{tabular}
+\end{center}
+Here $a_j$ are the degree-$25$ Bernstein coefficients of
+$P_{25}(Yz)$ on $0\le z\le1$. Explicitly, for $0\le j\le25$,
+\[
+ a_j=\sum_{i=0}^j\frac{(-Y)^i}{i!\,(\nu+1)_i}
+               \frac{\binom ji}{\binom{25}i}.
+\]
+The first row forces a zero before $X$ since the normalized
+series starts at one. The other rows exclude every zero through
+$X$. Using $333/106<\pi<22/7$ and $\sqrt{17+1/10}<21/5$ gives
+the stated comparisons through dimension 17. The short script
+\texttt{anc/compare\_bessel.py} checks the rational tests.
+
+For $n\ge18$, the identity
+$(xJ_\nu')'=(\nu^2/x-x)J_\nu$ and positivity of $J_\nu,J_\nu'$
+near zero imply $j_{\nu,1}>\nu$. Thus
+$b_n>7(n-1)/22-1$. At $n=18$ the latter quantity exceeds
+$\sqrt{n+1/10}$ and the derivative of its square already exceeds
+one and is increasing. This proves the remaining comparisons.
+
+\Needspace{9\baselineskip}
+
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{0.8pt}
+
+\bibitem{zanetic}
+V.~L. Carrara Zanetic, \emph{Submersions, maps of constant rank,
+submersions with folds and immersions}, RT--MAT 92-16,
+Universidade de S\~ao Paulo, 1992.
+\href{https://repositorio.usp.br/directbitstream/fe9c18b2-d50b-47fc-bdf6-6cb623beeb90/482274.pdf}{Technical report}.
+
+\bibitem{cz}
+S.~Cecchini and R.~Zeidler, \emph{Scalar and mean curvature comparison
+via the Dirac operator}, Geom. Topol. \textbf{28} (2024), 1167--1212.
+\href{https://doi.org/10.2140/gt.2024.28.1167}{doi:10.2140/gt.2024.28.1167}.
+
+\bibitem{expansion}
+M.~Gromov,
+\href{https://cims.nyu.edu/~gromov/lectures\%20on\%20Curvature\%202025/Expanding-Oct-13-2022-part\%201.pdf}{\emph{Curvature, expansion, Kolmogorov--Hilbert diameter and overtwisted immersions~I}},
+lecture notes, October~13, 2022.
+
+\bibitem{expansionlater}
+M.~Gromov, \emph{Curvature, expansion, Kolmogorov's diameter, Hilbert's
+rational designs and overtwisted immersions~I}, preprint, version~2 (2023).
+\href{https://arxiv.org/abs/2210.13256v2}{arXiv:2210.13256v2}.
+
+\bibitem{gl}
+M.~Gromov and H.~B. Lawson, Jr., \emph{Spin and scalar curvature in the
+presence of a fundamental group.~I}, Ann. of Math. (2) \textbf{111}
+(1980), 209--230. \href{https://doi.org/10.2307/1971198}{doi:10.2307/1971198}.
+
+\bibitem{hkkz}
+S.~Hirsch, D.~Kazaras, M.~Khuri and Y.~Zhang, \emph{Spectral torical
+band inequalities and generalizations of the Schoen--Yau black hole
+existence theorem}, Int. Math. Res. Not. IMRN \textbf{2024},
+no.~4, 3139--3175.
+\href{https://doi.org/10.1093/imrn/rnad129}{doi:10.1093/imrn/rnad129}.
+
+\bibitem{raffdomain}
+M.~Raffaelli, \emph{Normal curvature bounds for immersions into
+Riemannian domains}, preprint (2026).
+\href{https://arxiv.org/abs/2606.03659}{arXiv:2606.03659}.
+
+\bibitem{saeki}
+O.~Saeki, \emph{Morse functions with sphere fibers}, Hiroshima Math.~J.
+\textbf{36} (2006), 141--170.
+\href{https://doi.org/10.32917/hmj/1147883401}{doi:10.32917/hmj/1147883401}.
+
+\end{thebibliography}
+\end{document}
