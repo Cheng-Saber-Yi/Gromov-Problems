@@ -1,0 +1,1141 @@
+% Self-contained manuscript. Build with pdfLaTeX, without shell escape.
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.78in,centering,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{microtype,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{RGB}{21,55,86}
+\definecolor{deepteal}{RGB}{0,101,97}
+\definecolor{copper}{RGB}{150,66,18}
+\usepackage[unicode,colorlinks=true,allcolors=navy,bookmarksnumbered=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={A sharp sphere theorem and rigidity for hypersurfaces in Euclidean balls},
+ pdfsubject={The codimension-one curvature problem for immersions into a ball},
+ pdfkeywords={principal curvature, enclosing radius, sphere theorem, immersed hypersurface, tube}}
+\raggedbottom
+\linespread{1.047}
+\setlength{\parskip}{.85pt plus .25pt}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\B}{\mathcal B}
+\newcommand{\crit}{\mathcal L}
+\newcommand{\Ns}{N_\sigma}
+\newcommand{\Ss}{S_\sigma}
+\newcommand{\ssig}{s_\sigma}
+\newcommand{\Vs}{V_\sigma}
+\newcommand{\Zs}{Z_\sigma}
+\newcommand{\ha}{h_{\mathrm{in}}}
+\newcommand{\hb}{h_{\mathrm{out}}}
+\newcommand{\step}[1]{\par\addvspace{.52\baselineskip}\Needspace{3.2\baselineskip}\noindent\emph{#1.}\enspace\ignorespaces}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\title[Curvature and rigidity in Euclidean balls]{A sharp sphere theorem and rigidity\\
+ for hypersurfaces in Euclidean balls}
+% Author, address and correspondence details are reserved for the author.
+% \author{}
+% \address{}
+% \email{}
+\date{}
+\subjclass[2020]{Primary 53C42, Secondary 53A07, 53C21}
+\keywords{Principal curvature, enclosing radius, sphere theorem, immersed hypersurface, tube}
+
+\begin{document}
+\begin{abstract}
+Let a closed connected $n$-manifold, $n\ge2$, be smoothly immersed
+in the closed Euclidean unit $(n+1)$-ball. We prove that if all
+principal curvatures have absolute value less than three, the manifold
+is diffeomorphic to the standard sphere. At the threshold, every
+nonspherical immersion is a finite covering of the tube of radius
+$1/3$ about a round $p$-sphere of radius $2/3$ centered at the origin,
+for some $1\le p<n$. This resolves the Euclidean codimension-one
+case of a question of Gromov. The proof follows the two normal
+offsets along a common gradient flow. At equality, a family of
+unit semicircles in rescaled coordinates determines the global
+geometry of the immersion.
+\end{abstract}
+\maketitle
+\markboth{CURVATURE AND RIGIDITY IN EUCLIDEAN BALLS}{CURVATURE AND RIGIDITY IN EUCLIDEAN BALLS}
+
+\section{Introduction}\label{sec:intro}
+
+The unit tube about a circle of radius two in $\R^3$ fits
+in a ball of radius three. Its meridians have curvature one,
+and all its principal curvatures lie in $[-1,1]$. Gromov
+\cite[p.~1]{designs} asked whether an immersed torus with
+the same bound can fit in a smaller ball. How small a ball can
+contain a closed immersed hypersurface of a given topology?
+Gromov posed the problem for tori in \cite[\S\,3.7.3, Question~III]{four}
+and asked whether \emph{any} nonspherical hypersurface could improve
+on the constant three \cite[\S\,1.1.H(a)]{expansion}.
+In \cite[\S\,10.D and footnote~33]{controlled} he also proposed
+the full list of nonspherical immersions at equality, allowing
+coverings when a factor is a circle.
+
+Let $F:M^n\to\R^{n+1}$ be a smooth immersion of a closed connected
+smooth manifold, $n\ge2$. We say that $M$ is \emph{nonspherical}
+if it is not diffeomorphic to the standard $S^n$. Define
+\[
+ \rho(F)=\min_{c\in\R^{n+1}}\max_{x\in M}|F(x)-c|,
+ \qquad
+ \kappa(F)=\max_{x\in M}\max_{1\le i\le n}|k_i(x)| ,
+\]
+where the $k_i$ are the principal curvatures for either local unit
+normal. Both quantities are positive. Indeed, a compact immersed
+hypersurface cannot be contained in an affine hyperplane of the
+same dimension, and a totally geodesic immersion would have
+constant tangent plane. The minimum exists by properness in $c$.
+The midpoint identity for squared distances gives uniqueness of
+the center. The product $\rho\kappa$ is invariant under similarities.
+
+For $1\le p<n$ put $q=n-p$. In $\R^{p+1}\oplus\R^q$ set
+\begin{equation}\label{eq:model}
+ G_p(u,z)=\big((2+z_0)u,z'\big),\qquad
+ u\in S^p,\quad z=(z_0,z')\in S^q\subset\R\oplus\R^q .
+\end{equation}
+These are Gromov's tubes \cite[\S\,4.A, example~(1)]{controlled}.
+
+\begin{theorem}\label{th:main}
+Let $M^n$ be a closed connected smooth manifold, $n\ge2$,
+not diffeomorphic to $S^n$. Every smooth immersion
+$F:M^n\to\R^{n+1}$ satisfies
+\[
+                         \rho(F)\kappa(F)\ge3 .
+\]
+Equality holds if and only if, up to a Euclidean similarity,
+\[
+ F=G_p\circ\pi,\qquad
+ \pi:M\longrightarrow S^p\times S^{n-p}
+\]
+for some $1\le p<n$ and some finite smooth covering $\pi$.
+\end{theorem}
+
+Thus $\rho\kappa<3$ forces the source to be a standard smooth
+sphere. If a nonspherical immersion lies in the closed unit ball
+centered at the origin and $\kappa\le3$, then $\rho=1$ and
+$\kappa=3$. Uniqueness of the center reduces the similarity
+to a dilation by $1/3$ and an orthogonal transformation.
+We allow self-intersections and nontrivial normal bundles.
+All covering maps are understood to be local diffeomorphisms.
+
+\step{Sharpness}
+The first component of $G_p$ has positive length $2+z_0$.
+Its direction and length recover $u,z_0$, and the remaining
+coordinates recover $z'$. This gives a smooth inverse on the image.
+With normal $(z_0u,z')$ the principal curvatures in the base
+and fiber directions are
+\[
+       -\frac{z_0}{2+z_0}\quad(p\text{ times}),\qquad
+       -1\quad(q\text{ times}),
+\]
+using the convention $\dd N=-\dd F\circ S$. Thus $\kappa=1$.
+Since $|G_p|^2=5+4z_0$ and the image contains a pair of antipodal
+points of norm three, $\rho=3$. Both quantities are unchanged
+by a finite covering.
+
+\begin{corollary}\label{cor:products}
+For $r,s\ge1$ the minimum of $\rho\kappa$ among immersions of
+$S^r\times S^s$ in $\R^{r+s+1}$ is three. Up to similarity the
+minimizing images are precisely those of $G_r$ and $G_s$.
+They are distinct if $r\ne s$. The minimizing parametrizations
+are exactly the finite coverings of these images.
+\end{corollary}
+\begin{proof}
+A connected finite covering of a product of two positive-dimensional
+spheres is diffeomorphic to the product. This follows from simple
+connectivity if both dimensions exceed one, from the finite-index
+subgroups of $\mathbb Z$ if there is one circle factor, and from
+full-rank sublattices of $\mathbb Z^2$ for the two-torus.
+The first positive degree with nonzero integral homology of
+$S^r\times S^s$ is $\min(r,s)$. Thus the source is nonspherical,
+and the theorem forces $\{p,n-p\}=\{r,s\}$. Finally the contact
+set of $G_p$ with its smallest enclosing sphere is $S^p(3)$,
+given by $z_0=1$. Its dimension distinguishes the two images.
+\end{proof}
+
+For immersed two-tori in the closed unit three-ball, $\min\kappa=3$.
+Up to orthogonal transformations, only $G_1/3$ and its finite covers attain it.
+For $S^k\times S^1$, $k\ge2$, the optimum is three in the unit
+$(k+2)$-ball and $\sqrt{3/2}$ in the unit $N$-ball for
+$N\ge 2k+4$. The latter value is due to Chodosh and Li
+\cite[Theorem~1]{cl}.
+
+\subsection*{Related results}
+Gromov's star convexity theorem \cite[\S\,10.B]{controlled}
+gives $\rho\kappa>2$ for nonspherical hypersurfaces. His tubes
+attain three on every product of two spheres.
+Theorem~\ref{th:main} closes the gap and proves that these
+examples and their covers exhaust equality.
+
+In arbitrary codimension the relevant norm of the second fundamental
+form is $\max_{|v|=1}|\mathrm{II}(v,v)|$ for the induced metric. In a unit ball of arbitrary dimension, Petrunin
+\cite[\S\S\,2 and 5]{veronese} proved a topological sphere theorem
+for embedded submanifolds below $\sqrt{4/3}$.
+Chodosh and Li \cite[Theorem~5]{cl} proved the differentiable
+result for immersions. For oriented three-manifolds, Chow and Wan
+\cite[Theorem~1.2]{cw3} raised this threshold to $\sqrt{3/2}$,
+with $\mathbb{RP}^3$ and $S^2\times S^1$ also possible at equality.
+For tori, Petrunin's lower bound $\sqrt{3n/(n+2)}$
+\cite[Theorem~1.1]{tori} is attained in sufficiently high codimension
+by constructions of Gromov \cite[\S\,2.A]{controlled}.
+Mendes \cite[Question~5]{mendes} asks for the optimal constant and
+the minimizing immersions of a fixed manifold when the ambient
+dimension may vary. For bounds on average normal curvature in
+Riemannian domains see Raffaelli \cite{raffaelli}.
+
+In the round sphere, Ge \cite[Theorem~0.7]{ge} bounded the
+normal injectivity radius of orientable embedded hypersurfaces
+not homeomorphic to a sphere by $\pi/4$, with Clifford
+hypersurfaces at equality. Chow and Wan \cite[Theorems~1.1 and 1.2]{cwf}
+prove focal radius rigidity for two-sided immersions under ambient
+curvature and cohomological hypotheses. In Euclidean space, $1/\kappa(F)$
+is the infimum of first positive focal times over the unit normal bundle.
+No normal injectivity is required, even at equality.
+
+The models \eqref{eq:model} have two distinct principal curvatures,
+each constant along its curvature leaves. The classification of
+compact proper Dupin hypersurfaces with two principal curvatures
+by Cecil and Ryan \cite{cr} is up to M\"obius equivalence
+(see also \cite{cecil}). Here the number of principal curvatures
+is initially unrestricted, and the enclosing ball fixes the
+Euclidean geometry of the models.
+
+\subsection*{The argument}
+Normalize $\kappa=1$. Along the gradient ascent of $h=|F|^2/2$,
+both distances $|F\pm N|$ are nondecreasing. A path argument
+in Section~\ref{sec:offsets} makes both at least two at a common
+point. A forward limit then gives the radius bound.
+At radius three the offsets may lose rank and one distance
+can stay constant along a moving trajectory.
+
+Section~\ref{sec:critical} studies the set $\B$ of critical points
+with $|F|=1$ at which the unit normal selected by the flow in an
+adjacent region tends to $-F$. A length estimate for the backward
+flow forces equality on an open set abutting each such point.
+We use this identity to prove that each component $C$ of $\B$
+is smooth. In Section~\ref{sec:arcs} we show that the incident normal
+geodesics trace complete semicircles. Varying their base points shows that
+$F|_C:C\to S^n$ is totally geodesic even when the semicircles
+leave $C$ on only one side. In that case the remaining
+problem is to determine how the semicircles fit together on the
+source. Sections~\ref{sec:strips} and~\ref{sec:closing} distinguish
+a closed tube from a sphere by following the boundary identifications.
+Section~\ref{sec:asym} deduces the sharp result for unequal
+one-sided bounds by a parallel displacement.
+
+\section{Two normal offsets and the sharp bound}\label{sec:offsets}
+
+Use the induced metric $g$ and identify tangent vectors with
+their images under $\dd F$. We work with
+\[
+              \kappa(F)\le1,\qquad h=\tfrac12|F|^2,\qquad X=\nabla h .
+\]
+The origin is arbitrary. Choose a global unit normal $N$ if
+one exists. Otherwise work on the connected unit normal double
+cover, writing $M,F$ for the cover and lifted immersion.
+The deck involution preserves $F$ and reverses the tautological
+normal $N$.
+
+Put $s=\ip{F}{N}$, let $\dd N=-\dd F\circ S$, and write
+$N_\sigma=\sigma N$, $S_\sigma=\sigma S$, $s_\sigma=\sigma s$
+for $\sigma\in\{+1,-1\}$. We abbreviate the indices to $+$ and $-$.
+For the two offsets write $r_\sigma=|F+N_\sigma|$. Differentiation
+gives
+\begin{align}
+ F=X+\ssig\Ns,\qquad &\nabla X=I+\ssig\Ss, \label{eq:hess}\\
+ r_\sigma^2=|X|^2+(\ssig+1)^2,\qquad
+ &\nabla(r_\sigma^2/2)=(I-\Ss)X . \label{eq:two}
+\end{align}
+In particular $h$ and both $r_\sigma^2$ are nondecreasing along
+the complete flow $\Phi_t$ of $X$, since $-I\le S\le I$.
+All forward limit points are critical for $h$.
+Indeed, if $\Phi_{t_j}x\to y$ with $t_j\to\infty$, then
+$h(\Phi_\tau y)=\lim_{t\to\infty}h(\Phi_t x)$ for every fixed
+$\tau\in\R$. Differentiating this identity at $\tau=0$ gives
+$|X(y)|^2=0$. Such limit points exist by compactness.
+
+We shall also use radial projection. On any region where
+$\ip{F+tN}{N}=s+t$ has no zeros and $|t|<1$, the map
+\begin{equation}\label{eq:radial}
+                 x\longmapsto \frac{F(x)+tN(x)}{|F(x)+tN(x)|}
+\end{equation}
+has full rank. Indeed, $I-tS$ is positive definite, so the
+differential of the numerator has image $N^\perp$, and the
+radial line is transverse to that plane. On a closed connected source this gives a covering of $S^n$
+by compactness, hence a diffeomorphism by simple connectivity.
+
+\begin{proposition}\label{th:offset}
+If the original source is nonspherical and $\kappa(F)\le1$,
+there is a point with $s=0$ and $r_+=r_-\ge2$.
+Consequently $\max |F|\ge3$ for every choice of origin.
+\end{proposition}
+
+\begin{proof}
+Fix $1<b<2$ and choose $b-1<a<1$. First we find points
+$x_\pm$ with $s(x_\pm)=\pm a$. On a two-sided hypersurface the
+omission of either value would make \eqref{eq:radial} a
+diffeomorphism for $t=\mp a$, contrary to the hypothesis.
+In the other case, at a maximum of $h$ we have $I+sS\le0$,
+so $|s|\ge1$. The deck involution changes its sign, and
+connectedness of the cover gives the two values.
+
+The open set $E_b=\{\max(r_+,r_-)>b\}$ is forward invariant
+and contains $x_+$ and $x_-$. On its complement,
+\[
+          |X|^2+(1+|s|)^2\le b^2,\qquad
+          \nabla^2h\ge(2-b)g .
+\]
+The critical points in the complement are isolated nondegenerate
+minima and form a compact set, hence are finite in number.
+Every other point of the complement enters $E_b$ in finite
+forward time. Otherwise along its trajectory
+\[
+             \frac{\dd}{\dd t}|X|^2\ge 2(2-b)|X|^2
+\]
+would contradict boundedness.
+
+Since $n\ge2$, a path from $x_+$ to $x_-$ can avoid these
+finitely many points. The increasing open sets $\Phi_{-t}(E_b)$,
+$t\ge0$, cover the path. By compactness one time suffices for
+the entire path. Flow it for that time and join its new endpoints
+to $x_\pm$ along their trajectories in $E_b$. The resulting path
+lies in $E_b$ and crosses $\{s=0\}$, where $r_+=r_->b$.
+Let $b\uparrow2$ and use compactness.
+
+At any forward limit $y$ from the resulting point, both distances
+are still at least two. Since $X(y)=0$, the smaller distance there
+is $\big||F(y)|-1\big|$. Hence $|F(y)|\ge3$.
+\end{proof}
+
+Center a smallest enclosing ball at the origin and replace $F$
+by $\kappa(F)F$. The new maximum absolute principal curvature
+is one and the new radius is $\rho(F)\kappa(F)$ in the original
+units. Proposition~\ref{th:offset} proves the inequality in
+Theorem~\ref{th:main}. The rest of the proof concerns only
+\begin{equation}\label{eq:normal}
+                       |F|\le3,\qquad -I\le S\le I .
+\end{equation}
+At the point furnished by Proposition~\ref{th:offset} both
+distances must now equal two, since at a forward limit the
+smaller distance is at most two. To understand equality we
+will need information on whole families of trajectories.
+
+\section{The critical set at the inner radius}\label{sec:critical}
+
+We first work with a global normal, on the double cover when
+necessary. A sign will specify which normal to use in the
+projection \eqref{eq:radial}. Define
+\[
+ \Vs=\{x:r_\sigma(\Phi_t x)>2\ \text{for some }t\ge0\},
+ \qquad \crit=\{X=0,\ |F|\le1\}.
+\]
+Here and below the sets are taken on the source of the immersion
+with the chosen normal. The sets $\Vs$ are open and invariant for all real times by
+monotonicity. At a critical point, $r_\sigma=|\ssig+1|$,
+so \eqref{eq:normal} gives
+\begin{equation}\label{eq:crit-sign}
+         X=0\quad\Longrightarrow\quad
+         \big(r_\sigma>2\ \Longleftrightarrow\ \ssig>1\big).
+\end{equation}
+
+\begin{lemma}\label{lem:phase}
+The sets $V_+$ and $V_-$ are disjoint and their union is
+$M\setminus\crit$. On $\Vs$ we have $r_{-\sigma}\le2$
+and $\ssig>-1$.
+\end{lemma}
+\begin{proof}
+For $x\in\Vs$ the strict inequality $r_\sigma>2$ holds at
+every forward limit, by monotonicity. At such a limit
+$\ssig>1$ and $r_{-\sigma}=\ssig-1\le2$.
+This bounds $r_{-\sigma}$ along the entire trajectory and proves
+disjointness. In particular $\ssig\ge1-r_{-\sigma}\ge-1$.
+Equality $\ssig=-1$ would force $X=0$ and $r_\sigma=0$,
+which is impossible in $\Vs$.
+
+Every point of $\crit$ is a local minimum of $h$. For $|F|<1$
+this follows from \eqref{eq:hess}. If $|F|=1$, use
+\[
+      \nabla^2h\ge (1-|F|)g\ge(\tfrac12-h)g ,
+\]
+since $1-|F|-(1/2-h)=(|F|-1)^2/2$.
+On a unit speed geodesic from the point, $f=h-1/2$ satisfies
+$f(0)=f'(0)=0$ and $f''+f\ge0$. Thus for $0\le t\le\pi$,
+\[
+              f(t)=\int_0^t\sin(t-r)(f''+f)(r)\,\dd r\ge0 .
+\]
+This proves local minimality, including in the degenerate case.
+
+An orbit outside both open sets has all its forward limits in
+$\crit$ by \eqref{eq:crit-sign}. A nonstationary ascending orbit
+has strictly smaller height at every finite time than at any
+forward limit, so cannot accumulate at a local minimum.
+Conversely every point of $\crit$ is stationary and lies outside
+both sets.
+\end{proof}
+
+Set
+\[
+ \Zs=\{F=-\Ns\},\qquad
+ \B_\sigma=\Zs\cap\overline{\Vs},\qquad
+ \B=\B_+\cup\B_- .
+\]
+The distinction between
+$\Zs$ and $\B_\sigma$ matters when the immersion agrees with
+a sphere on an open patch.
+
+\begin{lemma}\label{lem:choice}
+On $M\setminus\B$ there is a locally constant sign, equal to
+$\sigma$ on $\Vs$, such that $\ssig>-1$ wherever the assigned
+sign is $\sigma$. Reversing $N$ reverses the assignment.
+\end{lemma}
+\begin{proof}
+Give $\Zs\setminus\B_\sigma$ the sign $-\sigma$. Near any such
+point a neighborhood avoids $\Vs$ and $Z_{-\sigma}$. It also
+avoids critical points with $|F|<1$, by the local minimum just
+proved. This gives local constancy there. The remaining points
+of $\crit$ have $|F|<1$ and are isolated. They form a finite
+set since they cannot accumulate at $|F|=1$. Each has a small
+punctured ball contained in $V_+\cup V_-$ and connected since
+$n\ge2$. Give its center the sign on this punctured ball.
+All assignments satisfy the stated inequality by Lemma~\ref{lem:phase}
+and reverse with $N$.
+\end{proof}
+
+If $\B$ is empty, the sign is constant. In the two-sided case
+choose $t<1$ sufficiently close to one that $\ssig+t>0$ everywhere
+and apply \eqref{eq:radial} with $\Ns$. Then $M$ is a standard
+sphere. On a connected normal double cover the deck involution
+would reverse a constant sign, an impossibility. We may therefore
+assume $\B\ne\varnothing$.
+
+\subsection*{Equality on an open set}
+Write $\ha=1/2$ and $\hb=9/2$. For $p\in\B_\sigma$ we have
+$h(p)=\ha$ and $\ssig(p)=-1$. Near $p$ one has $h\ge\ha$
+and $\ssig<0$. The estimate below converts equality at $p$
+into an identity on the side from which $\Vs$ approaches $p$.
+
+\begin{lemma}\label{lem:propagation}
+For every $p\in\B_\sigma$ there is a neighborhood $U$ of $p$
+such that on $U\cap\Vs$,
+\begin{equation}\label{eq:exact}
+ r_{-\sigma}=2,\qquad \Ss X=-X,\qquad
+ |X|^2=(h-\ha)(\hb-h).
+\end{equation}
+For $x\in U\cap\Vs$ the backward orbit converges to a point of
+$\B_\sigma$, and its total length is $O(\sqrt{h(x)-\ha})$
+as $x\to p$.
+\end{lemma}
+\begin{proof}
+Near $p$ on $\Vs$ the inequality $r_{-\sigma}^2=2h+1-2\ssig\le4$
+gives
+\begin{equation}\label{eq:speed}
+ 0>\ssig\ge h-\tfrac32,\qquad
+ |X|^2=2h-\ssig^2\ge 2h-(h-\tfrac32)^2=(h-\ha)(\hb-h).
+\end{equation}
+The sign is essential when squaring. Also $h>\ha$ on this part
+of $\Vs$, since equality at a local minimum would give a point
+of $\crit$.
+
+Choose a closed intrinsic ball of radius $2\epsilon$ about $p$
+in the stated neighborhood, with $\hb-h\ge c>0$ on the ball.
+As long as $\eta(t)=\Phi_{-t}x$ stays there it lies in $\Vs$,
+and $(h\circ\eta)'=-|X|^2<0$. Consequently
+\begin{equation}\label{eq:length}
+ \operatorname{length}(\eta|_{[0,T]})
+ \le\int_{\ha}^{h(x)}\frac{\dd v}{\sqrt{(v-\ha)(\hb-v)}}
+ \le\frac{2}{\sqrt c}\sqrt{h(x)-\ha}.
+\end{equation}
+For all $x\in\Vs$ sufficiently close to $p$, both the last bound
+and the distance from $x$ to $p$ are less than $\epsilon$.
+This rules out a first exit. The backward orbit has finite length,
+hence converges. Its limiting height is $\ha$, since otherwise
+\eqref{eq:speed} would keep the speed bounded away from zero.
+The limit is a local minimum with negative $\ssig$, so belongs
+to $\Zs\cap\overline{\Vs}$.
+
+At the limit $r_{-\sigma}=2$. In forward time $r_{-\sigma}$
+is nondecreasing and bounded by two on $\Vs$. It must equal two
+on the whole orbit. This holds for every starting point in
+$U\cap\Vs$ for one sufficiently small $U$. Differentiation on this
+open set gives $(I+\Ss)X=0$ by \eqref{eq:two}. Substituting
+$\ssig=h-3/2$ gives the speed identity.
+\end{proof}
+
+\subsection*{Regularity of the critical set}
+For a global transnormal function the relation $|\nabla h|^2=b(h)$
+controls the focal sets and their tubes \cite[Theorem~A]{wang}.
+Here \eqref{eq:exact} is initially known only on part of a
+neighborhood. We first identify the critical set itself.
+
+\begin{proposition}\label{prop:critical}
+Each $\B_\sigma$ is a finite disjoint union of compact smooth
+submanifolds without boundary. Let $C$ be a connected component
+and let $q$ be its codimension in $M$. Then $q\ge1$ and
+\[
+        \Ss|_{TC}=I,\qquad \Ss|_{(TC)^\perp}=-I .
+\]
+In a tubular neighborhood of $C$, call a unit normal direction
+\emph{incident} if its short positive normal segment lies in
+$\Vs$. The incident directions form a union of components of
+the unit normal bundle of $C$. They comprise the whole bundle
+if $q\ge2$ and at least one local side at each point if $q=1$.
+\end{proposition}
+
+\begin{proof}
+Fix $p\in\B_\sigma$. The Hessian of $r_{-\sigma}^2/2$ vanishes
+at $p$ by continuity from the open set of Lemma~\ref{lem:propagation}.
+Using $X(p)=0$ and $\ssig(p)=-1$ in
+\eqref{eq:hess}--\eqref{eq:two} we obtain
+\[
+                   0=(I+\Ss)(I-\Ss)\quad\text{at }p .
+\]
+Hence the only possible eigenvalues are $1$ and $-1$. The
+multiplicity $q$ of $-1$ is positive, since $X\ne0$ and
+$(I+\Ss)X=0$ on the adjacent open set and therefore
+$\det(I+\Ss)(p)=0$. The Hessian of $h$ has eigenvalue two on
+this $q$-plane and zero on its orthogonal complement.
+
+Choose local coordinates $(y,z)$ in which the $\partial_{z_j}$
+at $p$ span the $q$-plane. By the implicit function theorem,
+\[
+                      D=\{\partial_z h=0\}
+\]
+is a smooth graph containing every nearby critical point.
+Shrink the coordinates so that \eqref{eq:exact} holds on their
+intersection with $\Vs$, and $\ssig<0$ throughout.
+In a product box straightening the graph, its complement is
+connected for $q\ge2$ and has two sides for $q=1$. Each component
+lies in a single $V$ set by Lemma~\ref{lem:phase}. At least one
+is in $\Vs$ since $p\in\overline{\Vs}$ and $\Vs$ is open.
+
+If the two sides have different signs, openness excludes every
+point of $D$ from both $V$ sets, so $X=0$ on $D$. In all other
+cases the complement of $D$ lies in $\Vs$. Then $(I+\Ss)X=0$
+extends to the box by continuity. At points of $D$, $X$ lies
+in the kernel of the linear map
+\[
+ W\longmapsto
+ \left((I+\Ss)W,\,\big(\ip{W}{\partial_{z_j}}\big)_{j=1}^q\right).
+\]
+At $p$ this map is injective, since the kernel of its first
+component is spanned by the $\partial_{z_j}$. Injectivity
+persists on a smaller box. Thus $X=0$ on $D$ in this case too.
+
+All points of $D$ are approached from $\Vs$, so $r_{-\sigma}=2$
+on $D$. Since $X=0$ and $\ssig<0$, this gives $F=-\Ns$.
+Thus $D$ agrees locally with $\B_\sigma$. Its tangent space is
+the kernel of $\nabla^2h$, by differentiation of $X=0$ and
+invertibility of the $z$ block of the Hessian. This gives the
+claimed eigenspaces. The box description makes the incident
+directions both open and closed in the unit normal bundle.
+Finally $\B_\sigma$ is closed, and finitely many connected
+graph charts cover it by compactness.
+\end{proof}
+
+\section{Semicircles and totally geodesic critical manifolds}\label{sec:arcs}
+
+Fix a component $C\subset\B_\sigma$. The restriction
+$u=F|_C:C\to S^n$ is an immersion. At $p\in C$, $\dd F_p$
+identifies the normal space of $C$ in $M$ with the normal space
+of $u$ in $S^n$, since $F(p)=-\Ns(p)$. We use $v$ for a unit
+vector in either space, with the base point understood. All
+normal exponential maps below are taken in the source.
+
+\begin{lemma}\label{lem:arc}
+For every incident $(p,v)$ the unit speed geodesic
+$\gamma(\theta)=\exp_p(\theta v)$ lies in $\Vs$ for
+$0<\theta<\pi$. On $0\le\theta\le\pi$ it satisfies
+\begin{equation}\label{eq:arc}
+ \begin{aligned}
+ F(\gamma(\theta))&=(2-\cos\theta)u(p)+\sin\theta\,v,\\
+ \Ns(\gamma(\theta))&=-\cos\theta\,u(p)+\sin\theta\,v .
+ \end{aligned}
+\end{equation}
+On the open arc $\dot\gamma=X/|X|$.
+\end{lemma}
+
+\begin{proof}
+\step{Recovering every initial direction}
+Where \eqref{eq:exact} holds in $\Vs$, put $T=X/|X|$.
+By \eqref{eq:hess}, $\nabla_T X=(1-\ssig)T$, hence
+$\nabla_TT=0$. The backward trajectory of a point in $\Vs$
+sufficiently close to $p$ therefore runs along a geodesic.
+By \eqref{eq:length} we may keep the entire backward segment in
+the region of validity of \eqref{eq:exact} on this side and
+in a single graph chart at its limit. Its length is finite
+and tends to zero with the starting point's distance to $p$.
+The limit lies in $C$. Geodesic completeness gives a limiting
+unit velocity, which belongs to the $-1$ eigenspace of $\Ss$
+by continuity. It is normal to $C$ by Proposition~\ref{prop:critical}.
+
+Conversely, take $x=\exp_p(\epsilon v)$ with $\epsilon>0$
+small and $v$ incident. The preceding argument describes $x$
+by a second short normal segment from $C$. Both normal vectors
+have length tending to zero with $\epsilon$. The normal
+exponential map of the compact embedded submanifold $C\subset M$
+is injective in a tubular neighborhood of its zero section.
+The two segments therefore coincide. This step takes place in
+$M$ even when different points of $C$ have the same image.
+
+\step{Continuing to radius three}
+The distance $r_{-\sigma}$ stays equal to two along the entire
+forward orbit of $x$, by monotonicity and Lemma~\ref{lem:phase}.
+Thus $\ip{(I+\Ss)X}{X}=0$. Positive semidefiniteness implies
+$\Ss X=-X$. Expanding the distance equality gives
+$\ssig=h-3/2$, and the identity for $|X|^2$ in
+\eqref{eq:exact} follows regardless of the sign of $\ssig$.
+The orbit remains nonstationary at finite times by uniqueness.
+Its limiting height must be $\hb$, since every forward limit is
+critical and the starting height exceeds $\ha$.
+
+The entire trajectory is therefore a geodesic in arclength.
+Measuring from its backward endpoint, we have
+\[
+ \theta=\int_{\ha}^{h}
+           \frac{\dd w}{\sqrt{(w-\ha)(\hb-w)}},
+ \qquad h=\tfrac52-2\cos\theta,\qquad 0<\theta<\pi .
+\]
+Along this geodesic $F-\Ns$ is constant, equal to $2u(p)$.
+The ambient acceleration of $F\circ\gamma$ is $-\Ns$ by the
+Gauss formula. Thus $Y=F\circ\gamma-2u(p)$ solves
+$Y''=-Y$ with $Y(0)=-u(p)$ and $Y'(0)=v$. This proves
+\eqref{eq:arc}, including the endpoints by continuity.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1.83cm,y=1.83cm,>=Latex,font=\small]
+ \draw[navy!50,->] (-.18,0)--(4.35,0) node[right,navy] {$u$};
+ \draw[navy!50,->] (0,-.12)--(0,1.43) node[above,navy] {$v$};
+ \draw[deepteal!68,densely dashed,line width=.75pt] (0,0) arc (180:0:2);
+ \draw[deepteal,line width=1.35pt] (1,0) arc (180:0:1);
+ \coordinate (C) at (2,0);
+ \coordinate (P) at ({2+cos(53)},{sin(53)});
+ \coordinate (Q) at ({2+2*cos(53)},{2*sin(53)});
+ \draw[navy!80] (C)--(P);
+ \draw[copper,->,line width=.9pt] (P)--(Q) node[pos=.54,above left=-1pt] {$N_\sigma$};
+ \draw[navy!75,->] (1.61,0) arc (180:53:.39);
+ \node[navy] at (1.74,.45) {$\theta$};
+ \foreach \x/\txt in {0/O,1/u,2/2u,3/3u,4/4u}
+   \fill[navy] (\x,0) circle (1.1pt) node[below=3pt] {$\txt$};
+ \fill[deepteal] (P) circle (1.4pt) node[right=2pt] {$F$};
+ \fill[copper] (Q) circle (1.35pt) node[right=2pt] {$F+N_\sigma$};
+\end{tikzpicture}
+\caption{In the plane of $u$ and $v$, the immersed meridian runs
+from $u$ to $3u$. One offset stays at $2u$ while the other
+traces the dashed semicircle.}\label{fig:meridian}
+\end{figure}
+
+Gromov's semicircle comparison \cite[\S\,8.1.B]{controlled}
+has the same equality arc as Figure~\ref{fig:meridian}.
+Varying its base point now determines the geometry of $C$.
+
+\Needspace{11\baselineskip}
+\begin{lemma}\label{lem:flat}
+The immersion $u:C\to S^n$ is totally geodesic even for one-sided incidence.
+\end{lemma}
+\begin{proof}
+Let $p(r)$ be a smooth curve in $C$ with $p'(0)=w$ and choose
+a smooth incident unit normal field $v(r)$ along the curve.
+Such choices exist locally by Proposition~\ref{prop:critical}.
+Write $f(r,\theta)$ and $\nu(r,\theta)$ for $F$ and $\Ns$
+evaluated on $\exp_{p(r)}(\theta v(r))$. This variation is
+smooth for \emph{both} signs of $\theta$ close to zero.
+The scalar function
+\[
+       A(\theta)=
+       \left.\ip{\partial_r f}{\partial_r(f+\nu)}\right|_{r=0}
+\]
+is nonnegative on both sides by $I-\Ss\ge0$. Also $A(0)=0$,
+since $f+\nu=0$ on $C$. Hence $A'(0)=0$. No semicircle
+formula on the other side of $C$ is needed.
+
+Only the right derivative needs to be computed. By
+\eqref{eq:arc}, for $\theta\ge0$ we have
+\[
+ f+\nu=2(1-\cos\theta)u(p(r))+2\sin\theta\,v(r).
+\]
+Hence $0=A'(0)=2\ip{\dd u(w)}{v'(0)}$. Differentiating
+$\ip{(u\circ p)'}{v}=0$ gives $\ip{(u\circ p)''(0)}{v(0)}=0$.
+This is the component of the spherical second fundamental form on
+$(w,w)$ along $v(0)$. The incident directions span the normal
+space even in rank one, so polarization proves the claim.
+\end{proof}
+
+Let $p=\dim C$ and $q=n-p$. The span of $u$ and $\dd u(TC)$
+is a fixed $(p+1)$-plane $L$ in $\R^{n+1}$, since the derivatives
+of a local frame of this span stay in the span by
+Lemma~\ref{lem:flat}. Write $S(W)$ for the unit sphere in a Euclidean subspace $W$.
+For $p>0$, $u$ covers the great sphere $S(L)$ by compactness and the inverse function theorem.
+For $p=0$, $C$ is a point. In both cases $\dd F$ identifies
+the normal bundle of $C$ in $M$ with $C\times E$, where $E=L^\perp$.
+
+\begin{proposition}\label{prop:high}
+If some $C$ has $q\ge2$, the immersion covers a standard tube
+$G_p$ for $p>0$, or a round sphere for $p=0$.
+\end{proposition}
+\begin{proof}
+All directions $v\in S(E)$ are incident. Parametrize $S^q$ by
+$(-\cos\theta,\sin\theta\,v)$, $0\le\theta\le\pi$.
+The normal geodesics give a continuous map
+$J:C\times S^q\to M$. For each base point they agree at zero.
+At $\pi$ all endpoints over that point have image $3u$ under $F$
+and therefore agree in $M$, since $S(E)$ is connected and the
+fibers of $F$ are discrete. Continuity follows from the quotient
+description of $S^q$.
+
+By \eqref{eq:arc}, $F\circ J$ is the smooth map
+$((2+z_0)u,z')$ in $L\oplus E$, of full rank even at the poles.
+Inverting $F$ on a local embedded sheet through $J(x)$ proves
+that $J$ is smooth and has full rank at $x$. Thus $J$ has open
+and closed image and is onto. It follows that $F$ maps onto the
+indicated embedded model as a local diffeomorphism, hence as
+a finite covering. When $p=0$ the image is a unit sphere centered
+at $2u$, and simple connectivity gives a diffeomorphism.
+\end{proof}
+
+\section{Strips and their boundary faces}\label{sec:strips}
+
+Suppose that $\B$ is nonempty and every component has codimension
+one in $M$. For each component $C$, the two unit vectors of its fixed
+line $E$ give two normal fields along $C$ via $\dd F$. Each incident
+choice $v$ gives a map
+\[
+   J:C\times[0,\pi]\longrightarrow M,\qquad
+   J(x,\theta)=\exp_x(\theta v).
+\]
+We call this parametrized piece a \emph{strip}. Its two
+parametrizing faces are copies of $C$ at $0$ and $\pi$.
+We call their images in $M$ the inner and outer faces,
+respectively. Thus faces are subsets of the source.
+
+\begin{lemma}\label{lem:faces}
+The strips have full rank up to their ends. Their interiors are
+embedded in $M$ and mutually disjoint. The faces are embedded
+hypersurfaces in $M$, and any two faces are disjoint or equal.
+Each face is met by one or two strip ends. Every parametrizing
+face maps diffeomorphically onto its image in $M$.
+\end{lemma}
+
+\begin{proof}
+\step{The open strips}
+Since $v$ is fixed in $\R^{n+1}$, the horizontal differential
+of $F\circ J$ is $(2-\cos\theta)\dd u$ by \eqref{eq:arc}.
+The meridian derivative is a perpendicular unit vector. Thus
+$J$ has full rank even at the ends, and extends locally across
+them by the geodesic equation. At an interior point the sign is
+determined by $\Vs$ and $\theta$ by $h=5/2-2\cos\theta$.
+Following the unique unit gradient geodesic backwards through
+length $\theta$ recovers its initial point and velocity.
+Hence there is exactly one interior parameter over such a
+point. No end meets an open strip, by the values of $h$.
+
+\step{Local sheets}
+At either end $X=0$. Differentiating \eqref{eq:arc} gives
+$\Ss=I$ on the inner face tangent space and $\Ss=-I/3$ on
+the outer face tangent space. The meridian curvature for $\Ns$
+is $-1$ at both ends. Thus $\nabla^2h$ has kernel tangent to the
+face, with one nonzero eigenvalue, $2$ at the inner end and
+$-2$ at the outer end.
+
+At a point of a face choose a coordinate $z$ with
+$\partial_z^2h\ne0$. Every local face sheet through the point
+lies in the smooth hypersurface $\{\partial_z h=0\}$ and fills
+a neighborhood in it by the inverse function theorem. Each
+incident strip fills one side. There is at most one sheet on
+each side, since two on the same side would have overlapping
+interiors. There are finitely many strips by
+Proposition~\ref{prop:critical}. In the disjoint union of their
+compact parameter cylinders, choose disjoint small charts about
+all preimages of the point. The image of the compact complement
+misses a neighborhood of the point. Thus these charts account
+for all nearby strips, and the number of sheets is locally
+constant on the face.
+
+It follows that the union of the faces is an embedded submanifold.
+Each connected parametrizing face covers a component of this
+submanifold, since it is compact and the map is a local
+diffeomorphism onto that component.
+
+\step{Degree on the source}
+At the inner end the inward unit tangent of the strip is
+$\partial_\theta$, and at the outer end it is $-\partial_\theta$.
+Both map under $\dd(F\circ J)$ to the same fixed vector $v$.
+Two preimages in one parametrizing face would have to enter on
+opposite sides. Their inward unit vectors in $M$ would be
+opposite, which is incompatible with their common image $v$
+under $\dd F$. Thus each of these coverings has degree one.
+\end{proof}
+
+Call a face \emph{paired} if two ends meet there and
+\emph{unpaired} otherwise. At a paired face the two fields
+$v$ are opposite, and the two maps $u$ agree in the coordinates
+of the common face, being $F$ or $F/3$ there. In particular
+the plane $L=v^\perp$ is the same for both strips. This plane
+and the line $E$ are preserved from end to end of each strip.
+
+\begin{example}\label{ex:cover}
+A face can still wrap twice in the ambient space. On
+$\R^2/(2\pi\mathbb Z)^2$ take $t=\alpha+2\beta$ modulo $2\pi$ and
+\[
+   F(\alpha,\beta)=\big((2+\cos t)e^{i\alpha},\sin t\big).
+\]
+The map to $(\alpha,t)$ has degree two. Along $t=\pi$ one
+turn in $\beta$ makes $\alpha=\pi-2\beta$ wind twice.
+\end{example}
+
+\subsection*{The parts left between strips}
+Remove the open strips and all paired faces. By the local
+description in Lemma~\ref{lem:faces} the removed set is open,
+and at an unpaired face exactly one side remains, together
+with the face itself. Thus the remainder is a compact smooth
+manifold with boundary the unpaired faces. Any component without
+boundary would be open and closed in $M$, which is impossible
+since strips are present.
+
+\begin{lemma}\label{lem:hemisphere}
+Let $D$ be a compact connected smooth $n$-manifold with nonempty
+smooth boundary, $n\ge2$. Let $\psi:D\to S^n$ be smooth up to
+the boundary with invertible differential everywhere.
+If each boundary component maps into a great hypersphere,
+then $\psi$ is a diffeomorphism onto a closed hemisphere.
+\end{lemma}
+\begin{proof}
+Give $D$ the pullback metric. Every point has a chart mapped
+isometrically onto a small spherical ball or a half-ball cut
+by a great hypersphere. At the boundary this follows by the
+inverse function theorem in an extension chart and the full
+rank of the restriction on boundary tangents. These local
+images are geodesically convex if chosen sufficiently small.
+
+The intrinsic length metric induces the manifold topology,
+and compactness gives a shortest path between any two points,
+by taking a uniformly convergent subsequence of a constant-speed
+minimizing sequence and using lower semicontinuity of length.
+Every sufficiently short subarc of a minimizer maps to the unique
+short great-circle segment in a chart. Consequently the entire
+path maps to a great-circle arc. With interior endpoints a
+minimizer stays in the interior. Indeed, at any intermediate
+boundary contact the arc lies locally on one side of a great
+hypersphere and touches it, so is tangent and locally contained
+in that hypersphere. The contact times are therefore open as
+well as closed in the open parameter interval.
+
+For a unit speed minimizing path of length $\ell>0$ with interior
+endpoints, choose a parallel unit field $U$ perpendicular to its
+velocity, possible since $n\ge2$. The path is compactly contained
+in the interior, so the field $J(t)=\sin(\pi t/\ell)U(t)$ gives
+an admissible fixed-endpoint variation. The second variation
+in curvature one gives
+\[
+        0\le\int_0^\ell\big(|\nabla_tJ|^2-|J|^2\big)\,\dd t
+           =\frac{\ell}{2}\left(\frac{\pi^2}{\ell^2}-1\right).
+\]
+Thus $\ell\le\pi$. By density the diameter of $D$ is at most $\pi$.
+Two distinct points with the same image would be joined by a
+minimizer mapping to a nonconstant great-circle loop of length
+at most $\pi$, which is impossible. Hence $\psi$ is an embedding.
+
+Each boundary component maps onto its entire great hypersphere,
+by compactness and full rank along the boundary. Two such
+hyperspheres always meet for $n\ge2$, so injectivity gives one
+boundary component. The connected interior has image both open
+and closed relative to the complement of this equator, by the
+local charts and compactness of $D$. Its image is exactly one
+open hemisphere, proving the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:cap}
+Each component $D$ of the remainder is diffeomorphic to a closed
+hemisphere by a map whose boundary value is $u$ on the adjacent
+strip. In particular $D$ has exactly one boundary face.
+\end{proposition}
+\begin{proof}
+All of $\B$ lies on inner faces. The interior of $D$ is connected
+(paths can be pushed off the boundary using a collar), so
+Lemma~\ref{lem:choice} gives it a constant sign $\tau$.
+Let $\sigma$ be the sign on a strip meeting its boundary.
+At an outer end $r_\sigma=4$, so $\tau=\sigma$.
+At an unpaired inner end the other side cannot be incident,
+since Lemma~\ref{lem:arc} would supply a second strip there.
+By Proposition~\ref{prop:critical} that side lies in
+$V_{-\sigma}$, so $\tau=-\sigma$. Thus on either kind of face
+$N_\tau=u$ and $s_\tau$ is positive.
+
+It follows that $s_\tau>-1$ on all of $D$. Choose
+$\max(0,-\min_D s_\tau)<t<1$ and set
+\[
+                \psi=\frac{F+tN_\tau}{|F+tN_\tau|}.
+\]
+By \eqref{eq:radial}, $\psi$ is smooth with full rank up to
+the boundary. There $\psi=u$, since $F=u$ or $3u$.
+The boundary values on each face lie in the great hypersphere
+$S(L)$ of its strip. Lemma~\ref{lem:hemisphere} now applies.
+\end{proof}
+
+\section{Closing the strips and removing the normal choice}\label{sec:closing}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
+With a global normal, the argument after Lemma~\ref{lem:choice}
+and Proposition~\ref{prop:high} leave only the strips and
+hemispheres of Section~\ref{sec:strips} to consider.
+
+\step{Cycles}
+Call the remaining hemispherical pieces caps. Form a finite graph
+with one vertex for each strip or cap and one edge for each
+common face. The graph is connected by connectedness of $M$.
+Indeed the pieces are compact and the faces exhaust their
+intersections. Each strip has two distinct ends, and each cap
+has one by Proposition~\ref{prop:cap}. The graph is therefore
+a cycle of strips, possibly with two parallel edges, or a path
+with a cap at each end.
+
+In a cycle all faces are paired, so the same $L$ and $E$ persist
+around the cycle. Formula~\eqref{eq:arc} places the image in one
+tube $G_{n-1}$ in $L\oplus E$. The map to this connected
+hypersurface is a local diffeomorphism from a compact source,
+hence a surjective finite covering.
+
+\step{Paths}
+The first cap maps diffeomorphically onto a hemisphere by
+Proposition~\ref{prop:cap}. Write $H=S(L)$ for its equator.
+The coordinate $u$ identifies the first face diffeomorphically
+with $H$. It is unchanged along each strip and agrees on both
+sides of every paired face. Since the parametrizing faces map
+diffeomorphically onto the source faces by Lemma~\ref{lem:faces},
+induction identifies every cross-section along the path
+diffeomorphically with $H$. The last cap also has boundary
+coordinate $u$. By reflecting its hemisphere across $H$ if
+necessary, we may put the two caps on opposite sides of $H$
+without changing the boundary identification.
+
+Thus the boundary map between the caps is the identity in $H$
+coordinates. To determine the smooth structure, cut along
+two-sided collars of the faces. For fixed boundary maps
+the diffeomorphism type of the gluing is independent of the
+collars \cite[Proposition~7.6]{benedetti}. We may therefore use
+product collars of $H$ and absorb the cylinders into an
+equatorial band by a smooth reparametrization of the interval
+coordinate. This gives the standard $S^n$, with no appeal to
+a classification of smooth homotopy spheres.
+
+\step{The normal double cover}
+Suppose the original immersion is one-sided. On its connected
+unit normal double cover let $\iota$ be the deck involution.
+Then $F\circ\iota=F$ and $N\circ\iota=-N$, with $F$ denoting
+the lift. If its image is an embedded tube or a round sphere,
+a unit normal of that image pulls back to the original source,
+a contradiction. The case $\B=\varnothing$ has already been
+excluded on this cover.
+
+In the path case $\iota$ preserves the induced metric, $h$
+and the gradient flow, and exchanges the two signs in
+Lemma~\ref{lem:choice}. It carries incident normal geodesics to
+incident normal geodesics, so permutes the strips and caps.
+Since their interiors have constant sign, no vertex is fixed.
+The involution must reverse the path and preserve its middle edge.
+On the corresponding connected face $X=0$ and $|F|$ is one
+or three. Thus $s/|F|$ has a constant value in $\{-1,1\}$
+there, whereas $\iota$ reverses its sign. This is impossible.
+Section~\ref{sec:intro} proves the converse.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\section{Unequal one-sided curvature bounds}\label{sec:asym}
+
+For a two-sided immersion the two ends of the principal
+curvature interval can be prescribed separately. A parallel
+displacement makes the two curvature bounds symmetric, so
+Theorem~\ref{th:main} applies directly.
+
+\begin{corollary}\label{cor:asym}
+Suppose $M^n$ is closed, connected and nonspherical, $n\ge2$,
+and the smooth immersion $F:M\to\R^{n+1}$ admits a global unit
+normal $N$ for which
+\[
+              -1/a\le k_i\le1/b\qquad(a,b>0).
+\]
+Write $d=a+b$ and $m=\min(a,b)$. Then
+\begin{equation}\label{eq:asym}
+                         \rho(F)\ge d+m .
+\end{equation}
+Equality holds precisely for finite coverings of the embeddings
+\[
+     G_{p,d,m}(u,z)=\big((d+mz_0)u,mz'\big),
+        \qquad u\in S^p,\quad z\in S^{n-p},\quad 1\le p<n ,
+\]
+up to Euclidean isometry.
+\end{corollary}
+
+\begin{proof}
+Set $\ell=(a+b)/2$, $t=(b-a)/2$ and $\widehat F=F+tN$.
+Since $-a<t<b$, the endomorphism $I-tS$ is positive definite
+and $\dd\widehat F=\dd F\circ(I-tS)$ has full rank. The normal
+is still $N$. Each curvature $k$ becomes $k/(1-tk)$, an
+increasing function of $k$ on the given interval with endpoint
+values $-1/(a+t)=-1/\ell$ and $1/(b-t)=1/\ell$. Thus
+\[
+       3\ell\le \rho(\widehat F)\le \rho(F)+|t|,
+   \qquad 3\ell-|t|=a+b+\min(a,b).
+\]
+The first inequality follows from Theorem~\ref{th:main} and
+$\kappa(\widehat F)\le1/\ell$. For the second, use a smallest
+ball for $F$ and increase its radius by $|t|$.
+
+If equality holds in \eqref{eq:asym}, then $\rho(\widehat F)=3\ell$
+and $\kappa(\widehat F)=1/\ell$. A smallest ball center for $F$
+also realizes the minimum for $\widehat F$. With that center
+as origin and after an orthogonal change of coordinates,
+$\widehat F$ is a finite covering of $G_{p,d,\ell}$, since $d=2\ell$.
+The normal $N$ agrees with the pullback of $(z_0u,z')$ up to a
+single sign $\epsilon$ by connectedness. Subtracting $tN$ gives
+the same parametrization with tube radius $\ell-\epsilon t$,
+which is either $a$ or $b$. For either radius $r$ the image
+has smallest enclosing radius $d+r$, by the two antipodal
+points at $z_0=1$ and the bound $|G_{p,d,r}|\le d+r$.
+Thus $r=m$.
+
+Conversely, the displayed model is embedded since $d>m$.
+Relative to $(z_0u,z')$ the curvatures are $-1/m$ in the
+fiber and $-z_0/(d+mz_0)$ in the base. The latter ranges from
+$-1/(d+m)$ to $1/(d-m)$. Keep this normal when $m=a$ and
+reverse it when $m=b<a$. The required inequalities and equality
+in \eqref{eq:asym} follow, also for every finite covering.
+\end{proof}
+
+\step{A consequence for three-tori}
+For a nonspherical two-sided source both signs of curvature
+occur, since otherwise one of $a,b$ could be taken arbitrarily
+large in \eqref{eq:asym}. Let $\kappa_-$ and $\kappa_+$ be the
+positive magnitudes of the minimum and maximum principal
+curvatures, respectively. For a three-torus, substituting
+$a=1/\kappa_-$ and $b=1/\kappa_+$ gives the strict inequality
+\begin{equation}\label{eq:torus}
+    \rho(F)>
+    \frac{1}{\kappa_-}+\frac{1}{\kappa_+}
+       +\frac{1}{\max(\kappa_-,\kappa_+)} .
+\end{equation}
+Indeed a three-torus admits a global normal by orientability,
+and every connected finite cover of $S^1\times S^2$ has
+fundamental group $\mathbb Z$. In particular if $\kappa=1$
+and $\rho\le1+2\sqrt2$, then
+$\min(\kappa_-,\kappa_+)>1/(2\sqrt2-1)$.
+Gromov's tube over a product of circles gives the upper bound
+$1+2\sqrt2$ for the three-torus problem
+\cite[\S\,4.A, example~(2)]{controlled}. Excluding equality separately
+for each immersion in \eqref{eq:torus} leaves the exact infimum open.
+
+\Needspace{11\baselineskip}
+\section*{Declarations}
+% Funding and competing interests are to be supplied by the author.
+\subsubsection*{Use of generative artificial intelligence}
+GPT-6.2-Astra was used to explore proof strategies and GPT-6.3-Astra
+to refine the language and presentation. Generative AI helped adapt
+the argument with two normal offsets in Section~\ref{sec:offsets}.
+It generated full drafts of the proofs of the equality classification
+(Sections~\ref{sec:critical}--\ref{sec:closing}) and its extension to
+unequal curvature bounds (Section~\ref{sec:asym}). These drafts included
+the length estimate for the backward flow, the semicircle argument and
+the gluing of the strips. OpenAI Codex was used to search the literature,
+draft and revise the manuscript, and review the proofs. It was also
+used to write and run SymPy scripts to check selected identities.
+The proofs do not depend on these symbolic checks.
+
+\renewcommand{\bibliofont}{\small}
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{3.5pt}
+
+\bibitem{benedetti}
+R.~Benedetti, \emph{Lectures on differential topology},
+lecture notes (2019). \arx{1907.10297}.
+
+\bibitem{cecil}
+T.~E. Cecil, \emph{Compact Dupin hypersurfaces},
+Notices Int. Cong. Chin. Math. \textbf{9} (2021), no.~1,
+57--68. \doi{10.4310/ICCM.2021.v9.n1.a4}.
+
+\bibitem{cr}
+T.~E. Cecil and P.~J. Ryan, \emph{Focal sets, taut embeddings
+and the cyclides of Dupin}, Math. Ann. \textbf{236} (1978),
+177--190. \doi{10.1007/BF01351390}.
+
+\bibitem{cl}
+O.~Chodosh and C.~Li, \emph{Immersions with small normal
+curvature}, preprint (2026). \arx{2602.15728}.
+
+\bibitem{cwf}
+T.-K.~A. Chow and J.~Wan, \emph{Sharp focal radius estimate and
+rigidity of hypersurfaces in manifolds with positive curvature},
+preprint (2026). \arx{2606.02829}.
+
+\bibitem{cw3}
+T.-K.~A. Chow and J.~Wan, \emph{Small normal curvature and
+three-manifold topology}, preprint (2026). \arx{2608.18002v2}.
+
+\bibitem{ge}
+J.~Ge, \emph{Gehring link problem, focal radius and over-torical
+width}, Amer. J. Math. \textbf{146} (2024), no.~5, 1295--1304.
+\doi{10.1353/ajm.2024.a937943}.
+
+\bibitem{four}
+M.~Gromov, \emph{Four lectures on scalar curvature}, in
+\emph{Perspectives in Scalar Curvature}, Vol.~1, World Scientific,
+2023, 1--514. \arx{1908.10612}.
+
+\bibitem{designs}
+M.~Gromov,
+\href{https://cims.nyu.edu/~gromov/lectures\%20on\%20Curvature\%202025/minimal\%20curvature\%20of\%20an\%20immersion.pdf}{\emph{Immersions, curvatures and spherical designs}},
+lecture notes, October~13, 2022.
+
+\bibitem{expansion}
+M.~Gromov, \emph{Curvature, expansion, Kolmogorov's diameter,
+Hilbert's rational designs and overtwisted immersions~I},
+preprint, version~2 (2023). \arx{2210.13256v2}.
+
+\bibitem{controlled}
+M.~Gromov, \emph{Lectures on immersions with controlled
+curvatures}, preprint (2025). \arx{2511.01796}.
+
+\bibitem{mendes}
+R.~A.~E. Mendes, \emph{Diameter and focal radius of submanifolds},
+Ann. Global Anal. Geom. \textbf{68} (2025), article~4.
+\doi{10.1007/s10455-025-10010-7}. \arx{2504.13270}.
+
+\bibitem{tori}
+A.~Petrunin, \emph{Gromov's tori are optimal}, Geom. Funct.
+Anal. \textbf{34} (2024), 202--208.
+\doi{10.1007/s00039-024-00663-0}.
+
+\bibitem{veronese}
+A.~Petrunin, \emph{Veronese minimizes normal curvatures},
+preprint, version~2 (2025). \arx{2408.05909v2}.
+
+\bibitem{raffaelli}
+M.~Raffaelli, \emph{Normal curvature bounds for immersions into
+Riemannian domains}, preprint (2026). \arx{2606.03659v2}.
+
+\bibitem{wang}
+Q.-M. Wang, \emph{Isoparametric functions on Riemannian
+manifolds.~I}, Math. Ann. \textbf{277} (1987), 639--646.
+\doi{10.1007/BF01457863}.
+
+\end{thebibliography}
+\end{document}
