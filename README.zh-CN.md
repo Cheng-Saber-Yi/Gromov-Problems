@@ -13,7 +13,7 @@
 **尖锐下界。** 13 页稿的定理 1.1 给出否定回答。对任意光滑浸入 $F:M^n\to\mathbb R^{n+1}$，记 $\rho(F)$ 为最小包围球半径，$\kappa(F)$ 为最大绝对主曲率，则
 
 $$
-\boxed{\rho(F)\,\kappa(F)\ge 3.}
+\boxed{\rho(F)\cdot\kappa(F)\ge 3}
 $$
 
 **完整等号分类。** 等号成立当且仅当经过欧氏相似变换后，$F$ 是标准管面的有限光滑覆盖。管面的核心是半径为 2 的圆 $p$ 维球面，管半径为 1，其中 $1\le p<n$。在单位球内达到最小曲率时，核心半径为 $2/3$，管半径为 $1/3$。[定理 1.1，第 1 页](papers/G01/sphere-rigidity/G01-Sphere-Rigidity.pdf) · [管面公式与覆盖映射](papers/G01/README.zh-CN.md)

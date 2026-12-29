@@ -13,7 +13,7 @@ Can a closed connected manifold of dimension $n\ge 2$ that is not diffeomorphic 
 **Sharp lower bound.** Theorem 1.1 of the 13-page manuscript gives a negative answer. For any smooth immersion $F:M^n\to\mathbb R^{n+1}$ of such a manifold, let $\rho(F)$ be the smallest enclosing radius and $\kappa(F)$ the largest absolute principal curvature. Then
 
 $$
-\boxed{\rho(F)\,\kappa(F)\ge 3.}
+\boxed{\rho(F)\cdot\kappa(F)\ge 3}
 $$
 
 **Complete equality classification.** Equality holds if and only if, up to a Euclidean similarity, $F$ is a finite smooth covering of the unit tube around a round $p$-sphere of radius two, for some $1\le p<n$. In the unit ball the models minimizing $\kappa$ have core radius $2/3$ and tube radius $1/3$. [Theorem 1.1, p. 1](papers/G01/sphere-rigidity/G01-Sphere-Rigidity.pdf) · [Tube formula and covering maps](papers/G01/README.md)
