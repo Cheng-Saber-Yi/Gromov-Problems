@@ -21,7 +21,7 @@ Let $\rho$ denote the smallest enclosing radius and $\kappa$ the maximum absolut
 **Theorem 1.1.** Every smooth immersion $F:M^n\to\mathbb R^{n+1}$ of such a nonspherical source satisfies
 
 $$
-\boxed{\rho(F)\,\kappa(F)\ge 3.}
+\boxed{\rho(F)\cdot\kappa(F)\ge 3}
 $$
 
 **Equality holds if and only if** there are an integer $1\le p<n$ and a finite smooth covering $\pi:M\to S^p\times S^{n-p}$ such that, up to a Euclidean similarity, $F=G_p\circ\pi$. Here $G_p$ parametrizes the unit tube around a round $p$-sphere of radius two.

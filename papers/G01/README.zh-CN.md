@@ -21,7 +21,7 @@
 **定理 1.1。** 对上述非球面源流形的任意光滑浸入 $F:M^n\to\mathbb R^{n+1}$，有
 
 $$
-\boxed{\rho(F)\,\kappa(F)\ge 3.}
+\boxed{\rho(F)\cdot\kappa(F)\ge 3}
 $$
 
 **等号成立当且仅当**存在整数 $1\le p<n$ 和有限光滑覆盖 $\pi:M\to S^p\times S^{n-p}$，使得经过欧氏相似变换后 $F=G_p\circ\pi$。这里 $G_p$ 是以半径为 2 的圆 $p$ 维球面为核心、管半径为 1 的标准管面参数化。
