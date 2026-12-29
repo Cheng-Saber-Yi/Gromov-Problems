@@ -2,7 +2,9 @@
 
 [All manuscripts](../../README.md) · [简体中文](README.zh-CN.md)
 
-Gromov’s *Four Lectures on Scalar Curvature*, §3.7.3, Question III asks for the best curvature bound for immersed tori. His *Lectures on Immersions with Controlled Curvatures*, §10.D and footnote 33 discuss the threshold for nonspherical hypersurfaces and propose the models at equality.
+**Gromov’s §10.D problem.** Can a closed connected nonspherical manifold immerse as a hypersurface in the Euclidean unit ball with maximum absolute principal curvature below three? At three, do Gromov’s tubes and their finite covers exhaust the possibilities? Theorem 1.1 addresses both questions in codimension one. [*Lectures on Immersions with Controlled Curvatures*, §10.D and footnote 33, p. 36](https://arxiv.org/pdf/2511.01796#page=36)
+
+The related question for tori appears in *Four Lectures on Scalar Curvature*, §3.7.3, Question III.
 
 | Reading order | PDF | LaTeX |
 |:---|:---|:---|
@@ -12,18 +14,26 @@ Gromov’s *Four Lectures on Scalar Curvature*, §3.7.3, Question III asks for t
 
 The 20-page paper and supplement revise an earlier 27-page preprint. The 13-page paper develops the bound from Theorem 2.1 of the longer paper into a classification. The shared inequality counts as one result. Cite the shorter paper for equality at three and the longer paper for the three-torus estimates.
 
-## Sphere theorem and equality
+## Codimension one · Sharp lower bound and complete equality classification
 
 Let $\rho$ denote the smallest enclosing radius and $\kappa$ the maximum absolute principal curvature. The source is closed, connected and smooth, of dimension $n\ge 2$. A nonspherical source is one that is not diffeomorphic to the standard sphere. Self-intersections are allowed.
 
-**Theorem 1.1 and Corollary 1.2.** For a nonspherical hypersurface immersed in $\mathbb R^{n+1}$, the manuscript gives $\rho\kappa\ge3$. Up to similarity, equality holds precisely for finite smooth covers of the unit tube around a round $p$-sphere of radius two, $1\le p<n$. The model is
+**Theorem 1.1.** Every smooth immersion $F:M^n\to\mathbb R^{n+1}$ of such a nonspherical source satisfies
+
+$$
+\boxed{\rho(F)\,\kappa(F)\ge 3.}
+$$
+
+**Equality holds if and only if** there are an integer $1\le p<n$ and a finite smooth covering $\pi:M\to S^p\times S^{n-p}$ such that, up to a Euclidean similarity, $F=G_p\circ\pi$. Here $G_p$ parametrizes the unit tube around a round $p$-sphere of radius two.
 
 $$
 G_p(u,z)=\big((2+z_0)u,z'\big),\qquad
 u\in S^p,\quad z=(z_0,z')\in S^{n-p}.
 $$
 
-In the closed unit three-ball the minimum of $\kappa$ for two-tori is three. The minimizing immersions are $G_1/3$ and its finite covers, up to orthogonal transformations.
+Each model has $\rho=3$ and $\kappa=1$, so the bound is sharp in every dimension. A nontrivial connected cover is possible only when a factor is a circle. In the closed unit ball the models minimizing $\kappa$ are $G_p/3$ up to orthogonal transformations, with core radius $2/3$ and tube radius $1/3$.
+
+**Corollary 1.2.** For $S^r\times S^s$ with $r,s\ge1$, the minimum of $\rho\kappa$ is three. The minimizing images are those of $G_r$ and $G_s$ up to similarity, distinct if $r\ne s$. In particular the two-torus in the unit three-ball has $\min\kappa=3$, attained by $G_1/3$ and its finite covers up to orthogonal transformations.
 
 **Corollary 7.1.** If a global unit normal gives principal curvatures in $[-1/a,1/b]$ for $a,b>0$, the nonspherical bound becomes $\rho\ge a+b+\min(a,b)$. At equality the core has radius $a+b$ and the tube has radius $\min(a,b)$. Equation (7.2) excludes equality for each individual three-torus.
 
