@@ -1,0 +1,227 @@
+[
+  {
+    "n": 3,
+    "radius": "167/50",
+    "margin": "1/100000",
+    "tests": 10,
+    "rectangles": 831,
+    "file": "n3.json",
+    "leaves": [
+      96,
+      83,
+      49,
+      105,
+      68,
+      183,
+      126,
+      58,
+      45,
+      18
+    ]
+  },
+  {
+    "n": 4,
+    "radius": "33/10",
+    "margin": "1/1000",
+    "tests": 8,
+    "rectangles": 157,
+    "file": "n4.json"
+  },
+  {
+    "n": 5,
+    "radius": "7/2",
+    "margin": "1/1000",
+    "tests": 10,
+    "rectangles": 75,
+    "file": "n5.json"
+  },
+  {
+    "n": 6,
+    "radius": "18/5",
+    "margin": "1/1000",
+    "tests": 12,
+    "rectangles": 37,
+    "file": "n6.json"
+  },
+  {
+    "n": 7,
+    "radius": "19/5",
+    "margin": "1/1000",
+    "tests": 14,
+    "rectangles": 23,
+    "file": "n7.json"
+  },
+  {
+    "n": 8,
+    "radius": "4",
+    "margin": "1/1000",
+    "tests": 16,
+    "rectangles": 49,
+    "file": "n8.json"
+  },
+  {
+    "n": 9,
+    "radius": "7/2",
+    "margin": "1/1000",
+    "tests": 18,
+    "rectangles": 47,
+    "file": "n9.json"
+  },
+  {
+    "n": 10,
+    "radius": "7/2",
+    "margin": "1/1000",
+    "tests": 20,
+    "rectangles": 74,
+    "file": "n10.json"
+  },
+  {
+    "n": 11,
+    "radius": "7/2",
+    "margin": "1/1000",
+    "tests": 22,
+    "rectangles": 81,
+    "file": "n11.json"
+  },
+  {
+    "n": 3,
+    "radius": "161/50",
+    "margin": "1/1000",
+    "tests": 6,
+    "rectangles": 133,
+    "leaves": [
+      27,
+      17,
+      20,
+      41,
+      20,
+      8
+    ],
+    "file": "graph-322.json",
+    "group": "stages"
+  },
+  {
+    "n": 3,
+    "radius": "82/25",
+    "margin": "1/1000",
+    "tests": 6,
+    "rectangles": 101,
+    "leaves": [
+      22,
+      14,
+      16,
+      40,
+      8,
+      1
+    ],
+    "file": "graph-328.json",
+    "group": "stages"
+  },
+  {
+    "n": 3,
+    "radius": "33/10",
+    "margin": "1/1000",
+    "tests": 6,
+    "rectangles": 319,
+    "leaves": [
+      77,
+      26,
+      64,
+      108,
+      31,
+      13
+    ],
+    "file": "graph-330.json",
+    "group": "stages"
+  },
+  {
+    "n": 3,
+    "radius": "331/100",
+    "margin": "1/10000",
+    "tests": 6,
+    "rectangles": 305,
+    "leaves": [
+      37,
+      52,
+      66,
+      96,
+      42,
+      12
+    ],
+    "file": "graph-331.json",
+    "group": "stages"
+  },
+  {
+    "n": 3,
+    "radius": "83/25",
+    "margin": "1/10000",
+    "tests": 6,
+    "rectangles": 393,
+    "leaves": [
+      51,
+      81,
+      64,
+      158,
+      38,
+      1
+    ],
+    "file": "graph-332.json",
+    "group": "stages"
+  },
+  {
+    "n": 3,
+    "radius": "10/3",
+    "margin": "1/100000",
+    "tests": 10,
+    "rectangles": 372,
+    "leaves": [
+      56,
+      35,
+      28,
+      42,
+      24,
+      81,
+      58,
+      20,
+      18,
+      10
+    ],
+    "file": "graph-10-over-3.json",
+    "group": "stages"
+  },
+  {
+    "n": 3,
+    "radius": "10/3",
+    "margin": "1/100000",
+    "tests": 6,
+    "rectangles": 354,
+    "leaves": [
+      58,
+      52,
+      55,
+      146,
+      36,
+      7
+    ],
+    "file": "graph-10-over-3-positive.json",
+    "group": "stages"
+  },
+  {
+    "n": 3,
+    "radius": "71/20",
+    "margin": "1/1000",
+    "tests": 12,
+    "rectangles": 97,
+    "file": "mean-71-20.json",
+    "group": "mean"
+  },
+  {
+    "n": 3,
+    "radius": "96/25",
+    "margin": "1/1000",
+    "tests": 12,
+    "rectangles": 155,
+    "file": "trace-96-25.json",
+    "group": "mean"
+  }
+]
