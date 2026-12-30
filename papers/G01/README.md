@@ -55,7 +55,7 @@ Both manuscripts credit GPT-6.2-Astra for mathematical exploration and GPT-6.3-A
 
 - **Sphere theorem.** The declaration on page 13 records AI assistance with the two-offset proof in §2 and full AI-generated drafts of the proofs in §§3–7, including the backward-flow estimate, semicircles and strip gluing. Codex assisted with literature searches, drafting, revision, proof review and symbolic checks. Two rounds of AI-assisted review led to clarifications in the introduction.
 - **Torus paper and supplement.** The research and revision history also records AI assistance with proof exploration, construction of polynomial certificates, writing verification code, drafting, translation and review. The exact computations test inequalities used in the geometric argument.
-- **Human review.** Independent human verification of either complete manuscript remains unconfirmed. The global classification, the geometric and spectral reductions and the priority of the results require independent assessment. Author information and some declarations remain provisional in the supplied drafts.
+- **Human review.** Independent human verification of either complete manuscript remains unconfirmed. The global classification, the geometric and spectral reductions and the priority of the results require independent assessment. Funding and competing-interest declarations remain to be completed in the torus paper.
 
 ## Building the PDFs
 
