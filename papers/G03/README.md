@@ -8,7 +8,7 @@
 
 When can any two connections with curvature at most $b_1$ be joined through connections with curvature at most $b_2>b_1$? [Four Lectures on Scalar Curvature, §4.1.4(a), p. 218](https://arxiv.org/pdf/1908.10612#page=218)
 
-The manuscript studies smooth unitary connections on the trivial rank-$k$ Hermitian bundle over a metric sphere. It keeps gauge-equivalent connections as distinct points. Curvature is measured in operator norm on unit simple bivectors. The question concerns the components reached from the smaller space. Other components of the larger space may remain.
+The manuscript studies smooth unitary connections on the trivial Hermitian bundle of rank $k$ over a metric sphere. It keeps gauge-equivalent connections as distinct points. Curvature is measured in operator norm on unit simple bivectors. The question concerns the components reached from the smaller space. Other components of the larger space may remain.
 
 ## Sharp threshold on a family of polar metrics
 
