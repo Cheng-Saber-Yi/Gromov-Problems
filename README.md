@@ -2,9 +2,9 @@
 
 [简体中文](README.zh-CN.md)
 
-Six research manuscripts and one supplement across five projects on Gromov’s questions about immersed hypersurfaces, spherical complements, connections and twisted Dirac spectra.
+Seven research manuscripts and one supplement across six projects on Gromov’s questions about immersed hypersurfaces, spherical complements, connections, twisted Dirac spectra and Lipschitz stabilization.
 
-> **Research status** · All six manuscripts are working drafts. Independent human verification of the full proofs remains unconfirmed. The results below are claims of the manuscripts. The guides identify open cases and explain what the computations check.
+> **Research status** · All seven manuscripts are working drafts. Independent human verification of the full proofs remains unconfirmed. The results below are claims of the manuscripts. The guides identify open cases and explain what the computations check.
 
 ## G01 · Gromov’s §10.D problem in codimension one
 
@@ -29,6 +29,7 @@ $$
 | [G03](papers/G03/README.md) · §4.1.4(a) | [Flat-component mergers of curvature-bounded unitary connections on metric spheres](papers/G03/G03-Metric-Spheres.pdf) | 30 | [Source files](papers/G03/) |
 | [G04](papers/G04/README.md) · §6.3.1 | [Holonomy and sharp curvature thresholds for noncompact connections on surfaces](papers/G04/G04-Surface-Holonomy.pdf) | 22 | [Source](papers/G04/main.tex) |
 | [G05](papers/G05/README.md) · §4.6.4(A) | [The large-inradius Dirichlet spectrum of the full spin twist in dimension four](papers/G05/G05-Large-Inradius-Spectrum.pdf) | 20 | [Source](papers/G05/main.tex) |
+| [G06](papers/G06/README.md) · §7.4 | [A counterexample to uniform Lipschitz stabilization for surfaces](papers/G06/G06-Lipschitz-Stabilization.pdf) | 5 | [Source](papers/G06/main.tex) |
 
 ## Reading guide
 
@@ -39,6 +40,7 @@ $$
 - **G03 · Unitary connections.** On the specified polar spheres of dimension $n=2m+1\ge3$ and rank $k\ge2^m$, all connections below a fixed subcritical bound merge into one path component exactly when the larger bound reaches $1/(2R^2)$ or higher. The arbitrary-metric problem remains open.
 - **G04 · Surface holonomy.** In the surface model the paper relates holonomy to compact reductions and a twisted Dirac index. For lines of nonzero degree and $p>2$, the joint estimate has sharp exponent $2p/(p+2)$ and the supremum estimate has an $L\log L$ endpoint. The general Hilbert-bundle question remains open.
 - **G05 · Large inradius.** For spin four-manifolds with boundary and sectional curvature close to $-1$, the paper gives two exponential corrections to the extremal squared Dirichlet energy for the full spin twist. Appendix A certifies the flat marked moment $641/6144$.
+- **G06 · Lipschitz stabilization.** [Theorem 1.1](papers/G06/G06-Lipschitz-Stabilization.pdf) gives $\inf (L_3^{\mathrm{st}}/L_2)=0$ over closed connected oriented surfaces with varying genus and metric. On the surfaces, the Lipschitz constants of all nonzero-degree maps to the unit two-sphere have a lower bound tending to infinity. On their products with the real line, degree-one maps to the unit three-sphere have a common Lipschitz bound and the same value at both ends. The conclusion holds even when both degrees must equal one.
 
 ## Research process and review
 
@@ -46,7 +48,7 @@ Generative AI contributed substantially to the research, including exploration, 
 
 According to the project’s research history, some results were developed with **GPT-6-Astra** before GPT-6.2 became available. Other results were developed with **GPT-6.2-Astra** before GPT-6.3 became available. The G01 manuscripts also credit **GPT-6.3-Astra** for later editorial work. The available records support only partial attribution by stage. A model named in a revised draft may have worked on the exposition after the original argument was developed.
 
-The individual guides ([G01](papers/G01/README.md) · [G02](papers/G02/README.md) · [G03](papers/G03/README.md) · [G04](papers/G04/README.md) · [G05](papers/G05/README.md)) describe the documented roles of AI, the status of human review and the scope of each result. Author details and the full division of human and AI contributions remain to be confirmed. Automated review and successful computations leave the global proofs and priority claims open to independent scrutiny.
+The individual guides ([G01](papers/G01/README.md) · [G02](papers/G02/README.md) · [G03](papers/G03/README.md) · [G04](papers/G04/README.md) · [G05](papers/G05/README.md) · [G06](papers/G06/README.md)) describe the documented roles of AI, the status of human review and the scope of each result. The manuscripts list Yi Cheng and give a correspondence email on the final page. The full division of human and AI contributions remains to be confirmed. Automated review and successful computations leave the global proofs and priority claims open to independent scrutiny.
 
 ## Building and reproducing the calculations
 
@@ -60,3 +62,4 @@ The sources are unpacked next to the PDFs. Each guide includes build commands st
 | G03 · Metric spheres | [Build the paper from five LaTeX files](papers/G03/README.md) | TeX Live, no separate computational certificate |
 | G04 · Surface holonomy | [Build the paper and analytic counterexamples](papers/G04/README.md) | TeX Live, no separate computational certificate |
 | G05 · Appendix A | [Rational moment and stability checks](papers/G05/README.md) · [Recorded output](papers/G05/verification/expected-output.txt) | Python 3.9+ standard library |
+| G06 · Lipschitz stabilization | [Build the paper](papers/G06/README.md) | TeX Live, no separate computational certificate |
