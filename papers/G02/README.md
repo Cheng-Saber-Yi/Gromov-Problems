@@ -18,10 +18,14 @@ In *Four Lectures on Scalar Curvature*, §3.9(a), Gromov asks for further deleti
 
 $$
 g=u^{4/(n-2)}b,\qquad
-\mathrm{Scal}_g\ge n(n-1)\,\|\Lambda^2dF\|_{g,q}.
+\mathrm{Scal}_g\ge n(n-1)\,\lVert\Lambda^2dF\rVert_{g,q}.
 $$
 
-The stated conclusion is that $F$ is a diffeomorphism and $g=c^2F^*q$ for some $c>0$, so $g$ extends smoothly across $Z$. Separate bounds $\mathrm{Scal}_g\ge n(n-1)$ and $\|\Lambda^2dF\|_{g,q}\le1$ force $c=1$.
+The stated conclusion is that $F$ is a diffeomorphism and $g=c^2F^*q$ for some $c>0$, so $g$ extends smoothly across $Z$. The conclusion strengthens to $c=1$ under the two separate bounds
+
+$$
+\mathrm{Scal}_g\ge n(n-1),\qquad \lVert\Lambda^2dF\rVert_{g,q}\le1.
+$$
 
 **Open questions.** The paper gives families of examples for §3.9(a). The general classification and §3.9(b) remain outside its conclusions. Appendix A leaves both rigidity questions open for the eight points $\{\pm e_1,\ldots,\pm e_4\}\subset S^3$. The symbol $C_3$ in that appendix denotes this set. In G01 it denotes a three-torus curvature infimum.
 
