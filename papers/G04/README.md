@@ -12,7 +12,7 @@ This paper treats a principal $\mathrm{PSL}_2(\mathbb R)$ bundle $P$ over a clos
 
 ## Results and hypotheses
 
-- **Sections 2–3.** Based holonomy controls a comparison reduction. Two fiber points and a finite marking give curvature and energy bounds. Theorem 3.2 gives the chiral Dirac index $m e(P)$ for the weight-$m$ line, which is nonzero when both factors are nonzero.
+- **Sections 2–3.** Based holonomy controls a comparison reduction. Two fiber points and a finite marking give curvature and energy bounds. Theorem 3.2 gives the chiral Dirac index $m e(P)$ for the character line of weight $m$. This index is nonzero when both factors are nonzero.
 - **Theorems 4.1 and 4.3, pp. 7–8.** For a fixed Hermitian line of nonzero degree and $2<p<\infty$, the sharp curvature exponent for the joint supremum and covariant gradient estimate is $q_{\ast}(p)=2p/(p+2)$. The right side controls the first-order defects and the square root of the bracket norm.
 - **Theorem 9.1, p. 13.** For the supremum alone, an $L\log L$ bound on the compact curvature suffices. The estimate fails for each $L\log^\beta L$ budget with $0\le\beta<1$, even on a fixed degree-one line over a flat torus.
 - **Sections 10–11.** The minimizing reduction uses $e(P)\ne0$. Under the compactness hypotheses, Theorem 11.3 gives convergence of parallel transport along each fixed piecewise regular path on the selected subsequence.
