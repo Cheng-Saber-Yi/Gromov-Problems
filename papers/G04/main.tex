@@ -1,0 +1,1977 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\pfr}{\mathfrak p}
+\newcommand{\kfr}{\mathfrak k}
+\title[Holonomy and sharp curvature thresholds]{Holonomy and sharp curvature thresholds for noncompact connections on surfaces}
+\keywords{Holonomy, compact reductions, curvature concentration, Riemann surfaces.}
+\begin{document}
+\begin{abstract}
+We construct compact comparison reductions of
+$\mathrm{PSL}_2(\mathbb R)$ connections on closed oriented surfaces
+with covariant derivative controlled by based holonomy.
+Two transported fiber points and a finite marking give bounds on
+the reduction energy and the absolute curvature of a character
+line, with twisted chiral Dirac index $m e(P)$.
+A two-parameter limit recovers the leading small-loop displacement
+under length and filling-area constraints.
+For $e(P)\ne0$, the sharp compact-curvature budgets for joint
+$L^\infty$ and covariant $W^{1,p}$ control and for the supremum
+alone are, respectively, $L^{2p/(p+2)}$ and $L\log L$, with $p>2$.
+In a harmonic reduction we also prove an estimate in terms of
+the original curvature and energy, with sharp exponential
+dependence on the compact principal component's $L\log L$ norm.
+For $e(P)\ne0$, the holonomy bound supplies the minimizing energy.
+The same bounds give critical compactness in circle gauges,
+convergence of transport along fixed marked paths, and an exact
+signed concentration criterion for uniform convergence.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $(\Sig,g)$ be a closed connected oriented Riemannian surface
+and let $\omega$ be a smooth connection on a principal
+$\mathrm{PSL}_2(\mathbb R)$ bundle $P\to\Sig$. The associated
+hyperbolic-plane bundle carries isometric parallel transport.
+A section gives a compact $\mathrm{SO}(2)$ reduction and writes
+$\omega=A+\psi$, with compact connection $A$ and noncompact
+one-form $\psi$. We obtain quantitative reductions from transport
+data and study how the resulting fields depend on curvature.
+
+\paragraph{Reduction from parallel transport.}
+Theorem~\ref{thm:holonomy-energy} constructs a comparison section
+from the displacements of a single fiber point under based loops.
+The construction takes an infimum over paths to define compatible
+fiberwise functions. An exponential Lorentz moment converts their
+transport estimates into control of the section and its covariant
+derivative. The construction works for nonflat connections, where
+transport depends on the actual paths. It bounds the minimizing
+energy using loops of length at most three times the base diameter.
+
+Theorem~\ref{thm:maxhol-local} recovers the pointwise infinitesimal
+transport from a two-parameter limit with length and filling-area
+constraints in the total space. Theorem~\ref{thm:finite-marking}
+combines this local readout at two transported points with the
+displacements along a fixed finite marking of the base. It bounds the
+absolute curvature of a character line of a comparison reduction and
+the minimum reduction energy. The finite marking concerns the global
+input. The local measurement takes a supremum over transports along
+paths of bounded length. Riemann--Roch gives the ordinary chiral
+Dirac index $m e(P)$ for the weight-$m$ line. A flat Fuchsian
+deformation shows that the local readout alone cannot control the
+energy.
+
+\paragraph{Curvature and the minimizing field.}
+For line bundles of nonzero degree, Theorem~\ref{thm:main}
+gives the sharp joint supremum and covariant $W^{1,p}$ estimate
+under an $L^{2p/(p+2)}$ budget for
+the curvature $F_A$ of the compact connection.
+Theorem~\ref{thm:orlicz-compact} identifies the sharp $L\log L$
+endpoint for the supremum in the same nonzero-degree setting.
+Theorem~\ref{thm:orlicz-principal} uses the compact component
+$(F_\omega)^{\kfr}$ of the original curvature, with a possibly
+nonzero noncompact component in $L^p$ and a bound on the
+reduction energy. Its dependence on the $L\log L$ budget is
+exponential and has sharp growth order. The proof retains the
+nonnegative square of the determinant in the Weitzenb\"ock
+pairing and uses a bounded conformal change to control its
+curvature potential. In Corollary~\ref{cor:bridge}, the holonomy
+energy bound supplies the energy term in this estimate for the
+canonical minimizing reduction when $e(P)\ne0$. Both original
+curvature components are evaluated in that reduction.
+
+\paragraph{Compactness at the curvature endpoint.}
+Theorem~\ref{thm:critical-compactness} converts the same bounds
+into strong $L^2$ compactness of the compact connections in
+circle Coulomb gauges and convergence of the minimizing energy.
+Proposition~\ref{prop:signed-compactness} identifies the signed
+logarithmic concentration that obstructs uniform convergence.
+Theorem~\ref{thm:critical-transport} proves convergence of the
+parallel transports along each fixed marked path by controlling
+the compact phase and the trace of the noncompact field.
+
+\paragraph{Relation to earlier work.}
+For a flat connection over a closed hyperbolic surface the
+construction is related to equivariant Lipschitz extension.
+On the universal cover, the based-loop displacement quotient
+agrees with the Lipschitz quotient of the associated orbit map.
+Gu\'eritaud and Kassel study equivariant extensions and optimal
+Lipschitz constants for hyperbolic actions \cite{GueritaudKassel2017}.
+Here the construction uses path-dependent transport, and the curvature
+estimate uses both local variation and fixed global transports.
+Chanillo and Van Schaftingen bound holonomy amplitude in a group
+with a bi-invariant metric by the integral of curvature over a
+spanning disk in the base \cite[Theorem~1.1 and
+Corollary~1.2]{ChanilloVanSchaftingen2020}. The local limit here
+measures displacement at a specified fiber point and uses a filling
+in the total space. Its leading coefficient is the minimum of the
+length and area contributions.
+
+The existence argument for the canonical reduction applies
+Wu--Zhang's harmonic metric theorem for arbitrary semisimple
+connections \cite[Theorem~1.1]{WuZhang2026}.
+Proposition~\ref{prop:minimizer} explains how nonzero Euler number
+gives the needed semisimplicity in the adjoint bundle and how
+the Lorentz form yields a minimizing $\mathrm{SO}(2)$ reduction.
+Gromov's questions on unitarization and holonomy
+\cite[\S6.3.1]{Gromov2021} motivate the choice of local measurements.
+Our conclusions concern the surface model with isometric hyperbolic
+fibers and ordinary character lines. A Hilbert-bundle curvature
+estimate with a compatible Fredholm structure for general nonflat
+bundles remains a separate question.
+
+\section{Comparison reductions from based holonomy}\label{sec:holonomy}
+
+Let $X=P\times_G\mathbb H^2$, where $G=\mathrm{PSL}_2(\mathbb R)$, and
+each fiber has curvature $-1$. Write $T_c$ for isometric parallel
+transport along a piecewise smooth path $c$, and $D^\omega s$ for the
+vertical derivative of a section. Throughout the geometric estimates use the norm on the noncompact
+summand induced by the curvature $-1$ hyperbolic metric, so
+$|D^\omega s|=|\psi_s|$. The operator and Hilbert--Schmidt norms
+below are for the vertical derivative as a linear map from the
+base tangent plane to the fiber tangent plane.
+Fix $o\in\Sig$, $z\in X_o$, and put $D_0=\operatorname{diam}(\Sig,g)$.
+For $0<R\le\infty$ define
+\[
+ H_R(z)=\sup_{\substack{\gamma:o\to o\\0<\ell(\gamma)\le R}}
+       \frac{d(z,T_\gamma z)}{\ell(\gamma)},\qquad H=H_\infty(z).
+\]
+These quantities are finite. Indeed a smooth section through $z$
+exists by contractibility of the fiber and local adjustment in
+exponential coordinates. Transporting that section back along a loop
+bounds the displayed quotient by $\|D^\omega s\|_{\mathrm{op},\infty}$.
+
+\begin{theorem}[Holonomy and reduction energy]\label{thm:holonomy-energy}
+For every $a>2$ there is a locally Lipschitz section $s$ through $z$
+such that for every path $c:x\to y$,
+\[
+                    d(s(y),T_c s(x))\le aH\ell(c).
+                                                               \tag{H1}
+\]
+For every $\eta>0$ there is a smooth comparison section with
+$\|D^\omega s_\eta\|_{\mathrm{op},\infty}\le 2H+\eta$.
+In the unhalved energy convention
+$\mathcal E_*=\inf_{s\ {\rm smooth}}\int_\Sig |D^\omega s|_{\rm HS}^2$,
+\[
+ \mathcal E_*\le 8\,\operatorname{area}(\Sig)\inf_{z\in X_o}H_\infty(z)^2
+ \le 72\,\operatorname{area}(\Sig)\inf_{z\in X_o}H_{3D_0}(z)^2 . \tag{H2}
+\]
+For $e(P)\ne0$ the energy equals the unhalved energy of the minimizer
+of Proposition~\ref{prop:minimizer}.
+\end{theorem}
+\begin{proof}
+For $y\in X_x$ set
+\[
+ u_x(y)=\inf_{c:o\to x}\{d(y,T_c z)+H\ell(c)\}.
+\]
+The loop inequality and the constant path give $u_o(y)=d(y,z)$.
+Concatenation with $b:x\to x'$ and then with its reverse gives
+\[
+          |u_{x'}(T_b y)-u_x(y)|\le H\ell(b).                  \tag{H3}
+\]
+Each $u_x$ is $1$-Lipschitz in its fiber. For a minimizing path $c:o\to x$,
+(H3) shows $|u_x(y)-d(y,T_c z)|\le HD_0$.
+
+Use the future unit hyperboloid model in the associated Lorentz
+three-plane bundle and the hyperbolic area measure $d\nu_x$. Define
+\[
+ M_x=\int_{X_x} y\, e^{-a u_x(y)}\,d\nu_x(y),\qquad
+ s(x)=M_x/\sqrt{-\langle M_x,M_x\rangle}.
+\]
+In coordinates centered at $T_c z$ the Euclidean size of a hyperboloid
+vector at radius $r$ is $O(e^r)$ and the area density is $\sinh r$.
+The integral converges for $a>2$. Its time coordinate strictly exceeds
+the norm of its spatial component, by the triangle inequality and
+pointwise strict inequality on the hyperboloid. In the initial fiber
+rotational symmetry gives $s(o)=z$.
+
+Write $v\preceq w$ if $w-v$ lies in the closed future cone.
+Parallel transport preserves this cone and $d\nu$. Integrating (H3)
+after exponentiation gives, with $b:x\to x'$ and $t=aH\ell(b)$,
+\[
+            e^{-t}T_bM_x\preceq M_{x'}\preceq e^tT_bM_x .
+\]
+In a Lorentz frame with $T_bM_x=(m,0,0)$, put $M_{x'}=(v_0,v')$.
+The inequalities give $v_0-|v'|\ge me^{-t}$ and
+$v_0+|v'|\le me^t$. Half the logarithm of the ratio of these two
+light-cone coordinates, larger over smaller, is exactly the hyperbolic
+distance from $s(x')$ to $T_bs(x)$. This proves (H1).
+
+Locally, transport along coordinate segments varies smoothly and
+its displacement on compact fiber sets is $O(\ell(b))$ in a smooth
+frame. By (H1) the section has locally bounded image and is locally
+Lipschitz in that frame. At its differentiability points (H1) gives
+$|D^\omega s|_{\rm op}\le aH$.
+For completeness, approximate $s$ in the Lorentz vector bundle by
+coordinate convolutions on a finite system of smaller charts, combined
+by a smooth partition of unity. The resulting sections converge
+uniformly. Their covariant derivatives are convex averages of the
+local covariant derivatives up to a uniform $o(1)$ error: the smooth
+connection coefficients commute with convolution up to $o(1)$, and
+the differentiated partition functions sum to zero. For this estimate
+use the positive ambient metric
+$\langle\, ,\,\rangle+2\langle s,\cdot\rangle\otimes\langle s,\cdot\rangle$.
+It and the domain metric vary uniformly continuously on the compact
+chart closures, so the averages have operator norm at most $aH+o(1)$.
+Future-unit normalization is smooth near the section, commutes with
+parallel transport, and has derivative at $s$ equal to the tangent
+projection of norm one in this positive metric. The normalized smooth
+approximations therefore obey the same derivative bound. Taking
+$a\downarrow2$ proves the smooth assertion. A map out of a tangent
+plane satisfies $|D^\omega s|_{\rm HS}^2\le2|D^\omega s|_{\rm op}^2$.
+
+Finally split any positive-length loop of length $\ell$ into
+$n=\lceil \ell/D_0\rceil$ arcs of length at most $D_0$. Join the
+intermediate vertices to $o$ by minimizing paths. This expresses the
+transport as a product of transports around based loops of length at
+most $3D_0$ and total length at most $\ell+2D_0(n-1)\le3\ell$.
+Displacement at $z$ is subadditive under a product of isometries.
+Thus $H\le3H_{3D_0}(z)$, proving (H2).
+\end{proof}
+
+\begin{corollary}[Two fiber points and a character line]\label{cor:two-probes}
+Fix $z'\in X_o$ with $d(z,z')=1$. For an oriented orthonormal pair
+at $x$, let $Y_x=F_\omega(e_1,e_2)$ and let $Y_x^\#$ be its Killing
+field on $X_x$. Put $h=H_{3D_0}(z)$ and
+\[
+ k=\sup_{\substack{x\in\Sig,\ c:o\to x\ {\rm minimizing}\\w\in\{z,z'\}}}
+          |Y_x^\#(T_cw)|.
+\]
+There is a smooth comparison reduction $Q$ for which each character
+line $L_m=Q\times_{\chi_m}\mathbb C$ with its induced connection obeys
+\[
+       \|F_{L_m}\|_{\mathrm{op},\infty}
+        \le C|m|\bigl(e^{CD_0 h}k+h^2\bigr).                 \tag{H4}
+\]
+Here $C$ is universal for the stated fiber normalization.
+Its chiral spin Dirac index on the oriented surface, with positive
+spin line $K_\Sig^{1/2}$, is $m\,e(P)$ when
+$e(P)=\deg L_1$. The quantity $k$ can be read from infinitesimal
+holonomy at the two indicated points.
+\end{corollary}
+\begin{proof}
+Use (H1) with $a=3$. Along any minimizing $c:o\to x$ it gives
+$d(s(x),T_cz)\le3D_0 H$. For $H>0$, choose the smooth approximation
+in the proof uniformly within hyperbolic distance one and with
+$\|D^\omega s_\eta\|_{\rm op,\infty}\le4H$. If $H=0$, (H1)
+itself gives a smooth parallel section, by transport along local
+radial paths. Use the resulting section for $Q$.
+
+At a point $y$ of a hyperboloid use the Euclidean matrix norm on the
+Lorentz algebra in an orthonormal Lorentz frame with time axis $y$;
+changes of spatial orthonormal frame preserve the norm. Evaluation
+$Y\mapsto(Y^\#(y),Y^\#(y'))$ is injective when $d(y,y')=1$:
+an infinitesimal rotation fixing $y$ moves every other point unless
+its rate is zero. Transitivity on such ordered pairs and equivalence
+of finite-dimensional norms give $|Y_x|_{T_cz}\le Ck$.
+Moving the time axis by distance $r$ conjugates by a boost whose
+Euclidean operator norm and inverse norm are both $e^r$.
+It follows that $|Y_x|_{s_\eta(x)}\le C e^{6D_0 H} k$.
+For a small oriented coordinate square of side $t$ with initial
+orthonormal directions, transport is $I\pm t^2Y_x+O(t^3)$ in a
+local frame. This follows in radial gauge by integrating the linear
+part of the connection around the square; its exterior derivative
+at the center is $F_\omega$. Dividing the displacement at either
+transported point by $t^2$ and letting $t\to0$ gives the corresponding
+Killing speed, independent of the sign convention.
+
+In $Q$ write $\omega=A_Q+\psi_Q$. The curvature of its character
+line is $d\chi_m((F_\omega)^{\kfr}_Q-
+[\psi_Q\wedge\psi_Q]/2)$. The first term has norm at most
+$C|m| e^{6D_0H}k$, and the second is bounded by
+$C|m|\,\|D^\omega s_\eta\|_{\mathrm{op},\infty}^2$.
+Use $H\le3h$ to obtain (H4). The degree of $L_m$ is $m\,e(P)$.
+Riemann--Roch applied to $K_\Sig^{1/2}\otimes L_m$ gives the stated
+index, since the chiral spin operator is its Dolbeault operator up
+to the factor $\sqrt2$.
+\end{proof}
+
+Integrating the Chern form for $m=1$ gives a necessary condition
+directly on the transport data:
+\[
+ \frac{2\pi |e(P)|}{\operatorname{area}(\Sig)}
+       \le C\bigl(e^{CD_0h}k+h^2\bigr).
+\]
+Indeed the integral of $iF_{L_1}/(2\pi)$ is $e(P)$, and its absolute
+value is at most $\operatorname{area}(\Sig)\|F_{L_1}\|_\infty/(2\pi)$.
+Thus on a fixed surface with nonzero Euler number the two measurements
+cannot both tend to zero.
+
+The two measurements have distinct roles. A circle connection can fix
+the first fiber point under every based loop while its character line
+has nonzero curvature. Conversely, on a flat Fuchsian bundle the local
+measurement $k$ vanishes even though $e(P)\ne0$. Formula (H4) uses
+based loops of bounded length, including essential loops, and local
+area-normalized displacement at specified points. Gromov's
+two-parameter displacement in \cite[\S6.3.1]{Gromov2021} constrains
+the area of a filling in the total space. We next express the local
+term in (H4) through that constraint and reduce its global input to
+the holonomies of a marking.
+
+\section{Filled horizontal holonomy and a marking of the base}
+\label{sec:maxhol}
+
+Give $X$ the connection metric: horizontal vectors have their base
+lengths, and the vertical metric is the hyperbolic metric. Parallel
+transport acts by isometries, so the differential dilation of every
+transport is one. We use the following filling convention in the
+two-parameter displacement of \cite[\S6.3.1, p.~301]{Gromov2021}.
+For $y\in X_x$, let $M_y(\epsilon,\delta)$ be the supremum of endpoint
+distances of horizontal paths from $y$ of length at most $\epsilon$
+ending in $X_x$, which together with a parametrized closing path in $X_x$ bound an
+oriented filling in $X$ of area at most $\delta^2$. A filling spans the
+whole path once; piecewise smooth parametrized surfaces with corners
+are allowed, with area counted with multiplicity. This specifies the
+boundary convention behind our use of $\mathrm{maxhol}$: the original
+wording asks for a smooth surface with boundary contained in the union
+of the path and the fiber. A nonconstant regular horizontal edge and a
+vertical closing edge meet with distinct tangent directions. We use
+ambient endpoint distance; intrinsic fiber distance gives the same
+limits below.
+
+\begin{theorem}[Infinitesimal filled displacement]\label{thm:maxhol-local}
+At each $y\in X_x$ let $Y_x=F_\omega(e_1,e_2)$ for an oriented
+orthonormal basis. For every fixed $\lambda>0$,
+\[
+ \lim_{\epsilon\downarrow0}\frac{M_y(\epsilon,\lambda\epsilon)}
+                                  {\epsilon^2}
+ =\min\left\{\frac{1}{4\pi},\,\lambda^2\right\}|Y_x^\#(y)|.
+ \tag{H5}
+\]
+\end{theorem}
+\begin{proof}
+Choose oriented normal coordinates $u=(u_1,u_2)$ at $x$ and radial
+gauge. For all based loops $\gamma$ of length at most $\epsilon$,
+write $S(\gamma)=\tfrac12\oint(u_1\,du_2-u_2\,du_1)$.
+In this gauge the linear part of the connection is
+$\tfrac12Y_x(u_1\,du_2-u_2\,du_1)$, since the radial coefficient
+vanishes and its exterior derivative at zero is the curvature.
+The quadratic coefficient error integrates to $O(\epsilon^3)$.
+The $L^1$ norm of the connection along the loop is $O(\epsilon^2)$,
+so the second and higher terms in the parallel-transport ODE cost
+$O(\epsilon^4)$ in a local matrix realization. Consequently
+\[
+ d_X(y,T_\gamma y)=|S(\gamma)|\,|Y_x^\#(y)|+O_y(\epsilon^3).
+ \tag{H6}
+\]
+Indeed, the endpoint tangent displacement at $y$ to leading order is
+$\pm S(\gamma)Y_x^\#(y)$, and the total and fiber metrics induce the
+same norm there. The error is uniform over the loops based at this
+fixed point. Parametrize the projected loop at constant Euclidean
+speed and subtract its mean. Cauchy--Schwarz and the periodic
+Wirtinger inequality give $|S(\gamma)|\le\ell_{\rm eucl}^2/(4\pi)$,
+also with self-intersections. Here $\ell_{\rm eucl}\le
+(1+O(\epsilon^2))\epsilon$.
+
+For the area bound choose a smooth two-form $\Omega=b\,d\mu_g$ on
+$\Sig$, equal to $d\mu_g$ near $x$, with $|b|\le1$ and integral zero.
+A bump equal to one on a sufficiently small ball can be balanced
+by a disjoint negative bump. Thus $\Omega=d\eta$ on the closed
+connected oriented surface. In normal coordinates $d\mu_g$ differs
+from $du_1\wedge du_2$ by $O(|u|^2)$, whose radial primitive is
+$O(|u|^3)$. Hence $S(\gamma)=\oint_\gamma\eta+O(\epsilon^4)$.
+The pullback of $\Omega$ to $X$ has comass at most one because the
+projection is a Riemannian submersion. Stokes on an admissible
+filling, whose vertical closing arc contributes zero to the integral
+of the pullback of $\eta$, gives $|\oint_\gamma\eta|\le\delta^2$.
+Together with (H6) this gives both upper bounds in (H5).
+
+For the lower bound consider the based circles in these coordinates
+\[
+ c_s(\theta)=s(1-\cos\theta,\sin\theta),\qquad
+       0\le s\le t,\quad 0\le\theta\le2\pi .
+\]
+Lift each circle horizontally from $y$, giving a parametrized
+surface $\widetilde c(s,\theta)$. The edges $s=0$ and $\theta=0$
+are constant, the outer edge is the required horizontal path, and
+the terminal edge lies in $X_x$. The interior projection covers the
+interior of the disk bounded by $c_t$ once: its Jacobian in absolute
+value is $s(1-\cos\theta)$, and $s=|u|^2/(2u_1)$ there. To estimate
+the area in the total space, $\partial_\theta\widetilde c$ is
+horizontal of size $O(s)$. The vertical component of
+$\partial_s\widetilde c$ is $O_y(s)$: the transport ODE in radial
+gauge has coefficient $O(s^2)$ along $c_s$, with $s$-derivative
+$O(s)$, and the horizontal correction in the $s$ direction is
+$O(s)$ as well. Thus the excess of the area over the projected area
+is at most $\int_0^t\int_0^{2\pi}O_y(s^2)\,d\theta\,ds=O_y(t^3)$.
+The filling area is $\pi t^2+O_y(t^3)$, the outer length is
+$2\pi t+O(t^3)$, and (H6) gives endpoint displacement
+$\pi t^2|Y_x^\#(y)|+O_y(t^3)$. Take $t=\kappa\epsilon$ with
+$0<\kappa<\min\{1/(2\pi),\lambda/\sqrt\pi\}$ and then increase
+$\kappa$ to that minimum. This proves (H5). For $\lambda=1$ the
+length bound alone gave the upper estimate: the same diagonal
+limit holds for any filling convention containing these swept disks.
+\end{proof}
+
+Fix piecewise smooth representatives $a_1,\ldots,a_{2g_0}$ of a
+standard marking of $\pi_1(\Sig,o)$, where $g_0$ denotes the genus.
+Their actual paths are part of the data for a nonflat connection.
+Let $z,z'\in X_o$ be at distance one. Define
+\[
+ J=\max_j d(z,T_{a_j}z),\qquad
+ K_L=\sup_{\substack{c:o\to x,\ \ell(c)\le L\\ w\in\{z,z'\}}}
+       4\pi\lim_{\epsilon\downarrow0}
+            \frac{M_{T_cw}(\epsilon,\epsilon)}{\epsilon^2}.
+ \tag{H7}
+\]
+Set $J=0$ for the empty marking. The supremum includes all indicated
+paths, not just minimizing paths. Its pointwise limits exist by (H5).
+For a fixed smooth connection and finite $L$ this quantity is finite:
+in finitely many compactly contained local Lorentz frames the
+connection coefficients are bounded, and transport over length $L$
+has bounded matrix norm by the linear ODE estimate (equivalently use
+a smooth positive auxiliary metric on the Lorentz bundle).
+
+\begin{theorem}[Finite global input]\label{thm:finite-marking}
+There are $L\ge D_0$ and $C$ depending only on the fixed marked
+Riemannian surface such that $h=H_{3D_0}(z)\le C(J+K_L)$.
+Consequently there is a smooth comparison reduction for which
+\[
+ \|F_{L_m}\|_{\mathrm{op},\infty}
+ \le C|m|\left(e^{C(J+K_L)}K_L+(J+K_L)^2\right),\qquad
+ \operatorname{ind}D^+_{\Sig,L_m}=m\,e(P).                    \tag{H8}
+\]
+The unhalved minimum energy in (H2), or the infimum if it is not
+attained, is at most $C(J+K_L)^2$.
+\end{theorem}
+\begin{proof}
+For a based homotopy $\Gamma(s,t)$ of loops, $0\le s,t\le1$,
+write $y(s,t)=T_{\Gamma(s,[0,t])}z$. If every prefix has length at
+most $L$, the variation of endpoint transport satisfies
+\[
+ d(y(1,1),y(0,1))
+   \le K_L\int_0^1\!\int_0^1
+          |\partial_s\Gamma\wedge\partial_t\Gamma|\,dt\,ds .
+ \tag{H9}
+\]
+Indeed the vertical part of $\partial_s y$ starts at zero. Differentiate
+its horizontal transport equation in $s$; in the frame parallel along
+$t$ its derivative is the pullback of
+$\pm F_\omega(\partial_s\Gamma,\partial_t\Gamma)^\#(y(s,t))$.
+This is the curvature commutator, obtained in a $t$-parallel frame
+by differentiating the $s$-connection coefficient in $t$. Transport
+is isometric, and at $t=1$ the base endpoint is fixed. Integration
+and (H5) give (H9), first for smooth rectangles and then piecewise
+by splitting the parameter domain.
+
+Choose a fixed positive $r$ smaller than the convexity radius at $o$.
+For $0<\ell(\gamma)<r$ contract the loop radially to $o$ in normal
+coordinates. Each slice has length at most $C\ell(\gamma)$ and
+the parametrized area is at most $C\ell(\gamma)^2$: in coordinates
+the homotopy is $s\,u(t)$, with $|u|\le C\ell(\gamma)$.
+Thus these loops have displacement quotient at most $CrK_L$.
+
+For $r\le\ell(\gamma)\le3D_0$ parametrize at constant speed on
+$[0,1]$. The family is uniformly Lipschitz and totally bounded in
+the uniform metric by Arzel\`a--Ascoli. Choose finitely many prototypes
+from the family, sufficiently close that each loop and its prototype
+are joined pointwise by unique short geodesics. This based homotopy
+has uniformly bounded area and slice lengths. Indeed the
+$s$-derivative of the geodesic interpolation is bounded by the fixed
+closeness radius, and its $t$-derivative is bounded by a constant
+times the sum of the endpoint speeds, by smoothness of the short
+geodesic interpolation on a compact neighborhood of the diagonal.
+For each prototype fix a based piecewise smooth homotopy to a word
+in the actual marking loops and their inverses. Such homotopies exist
+by relative smooth approximation, or by subdividing a based homotopy
+into coordinate disks and interpolating there. There are finitely
+many, hence a finite upper bound on their areas, slice lengths and
+word lengths. Choose $L$ to dominate all slice lengths in these
+constructions and $D_0$. Applying (H9) twice bounds the change to
+the word by $CK_L$. Its displacement is at most its word length
+times $J$ by isometry and subadditivity. Division by $\ell(\gamma)
+\ge r$ finishes the bound for $h$. The $k$ in
+Corollary~\ref{cor:two-probes} satisfies $k\le K_L$; (H4) and (H2)
+now give the conclusions.
+\end{proof}
+
+The global input in the energy bound is necessary even with fixed
+nonzero Euler number. On a fixed surface of genus at least two start
+with a flat Fuchsian representation. Keep a standard marked generator
+$a$ and all other handles fixed and vary its partner $b$. Write
+$A=\rho(a),\,B=\rho(b)$ and set $\rho_t(b)=BA^t$, where $A^t$ lies in
+the hyperbolic one-parameter subgroup through $A$. Since
+$[A,BA^t]=[A,B]$, this is a continuous path of representations and
+the associated Euler number remains constant and nonzero. In a lift
+where $A$ has eigenvalues $u,u^{-1}$, $u>1$, the trace of $BA^t$ is
+$B_{11}u^t+B_{22}u^{-t}$. At least one coefficient is nonzero since
+$B$ is hyperbolic. In one direction $t\to\pm\infty$ its translation
+length $\tau_t$ tends to infinity. The remaining marked holonomies
+are fixed, and every sufficiently short loop has trivial transport
+because the connections are flat. Nevertheless, for every smooth
+section and every core-parallel circle in a fixed annular collar of
+the simple curve $b$, the integral of the norm of its covariant
+derivative along the circle is at least $\tau_t$. This follows by
+transporting the section back along that circle, whose holonomy is
+conjugate to $BA^t$ up to inversion. Cauchy--Schwarz along the circles
+and integration across a compact subcollar yield
+$\int_\Sig|D^\omega s|_{\rm HS}^2\ge c_g\tau_t^2$ by equivalence
+with a product metric on the collar. Swapping $a,b$ uses
+$[AB^t,B]=[A,B]$. Thus deleting any single member of this standard
+marking can lose energy control. This assertion concerns this marking
+and this energy; it gives no optimality assertion for arbitrary
+encodings of global holonomy.
+
+The sample points in (H7) matter. A uniform upper bound on the
+diagonal second-order coefficient at \emph{every} point of each full
+hyperbolic fiber would force flatness in this model: by (H5) it would
+bound the Killing field of $Y_x$ on the whole plane. Every nonzero
+hyperbolic-plane Killing field is unbounded there. For instance, in
+the hyperboloid model take a future null vector $v$ with $Y_xv$ not
+proportional to $v$. Such a vector exists since an infinitesimal
+Lorentz transformation preserving all null rays is zero. Then
+$Y_xv\perp v$ is spacelike, and along a geodesic tending to that ray
+the Killing norm grows proportionally to $e^r$. Formula (H8) uses
+marked global transports in addition to local measurements, and
+supplies a line twist on a surface. General nonisometric fibers and
+the scalar-curvature conclusion of Gromov's question require further
+arguments.
+
+\section{Coercivity for a varying compact connection}
+Let $L\to\Sig$ be a Hermitian line bundle. We identify its underlying
+real plane bundle $L_{\mathbb R}$ with the effective weight-one
+$K=\mathrm{SO}(2)$ module $\pfr$ in
+$\mathfrak{psl}_2(\mathbb R)=\kfr\oplus\pfr$. Fix invariant norms on
+these modules and use the convention
+\begin{equation}\label{eq:bracket}
+ [b\wedge b](X,Y)=2[b(X),b(Y)]\in\kfr.
+\end{equation}
+The adjoint $d_A^*$ is taken with respect to $g$ and the Hermitian
+metric. All constants may depend on these fixed choices. Put
+$q_*(p)=2p/(p+2)$ for $2<p<\infty$.
+
+\begin{theorem}[Uniform coercivity]\label{thm:main}
+Let $\deg L\ne0$, $2<p<\infty$, and $q_*(p)\le q\le\infty$.
+For every $B_q<\infty$ there is
+$C=C(\Sig,g,L,p,q,B_q)$ such that
+\begin{equation}\label{eq:main}
+ \|b\|_{L^\infty}+\|\nabla^A b\|_{L^p}
+ \le C\left(\|d_A b\|_{L^p}+\|d_A^*b\|_{L^p}
+       +\|[b\wedge b]\|_{L^1}^{1/2}\right)
+\end{equation}
+for every smooth unitary connection $A$ on $L$ with
+$\|F_A\|_{L^q}\le B_q$ and every smooth
+$b\in\Omega^1(\Sig;L_{\mathbb R})$.
+\end{theorem}
+
+The square root in \eqref{eq:main} makes the estimate homogeneous
+under $b\mapsto tb$. It is also necessary: the first-order defects
+may both vanish for a nonzero chiral field. The bracket excludes
+such a field from the common kernel when $\deg L\ne0$.
+The uniformity concerns the whole curvature-bounded family of
+connections, with no coefficientwise $C^\infty$ bound.
+
+The threshold for the $L^\infty$ term alone is lower.
+If $1<q<2$, set
+$r=\min\{p,2q/(2-q)\}$; if $2\le q\le\infty$, set $r=p$.
+Then $2<r\le p$ and $q\ge q_*(r)$. Applying
+Theorem~\ref{thm:main} at exponent $r$ and using
+$L^p\hookrightarrow L^r$ yields
+\begin{equation}\label{eq:sup}
+ \|b\|_\infty+\|\nabla^A b\|_r
+ \le C\left(\|d_A b\|_p+\|d_A^*b\|_p
+              +\|[b\wedge b]\|_1^{1/2}\right).
+\end{equation}
+Here and below the norms are over $\Sig$.
+
+We next express the estimate in a geometric reduction. Let
+$P\to\Sig$ be a $\mathrm{PSL}_2(\mathbb R)$ bundle with
+$e(P)\ne0$. Proposition~\ref{prop:minimizer} proves that
+every smooth connection $\omega$ on $P$ has a unique
+energy-minimizing compact reduction $Q_\omega$, equivariant under
+the full gauge group. Write $\omega=A+\psi$ in this reduction
+and let $L$ be its associated weight-one line bundle, of degree
+$e(P)$. Define
+\begin{equation}\label{eq:X}
+ X_p(\omega)=\|(F_\omega)^{\pfr}\|_{L^p}
+ +\|(F_\omega)^{\kfr}-F_A\|_{L^1}^{1/2}.
+\end{equation}
+These norms are measured in $Q_\omega$ and are invariant under
+simultaneous transport by a full gauge transformation.
+
+\begin{corollary}[Relative curvature estimate]\label{cor:reduction}
+Fix $P$ as above, $2<p<\infty$, $q_*(p)\le q\le\infty$,
+and $B_q<\infty$. Every smooth $\omega$ satisfying
+$\|F_A\|_q\le B_q$ in its minimizing reduction obeys
+\begin{equation}\label{eq:cor}
+ \|\psi\|_\infty+\|\nabla^A\psi\|_p
+ \le C(\Sig,g,P,p,q,B_q)X_p(\omega).
+\end{equation}
+For every $1<q\le\infty$, the corresponding estimate
+\eqref{eq:cor} holds with the gradient exponent $r$ from
+\eqref{eq:sup} in place of $p$, while the right-hand side
+remains $X_p(\omega)$.
+\end{corollary}
+
+The two curvature budgets in this statement have different roles:
+$B_q$ controls the compact curvature $F_A$, while $X_p$ measures
+the noncompact curvature and the compact defect relative to $A$.
+Both are taken in the canonical reduction; neither is by itself a
+bound on the full curvature in $L^2$.
+
+The next examples show that the two exponents are sharp, even when
+the reduction is the genuine minimizer of a nonflat connection.
+
+\begin{theorem}[Sharpness of the gradient threshold]\label{thm:qcounter}
+Fix $2<p<\infty$ and $1\le q<q_*(p)$. On a fixed flat elliptic
+curve with a fixed degree-one line bundle there are smooth pairs
+$(A_\varepsilon,b_\varepsilon)$, $\varepsilon\downarrow0$, such that
+\[
+ d_{A_\varepsilon}b_\varepsilon
+ =d_{A_\varepsilon}^*b_\varepsilon=0,\qquad
+ \sup_\varepsilon\bigl(\|F_{A_\varepsilon}\|_q+
+ \|b_\varepsilon\|_\infty+
+ \|[b_\varepsilon\wedge b_\varepsilon]\|_1\bigr)<\infty,
+ \qquad\|\nabla^{A_\varepsilon}b_\varepsilon\|_p\to\infty.
+\]
+The connections $\omega_\varepsilon=A_\varepsilon+b_\varepsilon$
+on the fixed Euler-one $\mathrm{PSL}_2(\mathbb R)$ bundle are
+nonflat. Their displayed reductions are their unique energy
+minimizers, and both $X_p(\omega_\varepsilon)$ and the full
+$L^q$ curvature norms in these reductions remain bounded.
+\end{theorem}
+
+\begin{theorem}[Failure at $q=1$ for the supremum]\label{thm:counter}
+There are a flat elliptic curve, a fixed degree-one Hermitian
+line bundle $L$, and smooth pairs $(A_n,b_n)$ such that
+\begin{equation}\label{eq:counter}
+\begin{gathered}
+ d_{A_n}b_n=d_{A_n}^*b_n=0,\qquad
+ \sup_n\bigl(\|[b_n\wedge b_n]\|_1+\|F_{A_n}\|_1\bigr)<\infty,\\
+ \|b_n\|_\infty\longrightarrow\infty,
+ \qquad\|F_{A_n}\|_2\longrightarrow\infty .
+\end{gathered}
+\end{equation}
+The connections $A_n+b_n$ are nonflat on a fixed Euler-one
+$\mathrm{PSL}_2(\mathbb R)$ bundle; the displayed reductions
+are their unique energy minimizers, and the full curvature
+has uniformly bounded $L^1$ norm in those reductions.
+\end{theorem}
+
+Related estimates for holomorphic Higgs pairs occur in
+Hitchin's and Wilkin's work \cite{Hitchin1987,Wilkin2008}.
+The present estimate applies to arbitrary smooth fields with
+first-order defects, uniformly over a family controlled by
+compact curvature in $L^{q_*(p)}$. Hodge gauge compactness is
+classical \cite{AtiyahBott1983}; its endpoint form provides only
+weak $L^p$ convergence of the connection coefficients.
+The argument passes their products with the strongly convergent
+fields to a limit. There the vanishing bracket identifies
+the zero divisors of two opposite holomorphic chiralities,
+forcing a nowhere-vanishing section of $L^2$ and contradicting
+$\deg L\ne0$. A second elliptic estimate then recovers the
+covariant derivative. This combination gives the uniform
+estimate; the two examples identify its distinct optimal
+thresholds.
+
+\section{Compactness and the zero-kernel lemma}
+Fix a smooth constant-curvature unitary connection $A_0$ on $L$.
+After Coulomb gauge fixing, the curvature controls the coexact
+part of a connection, while large gauges place its harmonic
+part in a compact fundamental domain. We record the endpoint
+form needed in the proof.
+\begin{lemma}[Abelian gauge compactness]\label{lem:gauge}
+Let $1<q<\infty$ and let $(A_j)$ be smooth unitary connections on
+$L$ with $\|F_{A_j}\|_q\le B_q$. There are smooth unitary gauges
+in which $A_j=A_0+i a_j$ and
+\[
+ \sup_j\|a_j\|_{W^{1,q}}\le C_{\Sig,g,L,q}(1+B_q).
+\]
+If $p>2$ and $q\ge q_*(p)$, the $a_j$ are bounded in $L^p$
+and have a weakly convergent subsequence there. The associated
+mean-zero Coulomb potentials converge strongly in $C^0$ after
+a further subsequence.
+\end{lemma}
+\begin{proof}
+Write $a_j=df_j+*dg_j+h_j$ by Hodge decomposition. A unitary
+gauge removes $df_j$, and a large gauge places $h_j$ in a
+fixed compact fundamental domain of the integral-period lattice.
+Normalize $\int_\Sig g_j\,\dd\vol=0$. The curvature equation is
+$\Delta g_j=*(F_{A_j}-F_{A_0})/i$ up to the harmless choice of sign for
+$\Delta$, so elliptic regularity bounds $g_j$ in $W^{2,q}$.
+For $1<q<2$, the embedding
+$W^{1,q}\hookrightarrow L^{2q/(2-q)}$ gives the asserted
+$L^p$ bound precisely when $q\ge 2p/(p+2)$.
+For $q\ge2$, the same conclusion holds for every finite $p$.
+Since $q>1$, the embedding $W^{2,q}\Subset C^0$ is compact.
+At $q=q_*(p)$ the derivatives of $g_j$ need only converge weakly
+in $L^p$; compactness of the potentials and of the finite-dimensional
+harmonic components completes the proof.
+\end{proof}
+
+In particular, the weak limit has the global form
+$A_\infty=A_s+i*dg$, where $A_s=A_0+ih$ is smooth and
+$g\in W^{2,q}\subset C^0$. We identify $L_{\mathbb R}$ with
+$L$ using its Hermitian complex structure $J$.
+\begin{lemma}[Zero kernel]\label{lem:kernel}
+Let $\deg L\ne0$ and $A=A_s+i*dg$, with $A_s$ smooth unitary and
+$g\in W^{2,q}(\Sig)$ real for some $q>1$. If
+$b\in W^{1,p}(\Sig;L_{\mathbb R}\otimes T^*\Sig)$,
+$p>2$, satisfies distributionally
+\begin{equation}\label{eq:kernel}
+ d_A b=d_A^*b=0,\qquad [b\wedge b]=0,
+\end{equation}
+then $b=0$.
+\end{lemma}
+\begin{proof}
+In a conformal coordinate $z=x+iy$ and a unitary frame, write
+$b=u\,dx+v\,dy$ with complex-valued $u,v$, and set
+$c=u-iv$, $d=u+iv$. The first two equations in
+\eqref{eq:kernel} become
+$\bar\partial_A c=0$ and $\partial_A d=0$.
+Thus $c\,dz$ and $\overline d\,dz$ are weak holomorphic
+sections of $K_\Sig\otimes L$ and
+$K_\Sig\otimes L^{-1}$, respectively; the latter assertion
+uses the Hermitian identification of $\overline L$ with $L^{-1}$.
+The conformal factor is the same in their pointwise norms.
+Since $[u,v]=0$ is equivalent to
+$\operatorname{Im}(\bar u v)=0$ and
+$|c|^2-|d|^2=4\operatorname{Im}(\bar u v)$,
+the bracket equation implies $|c|=|d|$.
+
+With $*dx=dy$, one has $(i*dg)^{0,1}=-\bar\partial g$.
+Consequently
+\[
+ t_+=e^{-g}c\,dz,\qquad
+ t_-=e^g\overline d\,dz
+ \]
+are weakly holomorphic sections of $K_\Sig\otimes L_{A_s}$
+and $K_\Sig\otimes L_{A_s}^{-1}$, respectively.
+To justify these identities initially in the weak sense, note
+that $g\in W^{2,q}$ belongs to $C^0\cap W^{1,s}$ for some
+$s>2$. The products with $b\in W^{1,p}$ lie locally in
+$W^{1,\min(p,s)}$, so the distributional product rule applies.
+The Weyl lemma in smooth holomorphic frames then gives the
+ordinary holomorphic sections $t_\pm$.
+
+Since $g$ is bounded and $|c|=|d|$, the norms of $t_+$ and
+$t_-$ are mutually comparable by fixed positive factors.
+If one vanishes identically, so does the other, and $b=0$.
+Otherwise their zeros have the same multiplicities: comparable
+absolute values near a common zero force equal leading orders.
+The quotient $t_+/t_-$ therefore extends over these zeros
+as a nowhere-vanishing holomorphic section of
+$L^{\otimes2}$. Its degree is zero, contrary to
+$\deg L\ne0$.
+\end{proof}
+
+\section{Proof of coercivity}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Define the homogeneous quantities
+\[
+ N_A(b)=\|b\|_\infty+\|\nabla^A b\|_p,\quad
+ R_A(b)=\|d_A b\|_p+\|d_A^*b\|_p+
+                  \|[b\wedge b]\|_1^{1/2}.
+\]
+If \eqref{eq:main} failed, homogeneity would give a sequence
+$N_{A_j}(b_j)=1$ with $R_{A_j}(b_j)\to0$ and
+$\|F_{A_j}\|_q\le B_q$. When $q=\infty$, replace it in
+this argument by any fixed finite exponent $q'>2$,
+adjusting the budget by the finite volume of $\Sig$.
+We henceforth write $q<\infty$.
+
+Choose the gauges of Lemma~\ref{lem:gauge} for both $A_j$
+and $b_j$. In these gauges the coefficients $a_j$ are bounded
+in $L^p$, while $\|b_j\|_\infty\le1$ and
+$\|\nabla^{A_j}b_j\|_p\le1$. Since
+\[
+ \nabla^{A_0}b_j=\nabla^{A_j}b_j+O(a_jb_j),
+\]
+the fields are bounded in the fixed space $W^{1,p}(A_0)$.
+Passing to a subsequence, $b_j\rightharpoonup b_\infty$
+in $W^{1,p}$ and $b_j\to b_\infty$ in $C^0$.
+Likewise, the Coulomb potentials converge weakly in $W^{2,q}$
+and strongly in $C^0$, and the harmonic terms converge.
+The limiting connection is $A_\infty=A_s+i*dg_\infty$
+as in Lemma~\ref{lem:kernel}.
+
+The weak $L^p$ convergence $a_j\rightharpoonup a_\infty$
+is sufficient to pass the connection terms to the limit. Indeed,
+\[
+ \|a_j(b_j-b_\infty)\|_p
+ \le \|a_j\|_p\|b_j-b_\infty\|_\infty\to0,
+\]
+and multiplication by the fixed bounded field $b_\infty$
+preserves weak convergence in $L^p$. Hence
+$a_jb_j\rightharpoonup a_\infty b_\infty$ in $L^p$.
+Both first-order defects pass to zero distributionally.
+The quadratic brackets converge in $C^0$, so their vanishing
+$L^1$ norms imply $[b_\infty\wedge b_\infty]=0$.
+Lemma~\ref{lem:kernel} yields $b_\infty=0$ and therefore
+$\|b_j\|_\infty\to0$.
+
+It remains to control the covariant derivatives, which do not
+follow from weak $W^{1,p}$ convergence. For
+$D_0=d_{A_0}\oplus d_{A_0}^*$ on one-forms,
+$|\xi\wedge v|^2+|\iota_{\xi^\sharp}v|^2=|\xi|^2|v|^2$.
+This symbol identity gives the fixed-background elliptic estimate
+\[
+ \|v\|_{W^{1,p}(A_0)}\le C_0(\|D_0v\|_p+\|v\|_p).
+\]
+The difference $D_0-D_{A_j}$ contains $a_j$ but no
+derivative of $a_j$. Thus the $L^p$ bound on the coefficients gives
+\[
+ \|b_j\|_{W^{1,p}(A_0)}
+ \le C_1\{R_{A_j}(b_j)+(1+B_q)\|b_j\|_\infty\}\to0.
+\]
+It follows that
+$\|\nabla^{A_j}b_j\|_p\le
+\|\nabla^{A_0}b_j\|_p+
+C\|a_j\|_p\|b_j\|_\infty\to0$,
+contradicting $N_{A_j}(b_j)=1$.
+\end{proof}
+
+\section{The minimizing compact reduction}
+\begin{proposition}[Canonical minimizing reduction]\label{prop:minimizer}
+Let $P\to\Sig$ be a $\mathrm{PSL}_2(\mathbb R)$ bundle with
+$e(P)\ne0$. Every smooth connection $\omega$ on $P$ admits
+a unique smooth global minimizer $Q_\omega$ of the energy
+$\tfrac12\int_\Sig|\psi|^2$ among compact reductions.
+In the splitting $\omega=A+\psi$ determined by $Q_\omega$,
+one has $d_A^*\psi=0$. Moreover $Q_{u\omega}=uQ_\omega$
+for every full gauge transformation $u$.
+\end{proposition}
+\begin{proof}
+Let $E=\ad P$ with its parallel Lorentz form $q$ of signature $(2,1)$,
+and put $D=\ad\omega$. We first verify the semisimplicity
+hypothesis in Wu--Zhang's harmonic-metric theorem
+\cite[Theorem~1.1]{WuZhang2026}. Here semisimplicity means
+a direct sum of $D$-invariant real subbundles with no proper
+nonzero invariant subbundles; $D$ need not be flat.
+Every proper invariant subbundle gives an invariant line:
+for a nondegenerate rank-two subbundle take its
+$q$-orthogonal complement, and for a degenerate one
+take its radical. These are invariant because $Dq=0$.
+
+A null invariant line determines a future null ray and
+a reduction to its contractible parabolic stabilizer.
+For a spacelike line, pass if necessary to the
+orientation double cover $\pi:\widetilde\Sig\to\Sig$.
+The oriented line gives a reduction of $\pi^*P$ to
+the contractible group $\mathrm{SO}_0(1,1)$.
+Thus in either case $\pi^*P$ is trivial and
+$0=e(\pi^*P)=\deg(\pi)e(P)$, a contradiction.
+An invariant timelike line, on the other hand, splits
+$E$ orthogonally into that line and a positive rank-two
+subbundle. The latter has no invariant line, as such a
+line would be spacelike. If there is no invariant line
+at all, $E$ is itself simple. Hence $D$ is semisimple.
+
+Wu--Zhang's theorem supplies a smooth harmonic positive
+metric $h$ on $E$. For any positive metric $H$, write
+$D=D_H+\psi_H$ for the metric and self-adjoint parts
+and consider
+$\mathcal E(H)=\tfrac12\int_\Sig|\psi_H|^2$.
+The fiberwise involution $T(H)=qH^{-1}q$ is an isometry of the space
+of positive metrics and commutes with $D$-parallel transport because
+$Dq=0$, and consequently preserves $\mathcal E$.
+The fiber of positive metrics is nonpositively curved.
+Along a pointwise geodesic of metrics, the second
+variation of $\mathcal E$ has a nonnegative derivative
+term and the negative of a nonpositive curvature term.
+The pullback connection over $\Sig\times[0,1]$ has no
+mixed curvature in the interpolation direction; this
+observation remains valid when $D$ is not flat.
+Thus $\mathcal E$ is geodesically convex. A harmonic
+metric is critical, hence a global minimizer.
+Both $h$ and $T(h)$ minimize $\mathcal E$; their
+pointwise geodesic midpoint $h_0$ is a smooth
+minimum fixed by $T$.
+The fixed locus of $T$ in each fiber is the hyperbolic plane
+$\mathrm{SO}_0(2,1)/\mathrm{SO}(2)$. Indeed, in a Lorentz frame
+$q=\operatorname{diag}(1,1,-1)$, the equality $T(h_0)=h_0$ gives
+$q(\log h_0)q=-\log h_0$, so $\log h_0$ belongs to the symmetric
+noncompact summand. The negative eigendirection of
+$h_0^{-1}q$, with the original time orientation, defines
+a reduction of $P$: indeed
+$(h_0^{-1}q)^2=I$ by the fixed-point equation, and the negative
+eigenspace is one-dimensional. Conversely, for a future unit timelike
+vector $s$, the corresponding positive metric is
+$q+2q(s,\cdot)\otimes q(s,\cdot)$.
+In a frame adapted to $\mathbb R^2\oplus\mathbb Rs$,
+the compact component of $D$ is block diagonal and
+skew-adjoint for this positive metric. The noncompact
+component has mutually adjoint off-diagonal blocks
+$u$ and $u^*$, and its squared Hilbert--Schmidt norm is
+$2|u|^2$. Hence
+$\mathcal E(H_s)=\int_\Sig|u|^2$, whereas the reduction
+energy is $\tfrac12\int_\Sig|u|^2$ in our convention.
+The constant factor does not affect minimizers.
+The fixed metric $h_0$ therefore gives a smooth
+global minimizing compact reduction.
+
+To prove uniqueness, join two minimizing sections
+$s_0,s_1$ by the pointwise hyperbolic geodesic $s_t$.
+Write $V=\partial_ts_t$ and $J_i=D_i s_t$.
+In a local orthonormal frame on $\Sig$, the pullback
+connection has $D_t=\partial_t$ and $[D_t,D_i]=0$.
+Since the fiber has curvature $-1$, the second variation
+of the reduction energy is
+\[
+ E''(t)=\int_\Sig\sum_i\bigl(
+ |\nabla_iV|^2+|V|^2|J_i|^2-\langle V,J_i\rangle^2\bigr)
+ \,\dd\vol\ge0.
+\]
+If both endpoints are minimizers, convexity forces
+$E''(t)=0$ for all $t$. Thus $\nabla_iV=0$ and
+every $J_i$ is collinear with $V$. If the two sections
+are distinct, $V$ has nonzero constant length on
+connected $\Sig$. The Lorentz cross product
+$s_t\times V$ is then a nonzero spacelike vector
+which is $D$-parallel:
+the Lorentz cross product is preserved by $D$, and
+$D_iV=\nabla_iV+\langle V,J_i\rangle s_t$ in the hyperboloid model, so
+$D_i(s_t\times V)=J_i\times V+s_t\times D_iV=0$.
+This contradicts the exclusion of invariant spacelike
+lines above. Thus the minimizer is unique. Transport
+of the energy by a full gauge transformation gives
+$Q_{u\omega}=uQ_\omega$.
+
+Finally, vary the reduction by $\exp(tv)$ for a section
+$v$ of the noncompact summand. The variation of the
+noncompact connection component is $d_Av$, since
+$[\psi,v]$ is compact. The first variation is
+$\int_\Sig\langle d_A^*\psi,v\rangle\,\dd\vol$.
+It vanishes for every $v$, so $d_A^*\psi=0$. Conversely, any
+smooth reduction with $d_A^*\psi=0$ is critical and minimizes
+the energy by convexity along the fiber geodesics.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{cor:reduction}]
+Proposition~\ref{prop:minimizer} supplies the unique
+gauge-equivariant reduction and $d_A^*\psi=0$.
+The curvature identities in that reduction are
+\[
+ (F_\omega)^{\pfr}=d_A\psi,\qquad
+ (F_\omega)^{\kfr}-F_A=\tfrac12[\psi\wedge\psi]
+\]
+Thus \eqref{eq:main} gives \eqref{eq:cor},
+and \eqref{eq:sup} gives the assertion with exponent $r$.
+\end{proof}
+
+\section{Sharpness of the curvature thresholds}
+\subsection{The gradient threshold}
+\begin{proof}[Proof of Theorem~\ref{thm:qcounter}]
+Take a flat elliptic curve $\Sig=\mathbb C/\Lambda$ and a
+degree-one Hermitian line $L$. Let $A_s$ be a smooth
+constant-curvature unitary connection. Riemann--Roch gives
+a nonzero $t\in H^0(K_\Sig\otimes L_{A_s})$; choose
+$x_0$ with $t(x_0)\ne0$. Choose a nonnegative radial
+$\chi\in C_c^\infty(B_1(0))$ with $\nabla\chi\not\equiv0$ and define
+in a flat coordinate disk around $x_0$
+\[
+ \gamma=2-\frac2q,\qquad
+ g_\varepsilon(z)=\varepsilon^\gamma
+       \chi\bigl((z-z(x_0))/\varepsilon\bigr),\qquad
+ A_\varepsilon=A_s+i*dg_\varepsilon,\qquad
+ \beta_\varepsilon=e^{g_\varepsilon}t.
+\]
+Extend $g_\varepsilon$ by zero and take $b_\varepsilon$
+to be the real $\pfr$-valued one-form associated with
+$\beta_\varepsilon$. The identity
+$(i*dg)^{0,1}=-\bar\partial g$ implies
+$\bar\partial_{A_\varepsilon}\beta_\varepsilon=0$.
+In the flat coordinate
+$b_\varepsilon=u_\varepsilon\,dx+
+Ju_\varepsilon\,dy$, whence
+$d_{A_\varepsilon}b_\varepsilon=
+d_{A_\varepsilon}^*b_\varepsilon=0$.
+
+Rescaling on the disk gives
+\[
+ \|\Delta g_\varepsilon\|_q
+ =\|\Delta\chi\|_{L^q(\mathbb R^2)},\qquad
+ \|dg_\varepsilon\|_p
+ =\varepsilon^{1-2/q+2/p}
+       \|d\chi\|_{L^p(\mathbb R^2)}.
+\]
+The first identity bounds $F_{A_\varepsilon}
+=F_{A_s}+i\Delta g_\varepsilon\,\dd\vol$ in $L^q$.
+Since $\gamma\ge0$, $\|g_\varepsilon\|_\infty$ is bounded.
+Consequently
+$\|b_\varepsilon\|_\infty$ and
+$\|[b_\varepsilon\wedge b_\varepsilon]\|_1$ are bounded.
+On the shrinking disk, $|t|$ has a fixed positive lower
+bound. The terms containing derivatives of $g_\varepsilon$
+in $\nabla^{A_\varepsilon}b_\varepsilon$ combine as
+$(dg_\varepsilon+i*dg_\varepsilon)t$ and have norm
+comparable to $|dg_\varepsilon|\,|t|$; the fixed
+background terms remain bounded in $L^p$. Hence
+\[
+ \|\nabla^{A_\varepsilon}b_\varepsilon\|_p
+ \ge c\|dg_\varepsilon\|_p-C
+ \longrightarrow\infty,
+\]
+as $1-2/q+2/p<0$ exactly when $q<q_*(p)$.
+For $q>1$ the potentials tend to zero uniformly, so
+this example isolates the gradient failure.
+
+Form $\omega_\varepsilon=A_\varepsilon+b_\varepsilon$
+on the fixed Euler-one $\mathrm{PSL}_2(\mathbb R)$ bundle.
+The displayed reduction is critical because
+$d_{A_\varepsilon}^*b_\varepsilon=0$; the convexity and
+uniqueness in Proposition~\ref{prop:minimizer} make it
+the unique global minimizer. The curvature identities give
+$(F_{\omega_\varepsilon})^{\pfr}=0$ and
+$(F_{\omega_\varepsilon})^{\kfr}
+=F_{A_\varepsilon}+\tfrac12[b_\varepsilon\wedge b_\varepsilon]$.
+Thus $X_p(\omega_\varepsilon)$ and
+$\|F_{\omega_\varepsilon}\|_q$ in that reduction are uniformly bounded:
+the bracket has pointwise norm at most $C|b_\varepsilon|^2$, so
+\[
+ X_p(\omega_\varepsilon)
+ =\bigl\|\tfrac12[b_\varepsilon\wedge b_\varepsilon]
+   \bigr\|_1^{1/2}\le C,
+ \qquad
+ \|F_{\omega_\varepsilon}\|_q
+ \le C\bigl(\|F_{A_\varepsilon}\|_q
+       +\|b_\varepsilon\|_\infty^2\bigr)\le C.
+\]
+At a zero of $t$ outside the bump support,
+$F_{\omega_\varepsilon}=F_{A_s}\ne0$ for small
+$\varepsilon$, so the connection is nonflat.
+\end{proof}
+
+At the endpoint $q=q_*(p)$ the same bump has
+$g_\varepsilon\to0$ uniformly but
+$\|*dg_\varepsilon\|_p=\|d\chi\|_p>0$ and
+$*dg_\varepsilon\rightharpoonup0$ in $L^p$.
+Thus the weak coefficient convergence used in the proof of
+Theorem~\ref{thm:main} is the appropriate endpoint statement.
+
+\subsection{The supremum threshold}
+\begin{proof}[Proof of Theorem~\ref{thm:counter}]
+Take a flat elliptic curve $\Sig=\mathbb C/\Lambda$,
+a degree-one line $L$, and a smooth constant-curvature
+unitary connection $A_s$. Riemann--Roch gives a nonzero
+$t\in H^0(K_\Sig\otimes L_{A_s})$; choose $x_0$ with $t(x_0)\ne0$.
+Choose a radial smooth cutoff $\chi$ supported in a coordinate disk,
+equal to one for $r\le r_0$ and zero for $r\ge r_1$, with
+$0<r_0<r_1$ fixed. Fix $0<\alpha<1$ and put, for $0<\varepsilon\le1$,
+\begin{equation}\label{eq:bump}
+ g_\varepsilon=-\frac{\alpha}{2}\chi(r)\log(r^2+\varepsilon^2),
+ \quad A_\varepsilon=A_s+i*dg_\varepsilon,
+ \quad \beta_\varepsilon=e^{g_\varepsilon}t,
+\end{equation}
+where $r=|z-z(x_0)|$ in the fixed chart and the cutoff extends
+$g_\varepsilon$ smoothly by zero.
+The identity
+$(i*dg_\varepsilon)^{0,1}=-\bar\partial g_\varepsilon$ makes
+$\beta_\varepsilon$ holomorphic for $A_\varepsilon$. Let
+$b_\varepsilon$ be its real-linear evaluation
+$T\Sig\to L_{\mathbb R}$. In a unitary local frame, if
+$\beta_\varepsilon=u_\varepsilon\,dz$, then
+$b_\varepsilon=u_\varepsilon\,dx+Ju_\varepsilon\,dy$.
+Consequently $d_{A_\varepsilon}b_\varepsilon
+=d_{A_\varepsilon}^*b_\varepsilon=0$.
+The bracket is a fixed nonzero multiple of
+$|u_\varepsilon|^2\dd\vol$, so
+$\|[b_\varepsilon\wedge b_\varepsilon]\|_1^{1/2}
+\asymp\|b_\varepsilon\|_2$.
+
+Near $x_0$, the pointwise norm of $\beta_\varepsilon$ is
+comparable to $(r^2+\varepsilon^2)^{-\alpha/2}$.
+Since $\alpha<1$,
+\[
+ \int_0^{r_0}r(r^2+\varepsilon^2)^{-\alpha}\,dr
+ \le C_\alpha,\qquad
+ \|b_\varepsilon\|_\infty\ge c\varepsilon^{-\alpha}.
+\]
+The fixed outer annulus contributes uniformly, hence
+$\sup_\varepsilon\|b_\varepsilon\|_2<\infty$.
+On the inner disk, with $\Delta=\partial_x^2+\partial_y^2$,
+\[
+ \Delta g_\varepsilon
+ =-\frac{2\alpha\varepsilon^2}{(r^2+\varepsilon^2)^2},
+ \quad
+ \int_{r\le r_0}|\Delta g_\varepsilon|\,\dd\vol
+ =2\pi\alpha\frac{r_0^2}{r_0^2+\varepsilon^2}
+ \le2\pi\alpha,
+ \quad
+ \|\Delta g_\varepsilon\|_{L^2(r\le r_0)}
+ \asymp_\alpha\varepsilon^{-1}.
+\]
+All derivatives on the fixed cutoff annulus are uniformly bounded.
+The equation $F_{A_\varepsilon}
+=F_{A_s}+i\Delta g_\varepsilon\,\dd\vol$ therefore gives
+bounded $L^1$ curvature and divergent $L^2$ curvature.
+Construct the Euler-one bundle $P$ from the compact
+reduction and put $\omega_\varepsilon=A_\varepsilon+b_\varepsilon$.
+Because $d_{A_\varepsilon}^*b_\varepsilon=0$,
+the displayed reduction is critical and hence, by
+Proposition~\ref{prop:minimizer}, its unique global minimizer.
+Its curvature
+satisfies $(F_{\omega_\varepsilon})^{\pfr}
+=d_{A_\varepsilon}b_\varepsilon=0$ and
+$(F_{\omega_\varepsilon})^{\kfr}-F_{A_\varepsilon}
+=\tfrac12[b_\varepsilon\wedge b_\varepsilon]$.
+In particular,
+\[
+ X_p(\omega_\varepsilon)
+   =\bigl\|\tfrac12[b_\varepsilon\wedge b_\varepsilon]
+     \bigr\|_1^{1/2}\le C,
+ \qquad
+ \|F_{\omega_\varepsilon}\|_1
+   \le\|F_{A_\varepsilon}\|_1+
+       C\|b_\varepsilon\|_2^2\le C.
+\]
+At a zero of $t$ outside the cutoff disk,
+$F_{\omega_\varepsilon}=F_{A_s}\ne0$.
+Thus the connections are nonflat while their fields
+have unbounded supremum.
+Taking any sequence $\varepsilon_n\downarrow0$ proves the theorem.
+\end{proof}
+
+\section{Two logarithmic endpoints}\label{sec:endpoints}
+
+For $0\le\beta\le1$ put $\Phi_\beta(t)=t[\log(e+t)]^\beta$,
+and let $\|\cdot\|_{\Phi_\beta}$ be the Luxemburg norm
+for the unnormalized Riemannian area measure:
+\[
+ \|a\|_{\Phi_\beta}
+ =\inf\left\{\lambda>0:
+          \int_\Sig\Phi_\beta(|a|/\lambda)\,\dd\vol\le1\right\}.
+\]
+We write $L\log L$ for the space defined by $\Phi_1$.
+For a smooth function $a$ of mean zero, the mean-zero solution of
+$\Delta v=a$, with $\Delta=\operatorname{div}\operatorname{grad}$, satisfies
+\begin{equation}\label{eq:log-green}
+                    \|v\|_\infty\le C_g\|a\|_{\Phi_1}.
+\end{equation}
+Indeed, the Green kernel of this fixed surface has a logarithmic
+singularity. In conformal charts this follows by cutting off
+$(2\pi)^{-1}\log|z-z(x)|$ and solving for the smooth mean-zero error.
+A finite cover gives
+$|G(x,y)|\le C_g(1+|\log d_g(x,y)|)$ near the diagonal, with a
+uniform bound away from it. Hence
+$\sup_x\int e^{\eta|G(x,y)|}\,\dd\vol_y<\infty$ for some $\eta>0$.
+Apply $st\le s\log(e+s)+e^t$ with $s=|a|/\lambda$,
+$t=\eta|G(x,\cdot)|$ in the representation of $v$, then let
+$\lambda$ decrease to $\|a\|_{\Phi_1}$. We also use
+$\|a\|_1\le\|a\|_{\Phi_1}$ and
+$\|a\|_{\Phi_\beta}\le\max\{1,\int\Phi_\beta(|a|)\}$.
+The latter follows from convexity and $\Phi_\beta(0)=0$.
+
+\begin{theorem}[Curvature of the compact connection]\label{thm:orlicz-compact}
+Fix a Hermitian line bundle $L\to\Sig$ with $\deg L\ne0$ and an
+exponent $2<p<\infty$. For every smooth unitary $A$ with
+$\|F_A\|_{\Phi_1}\le B$ and every smooth $L_{\mathbb R}$-valued one-form $b$,
+then
+\[
+ \|b\|_\infty\le C_B\bigl(\|d_A b\|_p+\|d_A^*b\|_p+
+                              \|[b\wedge b]\|_1^{1/2}\bigr).
+\]
+For any fixed $0\le\beta<1$ the same estimate with a budget in
+$\Phi_\beta$ fails on a fixed degree-one line over a flat torus,
+even with both first-order defects equal to zero.
+\end{theorem}
+
+\begin{proof}[Proof of the upper bound]
+As in Lemma~\ref{lem:gauge}, gauge $A$ to $A_h+i*\dd v$, where
+$A_h=A_0+ih$ and $h$ ranges over a compact harmonic fundamental
+domain. The mean-zero potentials obey $\|v\|_\infty\le M(B)$ by
+\eqref{eq:log-green}. Suppose the estimate fails. By homogeneity
+choose a sequence $b_j$ with $\|b_j\|_\infty=1$ and with the
+parenthesized defect tending to zero. Pass to $h_j\to h$ smoothly.
+In conformal coordinates $b_j=u_j\,dx+w_j\,dy$ write the two
+chiral sections as $C_j=(u_j-iw_j)dz$ and
+$D_j=\overline{(u_j+iw_j)}dz$, valued in $K_\Sig\otimes L$ and
+$K_\Sig\otimes L^{-1}$. The $\bar\partial$ defects of these
+sections for $A_j$ and its dual are bounded in $L^p$ by a fixed
+multiple of the two first-order defects. This follows by adding
+and subtracting the closedness and coclosedness equations in the
+conformal frame, as in Lemma~\ref{lem:kernel}.
+
+Set $T_{+,j}=e^{-v_j}C_j$ and $T_{-,j}=e^{v_j}D_j$. Their
+$\bar\partial$ defects for $A_{h_j}$ and its dual tend to zero,
+since $(i*\dd v_j)^{0,1}=-\bar\partial v_j$ and the multipliers
+are uniformly bounded. Fixed-background elliptic estimates
+bound these sections in $W^{1,p}$; passing to a subsequence they
+converge uniformly to holomorphic sections $T_\pm$ for the limiting
+smooth backgrounds. The normalization and the lower bounds on
+the multipliers ensure that they are not both zero.
+
+The bracket bound gives
+$\|\,|C_j|^2-|D_j|^2\,\|_1\to0$, by the weight-one determinant
+identity in Lemma~\ref{lem:kernel}. If $R_j=|C_j|^2-|D_j|^2$,
+then pointwise
+\[
+ |T_{\pm,j}|^2\le e^{4M}|T_{\mp,j}|^2+e^{2M}|R_j|.
+\]
+Integrating positive parts and using uniform convergence shows
+$|T_\pm|\le e^{2M}|T_\mp|$ everywhere. Two such nonzero holomorphic
+sections have the same zero divisor, so their quotient trivializes
+$L^2$. This contradicts $\deg L\ne0$. Only uniform boundedness of
+the potentials entered the argument.
+\end{proof}
+
+\begin{theorem}[Curvature of the original connection]\label{thm:orlicz-principal}
+Let $\omega=A+\psi$ be a smooth $\mathrm{PSL}_2(\mathbb R)$
+connection in a smooth compact reduction with $d_A^*\psi=0$.
+Use the curvature $-1$ hyperbolic fiber normalization, and set
+\[
+ V=(F_\omega)^{\kfr},\qquad f=(F_\omega)^{\pfr}=d_A\psi,\qquad
+ E=\int_\Sig|\psi|^2\,\dd\vol,\qquad B=\|V\|_{\Phi_1}.
+\]
+For every $2<p<\infty$,
+\begin{equation}\label{eq:principal-endpoint}
+       \|\psi\|_\infty\le C e^{CB}\bigl(\sqrt E+\|f\|_p\bigr),
+\end{equation}
+where $C$ depends only on the fixed surface, $p$, and the norm
+conventions. On a fixed Euler-one bundle over a flat torus the best
+constant, for budget $B\le R$, has exponential order as $R\to\infty$.
+Each weaker budget in $\Phi_\beta$ for $0\le\beta<1$ fails even at
+bounded $E$ with $f=0$. The forcing exponent $p=2$ fails even with
+fixed smooth $V$.
+\end{theorem}
+
+\begin{proof}[Proof of the upper bound]
+Choose an oriented Cartan basis $Z,X,Y$, with $Z$ in the compact
+summand and $X,Y$ orthonormal in the hyperbolic fiber normalization,
+such that $[Z,X]=Y$, $[Z,Y]=-X$ and $[X,Y]=-Z$. For instance
+one can take $Z,X,Y$ to be half the matrices
+$\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$,
+$\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$,
+$\bigl(\begin{smallmatrix}-1&0\\0&1\end{smallmatrix}\bigr)$,
+respectively. Write $J_0=\operatorname{ad}(Z)|_{\pfr}$.
+For an oriented orthonormal frame $e_1,e_2$ of the surface, set
+$\psi_i=\psi(e_i)$, $d_\psi=\langle J_0\psi_1,\psi_2\rangle$,
+and $V(e_1,e_2)=vZ$. Then
+$F_A(e_1,e_2)=(v+d_\psi)Z$. With the positive rough Laplacian the
+curvature term on the one-form index is $K_g\psi$ in the Hodge
+Weitzenb\"ock formula. On the coefficient index it is
+$(\mathcal F_A\psi)_i=\sum_j[F_A(e_j,e_i),\psi_j]$.
+Its pairing with $\psi$ is $2(v+d_\psi)d_\psi$. Consequently,
+\begin{equation}\label{eq:principal-sign}
+ \langle K_g\psi+\mathcal F_A\psi,\psi\rangle
+ \ge (K_g-|V|)|\psi|^2+2d_\psi^2 .
+\end{equation}
+The nonnegative square is the term that permits the use of $V$ in
+place of $F_A$. The inequality uses $2|d_\psi|\le|\psi|^2$.
+
+Choose $a=(a_0^2+|V|_g^2)^{1/2}$ with fixed $a_0>0$, and let
+$c$ be the mean of $K_g-a$. Solve
+$\Delta u_0=K_g-a-c$ with mean zero and set $u=u_0-\min u_0$.
+By \eqref{eq:log-green}, $0\le u\le M\le C_g(1+B)$ and
+$|c|\le C_g(1+B)$. For $g'=e^{2u}g$,
+\[
+ K_{g'}-|V|_{g'}= e^{-2u}(c+a-|V|_g)\ge-|c|.
+\]
+The equation $d_A^*\psi=0$ is preserved by this conformal change,
+and $\|\psi\|_{2,g'}^2=E$. Also $\|f\|_{p,g'}\le\|f\|_{p,g}$ because
+$f$ is a two-form and $u\ge0$.
+
+Use primed norms for $g'$ and put
+$k=\|f\|_{p,g}+\varepsilon$, $w=(|\psi|'^2+k^2)^{1/2}$ and
+$H=|f|'^2/k^2$, where $\varepsilon>0$. Thus
+$\|H\|_{p/2}'\le1$. Pair the Hodge equation with
+$w^{2s-2}\psi$ for real $s\ge1$. The left side of that equation is
+$d_A^{*'}f$, so integration by parts places no derivatives on $f$.
+The rough term in the pairing contributes
+\[
+ \int w^{2s-2}|\nabla^A\psi|'^2+
+                        (2s-2)\int w^{2s-2}|\dd w|'^2 .
+\]
+On the forcing side, the first term is $\int w^{2s-2}|f|'^2$,
+and the differentiated weight is bounded in absolute value by
+$(s-1)\int w^{2s-2}(|\dd w|'^2+|f|'^2)$.
+Using $|\dd w|'\le|\nabla^A\psi|'$ and
+\eqref{eq:principal-sign} in $g'$ gives
+\[
+ \|\dd(w^s)\|_2'^2\le s|c|\,\|w^s\|_2'^2+s^2\int H w^{2s}.
+\]
+Here and in the pairing the integrals use $\dd\vol_{g'}$.
+
+Set $r=p/(p-2)$, choose $\chi=2r$, and let $0<\theta<1$ satisfy
+$1/r=1-\theta+\theta/\chi$. The fixed surface Sobolev inequality
+at exponent $2\chi$ holds in $g'$ with constant
+$S'=S_{g,\chi}e^{2M/\chi}$, by conformal invariance of the scalar
+Dirichlet energy and comparison of the volume measures. If
+$A_s=\|w^s\|_{2\chi}'^2$ and $L_s=\|w^s\|_2'^2$, H\"older and
+interpolation bound the forcing integral by
+$L_s^{1-\theta}A_s^\theta$. It follows that
+\[
+ A_s\le P_0s^2(L_s+L_s^{1-\theta}A_s^\theta),
+ \qquad P_0=\max\{1,S'(1+|c|)\}.
+\]
+For $A_s/L_s\ge1$ divide by $(A_s/L_s)^\theta$ after dividing
+by $L_s$. The resulting inequality also bounds the ratio when it
+is smaller than one. Thus
+\[
+ \|w\|_{2\chi s}'\le
+      (2P_0s^2)^{1/(2s(1-\theta))}\|w\|_{2s}' .
+\]
+Iteration at $s=\chi^j$ costs at most $C_p(2P_0)^{C_p}$, since
+$\sum_j(1+j)\chi^{-j}<\infty$. As $\log P_0\le C_{g,p}(1+B)$,
+the volume bound $\operatorname{area}(g')\le e^{2M}
+\operatorname{area}(g)$ and $\|\psi\|_{\infty,g}\le e^M\|w\|_\infty$
+give \eqref{eq:principal-endpoint} on letting
+$\varepsilon\downarrow0$.
+\end{proof}
+
+\subsection{Sharpness at the logarithmic endpoints}
+For both Theorems~\ref{thm:orlicz-compact} and \ref{thm:orlicz-principal}
+use the fixed torus and holomorphic one-form $t$ of
+\eqref{eq:bump}. Take $\varepsilon=e^{-T}$, $T\to\infty$, and replace
+$\alpha$ there by $\alpha_T=aT^{-\beta}$, with $0<a<1$.
+The same chiral identity gives vanishing first-order defects, hence
+$f=0$ and the unique minimizing reduction for $A_T+b_T$. The field
+at $x_0$ has size at least $c_0 e^{aT^{1-\beta}}$.
+The calculation on the disk and annulus in \eqref{eq:bump} gives
+\[
+ \|\Delta g_T\|_1\le C\alpha_T,\qquad
+ \|\Delta g_T\|_\infty\le C\alpha_T e^{2T}.
+\]
+Hence the $\Phi_\gamma$ modular of $\Delta g_T$ is at most
+$C\alpha_T(1+T)^\gamma$ for $0\le\gamma\le1$. On the inner disk,
+$|b_T|^2\le Cr^{-2a}$, and the field is uniformly bounded on the
+rest of the torus. In particular $|b_T|^2$ is uniformly bounded
+in some $L^s$ with $1<s<1/a$, and therefore also in $\Phi_1$.
+The bracket and energy are bounded, and the bracket is bounded
+even in $\Phi_1$. The triangle inequality then gives a uniform
+$\Phi_\beta$ bound for both $F_{A_T}$ and
+$V_T=F_{A_T}+[b_T\wedge b_T]/2$. At $x_0$ the coefficient of
+$V_T$ is the fixed background coefficient plus
+$\Delta g_T-d_{b_T}$, with $\Delta g_T=-2\alpha_T e^{2T}$ and
+$d_{b_T}\ge0$. Thus the examples are nonflat for all large $T$.
+
+With $\beta=0$ and $\gamma=1$ the same calculation gives
+$B_T\le C_0(1+T)$ and $\sqrt{E_T}\le C_1$ while
+$\|b_T\|_\infty\ge c_0 e^{aT}$. For each sufficiently large $R$,
+take the real parameter $T=R/C_0-1$. The best constant for $B\le R$
+is at least $(c_0/C_1)e^{a(R/C_0-1)}$, and
+\eqref{eq:principal-endpoint} gives the matching exponential order.
+At $\beta=1$ the potentials $g_T$ have bounded $\Phi_1$ Laplacians
+but do not have a uniformly convergent subsequence, even after
+subtracting their means. Their center value stays $a$, while the
+values away from the center and the means tend to zero.
+
+For the forcing endpoint, fix $A$ flat in a unitary frame on a
+small disk in the same degree-one torus bundle. There choose a fixed
+parallel unit coefficient vector $X_0$. Let $\varphi$ be smooth
+and supported in the unit disk of $\mathbb R^2$, equal to $x_1$
+on the disk of radius $1/2$. With $\rho_j=\rho_*4^{-j}$ and $\rho_*$ small,
+put
+\[
+ U_N=\sum_{j=1}^N j^{-1}\rho_j\varphi(x/\rho_j),
+ \qquad \psi_N=X_0*\dd U_N,
+\]
+extended by zero. Then $d_A^*\psi_N=0$,
+$[\psi_N\wedge\psi_N]=0$ and $V_N=F_A$ is fixed.
+The summands of $\Delta U_N$ have disjoint annular supports and
+$L^2$ norms $j^{-1}\|\Delta\varphi\|_2$, so
+$\|f_N\|_2$ stays bounded. The $L^2$ norm of $\dd U_N$ is bounded
+by $\|\dd\varphi\|_2\sum_j\rho_j/j$, but
+$|\dd U_N(0)|=\sum_{j=1}^N1/j$.
+
+\section{From holonomy to the minimizing field}\label{sec:bridge}
+
+\begin{corollary}[The holonomy--curvature estimate in the minimizing reduction]
+\label{cor:bridge}
+Suppose $e(P)\ne0$. Let $A+\psi$ be the splitting in the unique
+minimizing reduction. Take $B,V,f$ as in
+Theorem~\ref{thm:orlicz-principal} in that reduction, and let
+$h_*=\inf_{z\in X_o}H_{3D_0}(z)$. Then
+\begin{equation}\label{eq:bridge}
+ \|\psi\|_\infty
+ \le C e^{CB}\bigl(\operatorname{area}(\Sig)^{1/2}h_*+\|f\|_p\bigr).
+\end{equation}
+For its weight-$m$ character line, put
+$S=\operatorname{area}(\Sig)^{1/2}h_*+\|f\|_p$. Then
+\[
+ \|F_{L_m}-d\chi_m(V)\|_\infty\le C|m|e^{CB}S^2,\qquad
+ \|F_{L_m}\|_\infty\le |m|\|V\|_\infty+C|m|e^{CB}S^2 .
+\]
+On a spin surface the complex chiral Dirac index of this twist is
+$m e(P)$ in the orientation convention of
+Corollary~\ref{cor:two-probes}.
+\end{corollary}
+
+\begin{proof}
+The minimizing reduction is harmonic by
+Proposition~\ref{prop:minimizer}. Apply (H2) to its unhalved energy
+in \eqref{eq:principal-endpoint}. For the character line use
+$F_{L_m}-d\chi_m(V)=-d\chi_m([\psi\wedge\psi]/2)$ and
+$|d_\psi|\le|\psi|^2/2$ in the oriented Cartan frame.
+The index calculation is the same Riemann--Roch calculation as in
+Corollary~\ref{cor:two-probes}.
+\end{proof}
+
+The holonomy term in \eqref{eq:bridge} may be replaced by a constant
+times $J+K_L$ from Theorem~\ref{thm:finite-marking}, using the chosen
+pair and its first point. The norms of $V,f$ continue to be taken
+in the minimizing reduction. The estimate gives a different output
+from (H8), whose absolute bound uses only parallel transport data
+and concerns a comparison reduction.
+
+The separate pointwise input for the absolute bound is essential.
+Use the compact connection $\omega_T=A_T$ from the family above
+at strength $\alpha_T=a/T$, with $\psi=0$. Then $E=f=0$,
+$\|V_T\|_{\Phi_1}$ is bounded, and
+$|F_{L_m}(x_0)|$ tends to infinity for $m\ne0$. At the opposite
+extreme, take the flat Fuchsian bundle of a closed hyperbolic
+surface. Its equivariant identity map gives the canonical
+reduction: $A$ is the Levi-Civita connection and $\psi$ is the
+parallel orthonormal coframe, so it is a critical section of the
+convex energy. The weight-one plane is the oriented tangent
+bundle, and $|F_{L_m}|=|m|$ in this normalization although
+$F_\omega=0$. Thus an absolute bound for this twist given by a
+function of the principal curvature vanishing at zero would miss
+the global contribution.
+
+\section{Critical compactness and stability}\label{sec:critical-compactness}
+
+Fix $P$ with $e(P)\ne0$ and a reference compact reduction $Q$.
+Its effective weight-one line is $L$, and its section of $X$ is $s_0$.
+Identify each minimizing reduction with $Q$ by a smooth bundle
+isomorphism and extend this identification to $P$. Such isomorphisms
+exist because the reductions have the same Euler class. The remaining
+freedom is the circle gauge group. We use the curvature $-1$ fiber
+normalization and the unhalved energy of (H2).
+
+\begin{theorem}[Compactness at the principal-curvature endpoint]
+\label{thm:critical-compactness}
+Fix $2<p<\infty$. In the minimizing splittings of a smooth sequence,
+$\omega_n=A_n+\psi_n$, write $V_n=(F_{\omega_n})^{\kfr}$,
+$f_n=(F_{\omega_n})^{\pfr}$, and
+$h_n=\inf_{z\in X_o}H^{(n)}_{3D_0}(z)$.
+Suppose $\|V_n\|_{\Phi_1}$, $\|f_n\|_p$, and $h_n$ are bounded.
+The bound on $h_n$ may be replaced by a bound on the minimizing
+energies. In circle Coulomb gauges and on a subsequence, for a
+fixed smooth reference connection $A_0$,
+\[
+ \begin{gathered}
+ A_n-A_0\longrightarrow A-A_0\quad\text{in }L^2,\\
+ \psi_n\rightharpoonup\psi\quad\text{in }W^{1,2},\qquad
+ \psi_n\longrightarrow\psi\quad\text{a.e. and in }L^r\ (1\le r<\infty).
+ \end{gathered}
+\]
+The field $\psi$ has a continuous representative. The limiting
+curvature components are $V\in L\log L$ and $f\in L^p$, with
+$V_n\rightharpoonup V$ in $L^1$ and $f_n\rightharpoonup f$ in $L^p$.
+On the original bundle, distributionally,
+\begin{equation}\label{eq:critical-equations}
+ d_A^*\psi=0,\qquad d_A\psi=f,\qquad
+ V=F_A+\tfrac12[\psi\wedge\psi].
+\end{equation}
+The minimizing energies converge to $\int_\Sig|\psi|^2\,\dd\vol$.
+On this subsequence $\psi_n\to\psi$ in $W^{1,2}$ if and only if
+$f_n\to f$ in $L^2$.
+\end{theorem}
+
+\begin{proof}
+Equation (H2) bounds the minimizing energies, and
+\eqref{eq:principal-endpoint} bounds $\|\psi_n\|_\infty$.
+The compact curvature $F_{A_n}=V_n-[\psi_n\wedge\psi_n]/2$
+is therefore bounded in $L\log L$. As in Lemma~\ref{lem:gauge},
+put $A_n=A_0+i(b_n+*\dd u_n)$ with $b_n$ in a compact harmonic
+fundamental domain and $u_n$ of mean zero. The scalar source
+\[
+ q_n=\Delta u_n=*(F_{A_n}-F_{A_0})/i
+\]
+has mean zero and bounded $\Phi_1$ norm. In particular $u_n$ is
+uniformly bounded by \eqref{eq:log-green}. The Green operator $G$
+discards the constant mode. Its bound from $L\log L$ to $L^\infty$
+also holds for arbitrary $L\log L$ inputs by the same kernel
+estimate.
+
+The potentials are precompact in $W^{1,2}$. To see this, split
+$q_n$ at $|q_n|=M$, centering each part by subtracting its mean.
+For the centered high part $t_{n,M}$ one has
+$\|t_{n,M}\|_{\Phi_1}\le C$ and
+$\|t_{n,M}\|_1\le C/\log(e+M)$. Indeed the uniform Luxemburg
+bound gives a uniform bound on $\int\Phi_1(|q_n|)$ by doubling,
+and subtracting a mean costs at most the $L^1$ norm times a
+fixed constant. Testing the Poisson equation gives
+\[
+ \|\dd Gt_{n,M}\|_2^2
+ =-\int_\Sig (Gt_{n,M})t_{n,M}\,\dd\vol
+ \le C\|t_{n,M}\|_{\Phi_1}\|t_{n,M}\|_1 .
+\]
+Each truncated source is bounded for fixed $n,M$, which justifies
+this identity by elliptic regularity. For fixed $M$ the centered
+low parts are uniformly bounded and their potentials are bounded
+in $W^{2,2}$. Rellich compactness for these potentials and the
+uniform $W^{1,2}$ error estimate for the tail, using Poincar\'e's
+inequality, prove precompactness.
+
+The $q_n$ are uniformly integrable, by the uncentered tail bound.
+Take $q_n\rightharpoonup q$ in $L^1$ and $u_n\to u$ in $W^{1,2}$
+and a.e. Weak lower semicontinuity of the convex modular gives
+$q\in L\log L$, and the equation and the mean identify $u=Gq$.
+The representative $Gq$ is continuous. Indeed, truncating a fixed
+$q$ converges in $\Phi_1$ norm by doubling and dominated convergence,
+and $G$ maps bounded inputs to continuous functions.
+Pass also to $b_n\to b$ smoothly. Thus $a_n=b_n+*\dd u_n$ tends
+to $a=b+*\dd u$ strongly in $L^2$ and
+$F_A=F_{A_0}+iq\,\dd\vol$ for $A=A_0+ia$.
+
+For the noncompact fields, the fixed-background elliptic estimate
+for $d_{A_0}\oplus d_{A_0}^*$ gives
+\[
+ \|\psi_n\|_{W^{1,2}(A_0)}
+ \le C\bigl(\|\psi_n\|_2+\|f_n\|_2+\|a_n\|_2\|\psi_n\|_\infty\bigr),
+\]
+since $d_{A_n}^*\psi_n=0$. Rellich compactness and the uniform
+supremum bound now give all the asserted field convergences
+except continuity, established below. In particular
+\begin{equation}\label{eq:critical-mixed}
+ a_n\otimes\psi_n\longrightarrow a\otimes\psi\quad\text{in }L^2 .
+\end{equation}
+The term containing $a_n-a$ is bounded by its $L^2$ norm times
+$\|\psi_n\|_\infty$. The other term converges by dominated
+convergence against $|a|^2\,\dd\vol$. The brackets and energy
+densities converge strongly in every finite $L^r$ and weak-star
+in $L^\infty$. In particular, there is no energy defect measure.
+These facts and weak $L^p$ compactness of $f_n$ give
+\eqref{eq:critical-equations}. The original Luxemburg budget on $V$
+passes to the limit by weak lower semicontinuity. Equation
+\eqref{eq:critical-mixed} likewise gives weak $L^2$ convergence of
+the covariant field derivatives. The fixed elliptic estimate applied
+to $\psi_n-\psi$ proves the strong $W^{1,2}$ assertion if $f_n\to f$
+in $L^2$. Conversely strong $W^{1,2}$ convergence and
+\eqref{eq:critical-mixed} give strong $L^2$ convergence of
+$d_{A_n}\psi_n$.
+
+To obtain the continuous field representative, use the chiralities
+$C_n,D_n$ of the proof of Theorem~\ref{thm:orlicz-compact},
+and set $T_{+,n}=e^{-u_n}C_n$, $T_{-,n}=e^{u_n}D_n$.
+Their $\bar\partial$ defects for the smooth backgrounds $A_0+i b_n$
+and their duals are bounded in $L^p$, since they are formed from
+$d_{A_n}\psi_n$, $d_{A_n}^*\psi_n$, and the bounded multipliers
+$e^{\mp u_n}$. Fixed-background elliptic estimates bound $T_{\pm,n}$
+in $W^{1,p}$. Pass to uniform limits $T_\pm$, which are also
+limits in $C^{0,\alpha}$ for $0<\alpha<1-2/p$ by compact embedding.
+The limits $C=e^u T_+$, $D=e^{-u}T_-$ determine the continuous
+field representative by the inverse real-linear chiral decomposition.
+The products $C_nD_n=T_{+,n}T_{-,n}$ converge uniformly and weakly
+in $W^{1,p}$ as sections of $K_\Sig^{\otimes2}$.
+\end{proof}
+
+The weak curvature convergences persist after multiplication by
+any fixed polynomial tensor in $\psi_n$. The multipliers are
+uniformly bounded and converge in measure. Uniform integrability
+of $F_{A_n}$ and $V_n$ controls the product error in $L^1$.
+For $f_n$, test against an $L^{p/(p-1)}$ tensor and use dominated
+convergence on the multiplier. Character curvatures and their
+compact defects have the corresponding convergence under the
+linear character differential.
+
+\subsection{An exact criterion for uniform convergence}
+Use the subsequence and notation in the proof of
+Theorem~\ref{thm:critical-compactness}. For $\rho>0$ small write
+\[
+ I_\rho v(x)=\int_{d(x,y)<\rho}\log\frac{\rho}{d(x,y)}\,
+                                v(y)\,\dd\vol_y,\qquad
+ W=|T_+|+|T_-|.
+\]
+The weight $W$ vanishes precisely where $\psi$ vanishes.
+
+\begin{proposition}[Signed logarithmic concentration]\label{prop:signed-compactness}
+For each continuous weight $w\ge0$ on $\Sig$,
+\begin{equation}\label{eq:signed-compactness}
+ 2\pi\limsup_n\|w(u_n-u)\|_\infty
+    =\lim_{\rho\downarrow0}\limsup_n\|w I_\rho q_n\|_\infty .
+\end{equation}
+In particular, uniform convergence of the potentials is equivalent
+to vanishing of the right side for $w=1$. Uniform convergence of the
+fields is equivalent to its vanishing for $w=W$.
+In these tests $q_n$ may be replaced by the real scalar compact
+principal curvature $*V_n/i$, identifying the compact generator
+with $i$.
+
+Suppose $\Phi_1(q_n^\pm)\dd\vol$ converge weakly as measures to
+$\nu^\pm$, where $q_n^\pm=\max(\pm q_n,0)$. For any $x_n\to x$,
+\begin{equation}\label{eq:entropy-atom}
+ -\frac{\nu^+(\{x\})}{4\pi}
+ \le\liminf_n (u_n-u)(x_n)
+ \le\limsup_n (u_n-u)(x_n)
+ \le\frac{\nu^-(\{x\})}{4\pi}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For fixed $\rho$, the kernel
+\[
+ G_\rho(x,y)=G(x,y)+(2\pi)^{-1}\log^+(\rho/d(x,y))
+\]
+extends continuously across the diagonal on $\Sig\times\Sig$.
+Locally, the singularity of $G$ is
+$(2\pi)^{-1}\log|z(x)-z(y)|$ in conformal coordinates, with
+smooth remainder. The ratio of Riemannian distance to coordinate
+distance extends continuously to the positive conformal factor
+on the diagonal. Thus the truncated kernels $G_\rho(x,\cdot)$
+form a compact set in $C^0$ as $x$ varies. Finite uniform nets
+and weak $L^1$ convergence yield $G_\rho(q_n-q)\to0$ uniformly.
+For the single source $q$, one has $\|I_\rho |q|\|_\infty\to0$.
+Indeed the kernels of $I_\rho$ have uniformly bounded small
+exponential moments and hence uniformly bounded operator norms
+from $L\log L$ to $L^\infty$. On bounded inputs
+$\|I_\rho v\|_\infty\le C\rho^2\|v\|_\infty$ by polar integration.
+Approximate the fixed $q$ by truncating in $L\log L$. Applying
+the kernel identity with each fixed $\rho$ and then letting
+$\rho\downarrow0$ proves \eqref{eq:signed-compactness}.
+
+The inverse chiral decomposition is a uniformly bounded linear
+isomorphism on the fixed real bundles. Subtract the limiting
+pairs from $(e^{u_n}T_{+,n},e^{-u_n}T_{-,n})$. The uniform
+convergence of $T_{\pm,n}$ gives errors $o(1)$, and on the bounded
+range of the potentials both $e^s$ and $e^{-s}$ have absolute
+derivative bounded above and below. Thus the sum of the pointwise
+chiral differences lies between $cW|u_n-u|-o(1)$ and
+$CW|u_n-u|+o(1)$. This proves the field test. Equivalently the
+potentials converge uniformly on compact sets in $\{W>0\}$,
+since the region $W<\delta$ costs at most
+$\delta\sup_n\|u_n-u\|_\infty$. The replacement of $q_n$ follows
+from the uniformly bounded bracket and the fixed $F_{A_0}$.
+
+For $0<\theta<2$, apply Young's inequality on $B_\rho(x_n)$
+with $t=\theta\log(\rho/d(x_n,y))$. Polar integration gives
+\[
+ \theta I_\rho q_n^\pm(x_n)
+ \le \int_{B_\rho(x_n)}\Phi_1(q_n^\pm)\,\dd\vol + C_\theta\rho^2.
+\]
+At fixed $\rho$ the truncated-kernel identity gives
+$2\pi(u_n-u)(x_n)=-I_\rho q_n(x_n)+I_\rho q(x_n)+o(1)$
+uniformly in the choice of centers. The upper bound uses
+$I_\rho q_n^-$, and the lower bound uses $-I_\rho q_n^+$.
+Eventually $B_\rho(x_n)\subset\overline B_{2\rho}(x)$.
+Take the measure limsup on that closed ball, let $\rho\downarrow0$,
+and then let $\theta\uparrow2$ to obtain \eqref{eq:entropy-atom}.
+\end{proof}
+
+For any $\delta>0$, potential discrepancies of size at least
+$\delta$ can accumulate only at atoms of $\nu^+$ or $\nu^-$
+with mass at least $4\pi\delta$, a finite set. Atomless entropy
+limits consequently give uniform convergence of both the
+potentials and the fields.
+
+\subsection{Transport along fixed paths}
+\begin{theorem}[Convergence of marked transport]\label{thm:critical-transport}
+On the subsequence in Theorem~\ref{thm:critical-compactness},
+parallel transports along every fixed finitely piecewise regular
+$C^1$ path converge in the chosen endpoint identifications. On each
+regular arc they converge uniformly over its initial subarcs in a
+fixed smooth frame. The limit is defined from the Coulomb connection
+$A$ and the trace of $\psi$ by the construction below.
+\end{theorem}
+
+\begin{proof}
+Subdivide the path into finitely many graph arcs $\gamma$ in
+isothermal charts and take smooth unitary frames. For one such arc
+and $y$ outside its image set
+\[
+ K_t(y)=\int_{\gamma|_{[0,t]}} *_x\dd_x G(x,y).
+\]
+There is a uniform bound on $|K_t(y)|$ for this arc and all $t$.
+In a neighborhood of the arc the smooth remainder of the local
+Green kernel costs a constant times the arc length. Away from that
+neighborhood the full kernel derivative is smooth. The contribution
+from $(2\pi)^{-1}\log|z(x)-z(y)|$ is $1/(2\pi)$ times the net
+change of a continuous argument of $z(x)-z(y)$ along the arc.
+After rotating the coordinates and subdividing as needed, the
+first coordinate is strictly monotone. The graph crosses the
+vertical line through $z(y)$ at most once. On each side a
+continuous argument lies in an interval of length $\pi$, which
+bounds the net change by $2\pi$ in absolute value.
+
+For smooth $q_n$, the compact primitive satisfies
+$\int_{\gamma|_{[0,t]}}*\dd u_n=\int_\Sig K_t q_n\,\dd\vol$.
+Differentiation under the Green integral and Fubini are valid
+by local integrability of the $O(1/d)$ derivative singularity
+against the bounded $q_n$. The corresponding limit primitive
+is defined by pairing $K_t$ with $q$. Values on the arc itself
+are immaterial since the arc has zero area. To prove uniform
+convergence in $t$, cut out a thin tube of the entire arc.
+The discarded contribution tends to zero uniformly in $n,t$
+by the kernel bound and the uniform integrability of $q_n$.
+On the cutoff complement the kernels are a compact family in
+$C^0$, giving uniform convergence by weak $L^1$ convergence.
+This also gives a continuous limit primitive. Add the integral
+of the smooth part $A_0+i b$, and exponentiate the negative
+primitive to obtain the compact transports $U_n\to U$ uniformly
+in $t$.
+
+The Sobolev trace of $\psi_n$ converges strongly in $L^2$ on
+each graph arc. In a surrounding chart the trace estimate
+$\|v|_\gamma\|_2^2\le C_\gamma(\|v\|_2^2+
+\|v\|_2\|\nabla v\|_2)$ follows by integrating the transverse
+derivative of a cutoff times $|v|^2$. Apply it to $\psi_n-\psi$
+using the $W^{1,2}$ bound and strong $L^2$ convergence. The
+limit trace agrees with restriction of the continuous representative
+by local smoothing in both norms. In a matrix realization of
+$\mathrm{PSL}_2(\mathbb R)$, factor the full transport on the arc
+as $U_n S_n$. The coefficient in the equation for $S_n$ is
+$-U_n^{-1}\psi_n(\dot\gamma)U_n$. These coefficients converge in
+$L^1$ to $-U^{-1}\psi(\dot\gamma)U$. The integral equation and
+Gr\"onwall's inequality give uniform convergence of $S_n$ to the
+solution with this coefficient. The product $US$, with the fixed
+frame transitions at the joints, defines the asserted limit.
+It is compatible with subdivision and smooth changes of frame,
+since the approximating smooth transports obey those rules and
+converge at each endpoint.
+\end{proof}
+
+In particular, all loops in a fixed finite marking converge
+simultaneously. The assertion is for paths fixed independently of
+$n$. It does not pass the supremum over all paths in $H_R$ to
+the limit.
+
+\subsection{The minimizing property of the limit}
+In the hyperboloid model use a smooth positive auxiliary bundle
+metric determined by $s_0$. For a bounded-distance $W^{1,2}$
+section $s$, the ambient covariant derivative of $s$ is
+$D^\omega s=\dd s+\omega s$ in Lorentz frames, where
+$\omega=A+\psi$ is the $L^2$ limit connection.
+It is square integrable in the auxiliary norm and tangent to each
+hyperboloid a.e. Define the unhalved energy by integrating its
+squared norm in the hyperbolic metric.
+
+For an a.e.\ finite section $s=\exp_{s_0}v$, let
+$v_R=\min(1,R/|v|)v$, with value zero at $v=0$, and
+$s_R=\exp_{s_0}v_R$. We allow all such $s$ for which $v_R$ is in
+$W^{1,2}$ for every $R>0$ and the squared intrinsic derivative
+defined by locality from $D^\omega s_R$ on $\{|v|<R\}$ is integrable.
+
+\begin{proposition}[Uniqueness for the rough limit]\label{prop:rough-minimizer}
+The section $s_0$ uniquely minimizes the energy of the limit
+connection among these sections, up to equality a.e.
+\end{proposition}
+
+\begin{proof}
+For a smooth comparison section the covariant derivative depends
+affinely on the coefficients of the connection, with smooth bounded
+multipliers. Strong $L^2$ convergence of the connections therefore
+passes its energy to the limit. The minimizing energies converge
+by Theorem~\ref{thm:critical-compactness}, so $s_0$ minimizes among
+smooth sections. For bounded-distance $W^{1,2}$ sections, smooth
+$v=\log_{s_0}s$ in bundle charts with uniformly bounded approximants
+converging in $W^{1,2}$ and a.e. The fiber exponential has bounded
+first derivatives on bounded sets. The Sobolev chain rule and
+dominated convergence for the fixed derivative $\dd v$ give
+$W^{1,2}$ convergence of the exponentiated sections. Dominated
+convergence against the squared $L^2$ connection coefficients
+passes their energies to the limit.
+
+For the general class, radial projection $P_R(c,y)$ onto the
+radius-$R$ ball centered at $c$ is $1$-Lipschitz in $y$, by the
+polar metric $\dd r^2+\sinh^2 r\,\dd\theta^2$, and $2$-Lipschitz
+in $c$. For the second bound, interpolate from $c$ to $y$ at
+fraction $\lambda=\min(1,R/d(c,y))$, with $\lambda=1$ at $c=y$.
+Changing $c$ at fixed
+fraction costs at most $d(c,c')$ by convexity of distance.
+With $d'=d(c',y)$, the adjustment of the fraction on the new
+segment costs $|d'\lambda-\min(d',R)|\le|d'-d(c,y)|$.
+The projection commutes with all fiber isometries. Consequently,
+in each orthonormal coordinate direction,
+\[
+ |D^\omega_i s_R|\le |D^\omega_i s|+2|D^\omega_i s_0|
+ \qquad\text{a.e.}
+\]
+For this chain rule, use the bounded pair $s_0,s_K$ with $K>R$.
+On almost every coordinate line the Sobolev sections are
+absolutely continuous and the restricted connection coefficients
+are integrable. Ordinary transport on such a line identifies
+covariant speeds with the speeds in one fiber. Apply the two
+Lipschitz bounds in that fiber, restrict to $\{|v|<K\}$, and
+exhaust by $K$. By locality the derivative of $s_R$ agrees with
+that of $s$ eventually at a.e.\ point as $R$ tends to infinity.
+Dominated convergence gives convergence of the energies and
+extends the minimizing inequality.
+
+Suppose $s=\exp_{s_0}v$ has the same energy as $s_0$. Interpolate
+by $s_t=\exp_{s_0}(tv)$. At a.e.\ basepoint $J_i(t)=D^\omega_i s_t$
+is a fiber Jacobi field along $s_t$. This follows on
+$\{|v|<K\}$ from differentiating geodesic interpolation on the
+bounded endpoints $s_0,s_K$ with their a.e.\ first derivatives.
+The connection term arises from the same infinitesimal isometry
+at both endpoints and supplies a Killing Jacobi field. Let
+$Y=\partial_t s_t$. The Jacobi identity in curvature $-1$ gives
+\[
+ \tfrac12\partial_t^2|J_i|^2
+ =|\nabla_t J_i|^2+|Y|^2|J_i|^2-\langle Y,J_i\rangle^2\ge0 .
+\]
+The truncations of $tv$ are Sobolev, and convexity bounds the
+energy density by the endpoint densities, so $s_t$ is admissible.
+At the midpoint the minimizing inequality forces equality in
+integrated convexity. The nonnegative pointwise gaps therefore
+vanish a.e. Equality in convexity at an interior point makes the
+squared norms affine in $t$ there. In particular
+$\nabla_t J_i(0)=0$, which is $d_{A,i}v=0$ on each
+$\{|v|<K\}$, because the tangent projection of the Lorentz
+derivative at $s_0$ uses the compact part $A$.
+Metricity and locality give zero derivative of
+$\min(|v|,K)$ for each $K$. Connectedness and a.e.\ finiteness
+force $|v|$ to be constant. If positive, $v/|v|$ is a parallel
+$W^{1,2}$ unit section of $L$. In a frame write it as $\zeta$ and
+write $A=\dd+i\alpha$. Then $i\alpha=-\bar\zeta\,\dd\zeta$.
+The distributional exterior derivative is
+$-\,\dd\bar\zeta\wedge\dd\zeta=0$. The product rule follows by
+strong $W^{1,2}$ approximation, and the wedge vanishes because
+both derivatives take values in the real tangent line of the
+unit circle a.e. Thus $F_A=0$, contrary to the fixed nonzero
+curvature integral. This proves $v=0$ a.e.
+\end{proof}
+
+\subsection{Point concentration, oscillation, and energy escape}
+
+\paragraph{A sharp point defect.}
+Use the $\beta=1$ logarithmic family from \eqref{eq:bump}, with
+$\varepsilon=e^{-T}$, $\alpha_T=a/T$, and $A_0=A_s$.
+The fields are co-closed with $f_T=0$, remain uniformly bounded,
+and give the minimizing reductions. The loop displacement
+estimate obtained by integrating the section derivative gives
+$h_T\le\|\psi_T\|_\infty$. Both compact and principal logarithmic
+budgets are bounded. The mean-zero potential tends to zero away
+from $x_0$ and to $a$ at $x_0$. If $t(x_0)\ne0$, the pointwise
+field norm at $x_0$ differs from its continuous bulk limit by a
+factor $e^a$, which is invariant under circle gauge.
+
+The atom bound \eqref{eq:entropy-atom} is sharp. In the inner disk
+$q_T=\Delta g_T=-2a\varepsilon^2/[T(r^2+\varepsilon^2)^2]$.
+For $y=(x-x_0)/\varepsilon$, the negative entropy density becomes
+\[
+ \frac{2a}{(1+|y|^2)^2}\,
+ \frac{\log\!\left(e+2a e^{2T}/[T(1+|y|^2)^2]\right)}{T}\,\dd y .
+\]
+The logarithmic quotient tends to $2$ and is uniformly bounded.
+Since $\int_{\mathbb R^2}(1+|y|^2)^{-2}\dd y=\pi$, dominated
+convergence gives the atom $4\pi a\,\delta_{x_0}$. The fixed cutoff
+annulus contributes $O(1/T)$. The other sign follows by replacing
+$g_T$ by $-g_T$. On the annulus $\varepsilon<r<2\varepsilon$ one
+also has $|\dd g_T|\asymp1/(T\varepsilon)$ and
+$|\Delta g_T|\asymp1/(T\varepsilon^2)$. Thus compact connection
+coefficients in these Coulomb gauges are unbounded in $L^s$ for
+$s>2$, and compact and principal curvatures are unbounded in
+$L^{1+\delta}$ for $\delta>0$. Where $t(x_0)\ne0$, the derivative
+of the field norm has the leading term $|t|e^{g_T}\dd g_T$ on
+the same annulus. The covariant derivatives are unbounded in
+$L^s$ for $s>2$ by the metric derivative inequality.
+
+\paragraph{The role of zeros and sign cancellation.}
+Center the preceding logarithmic example instead at the zero of
+$t$. The fields now converge uniformly although the potentials
+do not. On a small disk the field error is bounded by a constant
+times the supremum of $|t|$ there, and outside it the exponential
+multiplier converges uniformly to one. This tests the weight
+$W$ in Proposition~\ref{prop:signed-compactness}.
+
+To test the sign in that proposition, use
+$g_T=T^{-1}\eta((x-x_0)/\varepsilon)$ with
+$\eta\in C_c^\infty(B_1)$ and $\Delta\eta\not\equiv0$, and
+keep $A_T=A_s+i*\dd g_T$, $\beta_T=e^{g_T}t$.
+The source has $L^1$ norm $O(T^{-1})$ and supremum
+$O(e^{2T}/T)$, giving the required logarithmic budget.
+The potentials and fields converge uniformly. For each fixed
+small $\rho$, at $x_0$ one has
+\[
+ I_\rho|q_T|(x_0)=\frac1T\int_{B_1}
+ (T+\log\rho-\log|y|)\,|\Delta\eta(y)|\,\dd y
+ \longrightarrow\|\Delta\eta\|_1>0.
+\]
+In the signed integral the leading term vanishes by
+$\int\Delta\eta=0$. Absolute logarithmic smallness is therefore
+sufficient but not necessary, even with $t(x_0)\ne0$.
+
+\paragraph{Oscillating curvatures.}
+Take the fixed degree-one connection $A$ flat on a disk and a
+parallel real unit vector $X_0$ there. For a cutoff $\eta$ equal
+to one on an interior coordinate rectangle let
+$U_n=n^{-2}\eta(x,y)\sin(nx)$ and
+$\psi_n=X_0*\dd U_n$, extended by zero. The field is co-closed,
+its bracket vanishes, and $V_n=F_A$. The noncompact curvature
+$f_n=X_0\Delta U_n\,\dd\vol$ is bounded in $L^\infty$ and tends
+weakly to zero by integration by parts on smooth tests and density.
+On the rectangle its scalar coefficient is $-\sin(nx)$.
+Thus its $L^2$ norm is bounded away from zero, and the fields
+fail strong $W^{1,2}$ convergence despite uniform convergence
+and $h_n=O(1/n)$. Instead setting $\psi_n=0$ and
+$A_n=A+i*\dd U_n$ gives uniform connection-coefficient convergence
+with $h_n=0$, but compact curvature fails strong $L^1$ convergence:
+its difference from $F_A$ equals $-i\sin(nx)\,\dd\vol$ on the
+rectangle. The co-closed reductions in both examples are the
+minimizers by Proposition~\ref{prop:minimizer} and convexity.
+
+\paragraph{Energy escape for almost flat connections.}
+Use the flat Fuchsian family after Theorem~\ref{thm:finite-marking},
+with minimizing splittings $A_j+\phi_j$ and $E_j\to\infty$.
+Set $B_j=[\phi_j\wedge\phi_j]/2=-F_{A_j}$ and
+$\delta_j=[j(1+\|B_j\|_\infty)]^{-1}$.
+The connections $\widetilde\omega_j=A_j+(1+\delta_j)\phi_j$
+retain both co-closedness and zero noncompact curvature. The
+displayed reductions are still minimizing, with energies
+$(1+\delta_j)^2E_j\to\infty$. The compact principal curvature is
+$(2\delta_j+\delta_j^2)B_j$, nonzero by the fixed curvature
+integral, and has supremum at most $3/j$. Thus the curvature
+budgets alone allow energy escape even for nonflat connections
+with curvature tending uniformly to zero.
+
+\paragraph{Comparison with the surface compactness theorem of Taubes.}
+Taubes's surface theorem treats $\mathrm{PSL}_2(\mathbb C)$
+connections with bounded squared $L^2$ norms of the two
+curvature components and the co-closedness defect on the given
+representatives \cite[\S1b, Theorem~1.2]{Taubes2013}.
+In the bounded-energy case it gives weak $W^{1,2}$ compactness
+in compact gauges. It also describes a rescaled limit off the
+zeros of a holomorphic quadratic differential in the
+unbounded-energy case. The results here use minimizing circle
+reductions for the split real form and address unrescaled
+sequences. The point-concentration example has unbounded
+$L^2$ compact principal curvature. In the other direction,
+taking $\psi_\varepsilon=X_0*\dd U_\varepsilon$ with
+$U_\varepsilon=\varepsilon\eta((x-x_0)/\varepsilon)$ in the
+locally flat disk yields bounded fields, energy and $L^2$ forcing,
+but the $L^p$ forcing grows like $\varepsilon^{2/p-1}$ for
+$p>2$. The two sets of curvature assumptions are therefore
+incomparable. The product $CD$ in the present bounded-energy
+limit is a continuous section of $K_\Sig^{\otimes2}$ and can
+fail to be holomorphic, as the compactly supported fields above
+show.
+
+\section*{Disclosure}
+Generative AI assisted the development and checking of proof
+arguments, literature comparison, and preparation of the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{AtiyahBott1983} M. F. Atiyah and R. Bott,
+\emph{The Yang--Mills equations over Riemann surfaces},
+Philos. Trans. Roy. Soc. London Ser. A \textbf{308} (1983), 523--615,
+\url{https://doi.org/10.1098/rsta.1983.0017}.
+\bibitem{ChanilloVanSchaftingen2020} S. Chanillo and J. Van Schaftingen,
+\emph{Estimates of the amplitude of holonomies by the curvature of a
+connection on a bundle}, Pure Appl. Funct. Anal. \textbf{5} (2020),
+\url{https://arxiv.org/abs/1905.01869}.
+\bibitem{GueritaudKassel2017} F. Gu\'eritaud and F. Kassel,
+\emph{Maximally stretched laminations on geometrically finite
+hyperbolic manifolds}, Geom. Topol. \textbf{21} (2017), 693--840,
+\url{https://doi.org/10.2140/gt.2017.21.693}.
+\bibitem{Gromov2021} M. Gromov,
+\emph{Four Lectures on Scalar Curvature},
+arXiv:1908.10612v6 (2021),
+\url{https://arxiv.org/abs/1908.10612v6}.
+\bibitem{Hitchin1987} N. J. Hitchin,
+\emph{The self-duality equations on a Riemann surface},
+Proc. London Math. Soc. (3) \textbf{55} (1987), 59--126,
+\url{https://doi.org/10.1112/plms/s3-55.1.59}.
+\bibitem{Taubes2013} C. H. Taubes,
+\emph{$\mathrm{PSL}(2;\mathbb C)$ connections on 3-manifolds with
+$L^2$ bounds on curvature}, Camb. J. Math. \textbf{1} (2013), 239--397.
+For the revised surface statement see \url{https://arxiv.org/abs/1205.0514v3}.
+\bibitem{Wilkin2008} G. Wilkin,
+\emph{Morse theory for the space of Higgs bundles},
+Comm. Anal. Geom. \textbf{16} (2008), 283--332.
+\bibitem{WuZhang2026} D. Wu and X. Zhang,
+\emph{Harmonic metrics and semi-simpleness},
+Adv. Math. \textbf{489} (2026), article 110799,
+\url{https://doi.org/10.1016/j.aim.2026.110799}.
+\end{thebibliography}
+\end{document}
