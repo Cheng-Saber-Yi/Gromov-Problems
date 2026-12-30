@@ -1,0 +1,297 @@
+\section{Subcritical sources on polar spheres}
+\label{sec:polar-family}
+Let $n\ge3$, $R>0$, and let $h$ be the unit round metric on $S^{n-1}$.
+Choose a smooth function $a:[0,\pi]\to(0,1]$ equal to $1$ near both
+endpoints. In polar coordinates put
+\begin{equation}\label{eq:polar-metric}
+ g_a=R^2\bigl(a(\theta)^2d\theta^2+
+ a(\theta)^{-2}\sin^2\theta\,h\bigr),\qquad
+ \underline a=\min a,\qquad T_a=\frac1{2R^2}.
+\end{equation}
+The parameter $R$ is the radius of the round metric on the two polar
+caps. The choice $a\equiv1$ gives the round metric of radius $R$.
+The retractions and path construction apply in every rank. The exact merger
+criterion then uses a generator of the flat component group in odd
+dimensions.
+
+\begin{lemma}[Polar area and nonroundness]\label{lem:polar-area}
+The identity from $(S^n,g_a)$ to the radius-$R$ round sphere has
+two-dilation exactly $1$. A polar strip swept by a unit-speed angular
+arc of length $\ell$ has $g_a$-area $2R^2\ell$. If $a\not\equiv1$,
+$g_a$ is not isometric to any round sphere.
+\end{lemma}
+\begin{proof}
+The identity has singular values $a^{-1}$ radially and $a$ angularly,
+so its exterior-square singular values are $1$ and $a^2$. On the polar
+strip the radial and angular lengths are $Ra$ and $R\sin\theta/a$.
+Integrating the area density $R^2\sin\theta$ gives the second claim.
+The metric is round of radius $R$ on caps, which determines the radius
+if it is round everywhere. Its volume density is $a^{2-n}$ times that of
+the radius-$R$ round metric, so its total volume is strictly larger
+when $a\not\equiv1$.
+\end{proof}
+
+\subsection{Meridional frames and retractions}
+For $A\in\U_b(g_a,k)$ choose the parallel frames $P_N,P_S$ by transport
+along meridians from the north and south poles. Fix the basis at the north
+pole and obtain the basis at the south pole by transport along a reference
+meridian $v_0$. Each frame is smooth over its own pole by smooth
+dependence of the transport ODE in radial coordinates. On the cylinder
+write $P_N=P_S Q$, where $Q(v_0)=I$ and $Q$ depends only on the longitude
+$v\in S^{n-1}$. Put $\Omega=Q^{-1}dQ$ and denote by $|D|_h$ the pointwise
+operator norm of an angular one-form $D$ on $h$-unit vectors. The coordinate
+$x=(1-\cos\theta)/2$ has the property that
+$|\partial_x\wedge w|_{g_a}=2R^2$ for $|w|_h=1$. If $B$ is the angular
+connection form of $A$ in $P_N$, the form in $P_S$ is
+$Q(B-\Omega)Q^{-1}$. Both radial components vanish. The curvature equation
+$\partial_x B(w)=F_A^{P_N}(\partial_x,w)$ for $w$ independent of $x$
+bounds its norm by $\kappa=2R^2b$. The angular forms in the respective
+smooth pole frames tend to zero at their poles since the angular vectors
+shrink there. Hence $B(0)=0$, $B(1)=\Omega$ as limits on angular vectors,
+and integration from the two ends gives
+\begin{equation}\label{eq:polar-radial}
+ |B|_h\le\kappa x,\qquad |\Omega-B|_h\le\kappa(1-x),\qquad
+ |\Omega|_h\le\kappa.
+\end{equation}
+
+\begin{proposition}[Retractions on polar sublevels]\label{prop:polar-retract}
+For $0\le b<T_a$, the flat space $\U_0(g_a,k)$ is a continuous retract of
+$\U_b(g_a,k)$. For $0\le b\le\epsilon_a=\underline a^2/(1000R^2)$ it
+is a strong deformation retract within $\U_b(g_a,k)$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:polar-radial}, the image under $Q$ of an $h$-shortest arc
+from $v_0$ to $v$ has length at most $\pi\kappa$ in the operator norm
+on the unitary group. If $b<T_a$, a $-1$ eigenvector of $Q(v)$ would
+move to its antipode along a curve of length less than $\pi$, so the
+principal logarithm $L=\log Q$ exists smoothly. For a smooth latitude
+cutoff $\chi$ equal to zero north of $\pi/3$ and one south of $2\pi/3$,
+the frame $P=P_N\exp(-\chi L)$ agrees with the respective parallel frames
+on the caps. The flat connection declaring $P$ parallel defines the
+retraction. For flat $A$, \eqref{eq:polar-radial} gives $B=\Omega=0$,
+and $P$ is already $A$-parallel. The transport ODE and the logarithm
+give continuity in the $C^\infty$ topology.
+
+For the deformation choose $|\chi'|\le2$. In the transition belt both
+radial forms have $g_a$-norm at most $\sqrt3 Rb$ by
+\eqref{eq:polar-radial}, and the frame change law gives
+$|dQ|_{g_a}\le2\sqrt3 Rb$. On each cap the corresponding radial form
+has the same bound. For $b\le1/(4R^2)$ the arc estimate gives
+$\|L\|_{\op}\le2\pi R^2b$. Indeed, following an eigenvector of the
+endpoint along the arc bounds its spherical distance from its starting
+value by the arc length. The integral formula for the logarithm along
+$I+t(Q-I)$ gives
+\[
+ |dL|_{g_a}\le\sec^2(\pi R^2b)|dQ|_{g_a}\le4\sqrt3 Rb .
+\]
+Here each inverse factor has norm at most $\sec(\pi R^2b)$, by the
+eigenphase bound. Since $|d\chi|_{g_a}\le2/(R\underline a)$ and the
+differential of the exponential on skew-Hermitian matrices is
+contractive in operator norm, the form $a_P$ of $A$ in $P$ satisfies
+\[
+ \|a_P\|_{\infty,g_a}
+ \le \left(5\sqrt3+\frac{4\pi}{\underline a}\right)Rb
+ \le C_a b,\qquad C_a=\frac{22R}{\underline a}.
+\]
+For $b\le\epsilon_a$ we have $b\le1/(4R^2)$ and
+$2C_a^2 b\le968/1000<1$. Thus the curvature of $s a_P$ is bounded
+by $sb+2s(1-s)C_a^2 b^2\le (2s-s^2)b\le b$. Interpolating from
+$s=1$ to $s=0$ in the fixed frame $P$ gives the required deformation.
+\end{proof}
+
+\subsection{Paths from arbitrary subcritical sources}
+\begin{proposition}[Flattening with arbitrary positive slack]\label{prop:polar-flatten}
+For every $k\ge1$, $0\le b<T_a$ and $t>b$, every connection in
+$\U_b(g_a,k)$ joins a flat within $\U_t(g_a,k)$ on the fixed bundle.
+Thus the image of $\pi_0\U_b(g_a,k)$ in $\pi_0\U_t(g_a,k)$ equals the
+image of the flat space there.
+\end{proposition}
+\begin{proof}
+Scale to $R=1$ using \eqref{eq:scale}. The case $b=0$ is immediate.
+Write $p=x(1-x)=\sin^2\theta/4$ and $\kappa=2b<1$. For an angular
+one-form $D$ put $D^2(v,w)=[D(v),D(w)]$ and define the algebraic
+two-form
+\[
+ \mathcal K(D)=dx\wedge D-pD^2.
+\]
+We first show that $\mathcal K(D)$ has operator comass at most $b$
+when $|D|_h\le\kappa$. Any unit simple bivector on the cylinder
+can be formed from the orthonormal pair
+$c e_0+d e_v,e_w$, where $c^2+d^2=1$, $e_0=a^{-1}\partial_\theta$,
+$e_j=(a/\sin\theta)j$ for $j=v,w$, and $v,w$ are $h$-orthonormal.
+This uses an angular unit vector in the plane and its orthogonal
+complement in that plane. In these directions the matrix is
+$cX/2-da^2[Y,X]/4$ with $X=D(w)$ and $Y=D(v)$. For a unit fibre
+vector $z$, write $\lambda=\langle(-iX)z,z\rangle\in\mathbb R$.
+Let $\Pi_z$ be the Hermitian orthogonal projection onto $z^\perp$.
+The expectation of $-i[Y,X]$ is, up to sign, twice the imaginary
+part of $\langle Yz,Xz\rangle$. The two components along $z$ have
+purely imaginary coefficients and their inner product is real. Thus
+\[
+ |\langle(-i[Y,X])z,z\rangle|
+ \le2|\Pi_zYz|\,|\Pi_zXz|\le2\kappa\sqrt{\kappa^2-\lambda^2}.
+\]
+The absolute expectation of the Hermitian matrix obtained by
+multiplying the curvature value by $-i$ is therefore at most
+\[
+ \tfrac12\bigl(|c|\,|\lambda|
+     +|d|a^2\kappa\sqrt{\kappa^2-\lambda^2}\bigr)
+ \le \tfrac12\sqrt{\lambda^2+a^4\kappa^2(\kappa^2-\lambda^2)}
+ \le \kappa/2.
+\]
+Taking the supremum over $z$ proves the comass estimate.
+
+In the fixed north frame on the cylinder interpolate
+$H_s=(1-s)B+sx\Omega$ for $0\le s\le1$. The Maurer--Cartan identity
+gives $F_{x\Omega}=\mathcal K(\Omega)$. Set
+$D_N=B/x$ and $D_S=(\Omega-B)/(1-x)$. Their norms are bounded by
+$\kappa$ by \eqref{eq:polar-radial}. We also have
+$xD_N+(1-x)D_S=\Omega$, $B-x\Omega=p(D_N-D_S)$ and
+\[
+ xD_N^2+(1-x)D_S^2=\Omega^2+p(D_N-D_S)^2 .
+\]
+The curvature formula for an affine interpolation first gives
+\[
+ F_{H_s}=(1-s)F_B+s\mathcal K(\Omega)
+       -s(1-s)p^2(D_N-D_S)^2 .
+\]
+In the weighted combination $x\mathcal K(D_N)+(1-x)\mathcal K(D_S)$,
+the terms linear in $D_N,D_S$ add to $dx\wedge\Omega$ and the quadratic
+terms give $-p\Omega^2-p^2(D_N-D_S)^2$. This yields the convex combination
+\[
+ F_{H_s}=(1-s)F_B+
+ s\bigl[s\,\mathcal K(\Omega)
+      +(1-s)\bigl(x\mathcal K(D_N)+(1-x)\mathcal K(D_S)\bigr)\bigr].
+\]
+Thus $\|F_{H_s}\|_{\infty,g_a}\le b$ on the cylinder. The north form
+of $H_s$ has angular norm at most $\kappa x$, and its south form
+$Q(H_s-\Omega)Q^{-1}$ has norm at most $\kappa(1-x)$.
+
+We next regularize the path at the poles. Use the open charts $x<3/4$
+and $x>1/4$, with $u=x$ in the north chart and $u=1-x$ in the south
+chart. For $\delta>0$, choose a smooth step $\psi$ from zero on
+$(-\infty,0]$ to one on $[1,\infty)$ with $0\le\psi\le1$, and set
+\[
+ c(u)=\psi\left(1+\frac{\log(4u)}{L}\right)\quad(u>0),
+ \qquad c(0)=0,\qquad L>\|\psi'\|_\infty/\delta.
+\]
+Then $c=0$ near the pole, $c=1$ for $u\ge1/4$, and
+$u|c'(u)|\le\delta$. All changes take place where $u<1/4$.
+If a cylinder connection of ceiling $b$ has
+angular cap form $D$ satisfying $|D|_h\le\kappa u$, replace it by
+$cD$ in the cap frame. Its curvature, and that of the interpolation
+with $q=1-\rho+\rho c$ for smooth initial cap forms, is
+\[
+ F_{qD}=q F_D-q(1-q)D^2+dq\wedge D,
+ \qquad q=c\ \text{or}\ q=1-\rho+\rho c,\quad 0\le\rho\le1 .
+\]
+On the changed region $u<1/4$, use $\sin^2\theta=4u(1-u)$. The norm of
+$D^2$ on $g_a$-unit simple bivectors is at most
+$a^2\kappa^2u/(2(1-u))\le\kappa^2/2\le b$. In the orthonormal pair
+used above, only the radial component of the first vector contributes
+to $dq\wedge D$. The radial-angular area identity bounds its norm
+by $|q'(u)|\,|D|_h/2\le b\delta$. The full ceiling is at most
+$[q+q(1-q)]b+b\delta\le b(1+\delta)$. The cutoffs are identically one
+on the overlap. First apply the interpolation with $q=1-\rho+\rho c$
+to $A$, then use the fixed factor $c$ on the whole interpolating
+family $H_s$. This gives a continuous path on the original bundle from
+$A$ to the regularized connection with cylinder form $x\Omega$.
+
+To flatten this endpoint, contract $Q$ as follows. Let
+$J=\int_{S^{n-1}}Q(w)\,d\mu(w)$ for the normalized round measure.
+For any $v,w$ and unit $z$, \eqref{eq:polar-radial} bounds the length
+of the image curve $Q(\cdot)z$ along a shortest angular arc by
+$\kappa d_h(v,w)$, so
+$\operatorname{Re}\langle Q(v)z,Q(w)z\rangle
+ \ge\cos(\kappa d_h(v,w))$. It follows that the Hermitian part of
+$Q(v)^*J$ is at least $j_\kappa I$, where
+\[
+ j_\kappa=\int_{S^{n-1}}\cos(\kappa d_h(v,w))\,d\mu(w)>0.
+\]
+The integral is independent of $v$. Since $\kappa<1$, the integrand
+is strictly larger off $w=v$ than $v\cdot w$, whose mean is zero.
+
+The least singular value of $T_\rho=(1-\rho)Q+\rho J$ is at least
+$\sigma_\rho=1-\rho+\rho j_\kappa>0$, by the Hermitian part of
+$Q^*T_\rho$. Let $Q_\rho$ be the unitary factor of $T_\rho$. If
+$T_\rho=Q_\rho H$ with $H>0$, differentiation in a longitude direction
+gives
+\[
+ HZ+ZH=Q_\rho^*E-E^*Q_\rho,\qquad
+ Z=Q_\rho^*dQ_\rho,\quad E=d T_\rho .
+\]
+Integrating $e^{-rH}(Q_\rho^*E-E^*Q_\rho)e^{-rH}$ for $r\ge0$ solves
+the equation and bounds $\|Z\|_{\op}\le\|E\|_{\op}/\sigma_\rho$.
+Consequently
+\[
+ |Q_\rho^{-1}dQ_\rho|_h\le(1-\rho)\kappa/\sigma_\rho\le\kappa .
+\]
+The family starts at $Q$ and ends at a constant.
+
+For each $\rho$ use the cap regularization just constructed with
+$\Omega_\rho=Q_\rho^{-1}dQ_\rho$. The north and south forms before
+cutting off at the poles are $x\Omega_\rho$ and
+$(x-1)Q_\rho\Omega_\rho Q_\rho^{-1}$, respectively. They satisfy the
+connection transformation law on the overlap, with the north frame
+equal to the south frame times $Q_\rho$. The uncut curvature is
+$\mathcal K(\Omega_\rho)$ in the north
+frame, and the angular cap bounds $\kappa u$ give the same ceiling
+$b(1+\delta)$ after regularization. The sliced connections live on the
+bundle over $S^n\times[0,1]$ obtained by gluing the two charts with these
+transitions. Its initial slice is identified with the given bundle
+by the original frames. Choose a smooth unitary connection on the
+glued bundle using a partition of unity. Its parallel transport from
+$(y,0)$ to $(y,\rho)$ gives smooth unitary isomorphisms from the initial
+slice, with identity at $\rho=0$. Pulling the slice connections back
+conjugates their curvature by fibre isometries and gives a smooth
+path on the original bundle with the same ceiling. At $\rho=1$ both
+local forms vanish and the transition is
+constant, so the endpoint is flat. Taking $\delta>0$ with
+$b(1+\delta)\le t$ gives the desired path. The equality of images
+follows since each source reaches a flat and each flat is itself a
+source connection.
+\end{proof}
+
+\subsection{The exact odd-dimensional transition}
+\begin{theorem}[Sharp polar merger criterion]\label{thm:polar-sharp}
+Let $n=2m+1\ge3$ and $k\ge2^m$. For $0\le b_1<T_a$ and $b_2>b_1$,
+\begin{equation}\label{eq:polar-P}
+ P(g_a,k;b_1,b_2)\quad\Longleftrightarrow\quad b_2\ge T_a .
+\end{equation}
+For $b_2<T_a$ the component image is indexed by $G_k\cong\Z$.
+A path joining adjacent flat classes attains curvature ceiling $T_a$,
+so $T(g_a,k)=T_a$.
+\end{theorem}
+\begin{proof}
+If $b_2<T_a$, Proposition~\ref{prop:polar-flatten} identifies the
+source image with the flat image, and Proposition~\ref{prop:polar-retract}
+keeps distinct flat components distinct at $b_2$. In the stated ranks the Clifford
+map of Theorem~\ref{thm:odd-clifford} generates $G_k\cong\Z$, and its
+affine path has radius-$R$ round ceiling at most $T_a$.
+Lemma~\ref{lem:polar-area} gives the same upper bound for $g_a$.
+The separation below $T_a$ forces that path to attain $T_a$. Its fixed
+gauge translates, reversals and concatenations connect all flat classes
+at that ceiling. For $b_2\ge T_a$, choose $t$ strictly between $b_1$
+and $T_a$. Proposition~\ref{prop:polar-flatten} takes each source
+connection to a flat in $\U_t(g_a,k)$, and the flat bridges complete
+the merger in $\U_{T_a}(g_a,k)\subseteq\U_{b_2}(g_a,k)$.
+\end{proof}
+
+\begin{corollary}[Comparison with a general metric]\label{cor:polar-comparison}
+Under the hypotheses of Theorem~\ref{thm:polar-sharp}, for any smooth
+metric $\widetilde g$ on the same sphere and the same fixed rank,
+\[
+ \frac{T_a}{\Delta_2(\widetilde g,g_a)}
+ \le T(\widetilde g,k)
+ \le T_a\Delta_2(g_a,\widetilde g).
+\]
+The flat-source map is injective for
+$b<T_a/\Delta_2(\widetilde g,g_a)$, and all flats merge at the
+displayed sufficient upper ceiling.
+\end{corollary}
+\begin{proof}
+Apply the two-area comparison to the same connection paths on the
+fixed bundle. A path below the lower ceiling is inside the polar
+retraction domain. The explicit polar bridge gives the stated
+sufficient upper ceiling when measured in $\widetilde g$.
+\end{proof}

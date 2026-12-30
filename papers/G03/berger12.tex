@@ -1,0 +1,401 @@
+% Results of the focused twelve-round Berger S^3, rank-two analysis.
+% This file is included by the metric-spheres manuscript source.
+\section{A strict rank-two Berger gap and level-set obstructions}\label{sec:berger-gap}
+
+Throughout this section the bundle is the fixed product bundle
+$E_2=S^3\times\mathbb C^2$, the endpoints are $d$ and
+$d^u=d+\omega$, and $g_\varepsilon=\theta_1^2+\theta_2^2+
+\varepsilon^2\theta_3^2$.  Thus $\tau_2(g_\varepsilon)$ is an
+\emph{unrestricted} fixed-endpoint path minimax.  The quantity
+$2\Phi(\varepsilon)$ is the attained ceiling of the balanced path of
+Proposition~\ref{prop:balanced}, and $L_{\mathrm B}$ is the auxiliary-metric
+Dirac bound in Theorem~\ref{thm:berger-aux}.
+
+\begin{theorem}[Strict Berger gap in rank two]\label{thm:berger-strict}
+For every $\varepsilon>0$ with $\varepsilon\ne1$ there is a number
+$\eta_\varepsilon>0$ such that every $U(2)$ connection $A$ on $E_2$
+for which the Dirac operator twisted by $A$ for the auxiliary metric
+$h_\varepsilon=g_{\delta_\varepsilon}$,
+$\delta_\varepsilon=\min\{\varepsilon,2/\sqrt3\}$, has a zero mode satisfies
+\[
+ \|F_A\|_{\infty,g_\varepsilon}
+ \ge L_{\mathrm B}(\varepsilon)+\eta_\varepsilon.
+\]
+Consequently,
+\begin{equation}\label{eq:berger-strict}
+ L_{\mathrm B}(\varepsilon)<\tau_2(g_\varepsilon)
+ \le2\Phi(\varepsilon)\quad(\varepsilon\ne1),
+ \qquad \tau_2(g_1)=\tfrac12.
+\end{equation}
+The positive gap is asserted for each fixed nonround parameter; no
+uniform or explicit value of $\eta_\varepsilon$ is claimed.  At
+$\varepsilon=1$ the balanced path attains the exact value.
+\end{theorem}
+\begin{proof}
+The Berger sectional curvatures for $g_\delta$ are
+$K_{12}=4-3\delta^2$ and $K_{23}=K_{31}=\delta^2$, so
+$\Scal_{g_\delta}=8-2\delta^2$.  With
+$\Delta_2(g_\varepsilon,g_\delta)=\max\{1,\varepsilon/\delta\}$,
+the twisted Weitzenb\"ock estimate is
+\begin{equation}\label{eq:berger-weitzenbock}
+ D_{A,g_\delta}^{,2}\ge
+ (\nabla^{S_{g_\delta}\otimes E_2,A})^*
+ (\nabla^{S_{g_\delta}\otimes E_2,A})
+ +\frac{8-2\delta^2}{4}
+ -3\Delta_2(g_\varepsilon,g_\delta)
+       \|F_A\|_{\infty,g_\varepsilon}.
+\end{equation}
+The choice $\delta=\delta_\varepsilon$ gives
+$L_{\mathrm B}(\varepsilon)=\Scal_{h_\varepsilon}/
+(12\Delta_2(g_\varepsilon,h_\varepsilon))>0$.
+
+Suppose a $U(2)$ connection $B$ of class $W^{1,4}$ admits a nonzero
+parallel section of $S_{g_\delta}\otimes E_2$.  It defines a parallel
+map $T:S_{g_\delta}^*\to E_2$.  Its rank is constant.  Rank one would
+give a parallel line in $S_{g_\delta}^*$; this is impossible because the
+nonzero spin curvatures on the $23$ and $31$ planes are multiples of
+two anticommuting quaternion units.  Hence $T$ has rank two.  The
+parallel positive endomorphism $T^*T$ is scalar by the same
+irreducibility, so a constant rescaling makes $T$ unitary.  Weak
+parallel sections have the regularity needed for this argument by
+bootstrapping their first-order parallel equation against the
+$C^0$ connection coefficients.  Thus $B$ is unitarily equivalent to
+the dual spin connection, whose curvature has norm
+\begin{equation}\label{eq:spin-curvature}
+ C_{\rm spin}(\varepsilon,\delta)
+ =\frac12\max\left\{|4-3\delta^2|,
+                       \frac{\delta^3}{\varepsilon}\right\}.
+\end{equation}
+The mixed planes acquire the factor $\delta/\varepsilon$ when measured
+in $g_\varepsilon$.  At $\delta=\delta_\varepsilon$, direct comparison
+with the two branches of $L_{\mathrm B}$ gives
+$C_{\rm spin}(\varepsilon,\delta_\varepsilon)
+>L_{\mathrm B}(\varepsilon)$ for $\varepsilon\ne1$; equality occurs
+at $\varepsilon=1$.
+
+If no $\eta_\varepsilon$ existed, choose zero-mode connections $A_j$
+with $\|F_{A_j}\|_{\infty,g_\varepsilon}\le
+L_{\mathrm B}(\varepsilon)+1/j$ and normalized zero modes $\psi_j$.
+Equation~\eqref{eq:berger-weitzenbock} gives
+$\|\nabla^{A_j}\psi_j\|_{L^2(h_\varepsilon)}^2
+\le3\Delta_2(g_\varepsilon,h_\varepsilon)/j$.
+The pointwise curvature bound supplies a uniform $L^4$ bound.
+Uhlenbeck compactness on the \emph{fixed} $U(2)$ bundle, in the
+$p=4>3/2$ form stated in \cite[Appendix A.7, Thm.~112]{Ziltener},
+gives $W^{2,4}$ gauges in which a subsequence of $A_j$ converges
+weakly in $W^{1,4}$ to $B$.  Compact Sobolev embedding gives uniform
+convergence of these connection forms.  The transformed spinors are
+bounded in $H^1$ and converge strongly in $L^2$ along a subsequence to
+a normalized weakly parallel spinor for $B$.  The curvature bound is a
+closed convex pointwise condition and passes to the weak limit.  Hence
+$\|F_B\|_{\infty,g_\varepsilon}\le L_{\mathrm B}(\varepsilon)$,
+contrary to~\eqref{eq:spin-curvature}.
+
+Finally every continuous $C^\infty$ path from $d$ to $d^u$ has a
+twisted-Dirac zero for $h_\varepsilon$.  The endpoints are invertible
+by positive scalar curvature, and their operators are unitarily
+conjugate.  Fixed-endpoint homotopy of the path to $d+t\omega$ and the
+spectral-flow formula, including its endpoint $\xi$ terms, yield
+spectral flow $\pm1$: the endpoint terms cancel by isospectrality and
+the odd Chern integral is the degree of $u$
+\cite{BarZiemke,Getzler}.  Therefore every path has ceiling at least
+$L_{\mathrm B}+\eta_\varepsilon$.  Proposition~\ref{prop:balanced}
+supplies the upper bound, and the two bounds agree at $\varepsilon=1$.
+\end{proof}
+
+\begin{remark}[Rank and metric scope]\label{rem:berger-gap-scope}
+The strict argument uses the rank-two identification of a parallel
+twisted spinor with a map between two rank-two bundles.  It has not
+been proved here for $k>2$.  Scaling gives the corresponding strict
+bracket for $\widehat g_\varepsilon=\varepsilon^{-2/3}g_\varepsilon$
+in rank two.  Proposition~\ref{prop:central} already gives a
+same-ceiling central contraction in rank two; in particular the
+$U(2)$ and $SU(2)$ fixed-endpoint minimax values, and their
+attainment questions, agree exactly.
+\end{remark}
+
+\begin{proposition}[Two restricted path families]\label{prop:berger-restricted}
+For any $C^\infty$-continuous path of real functions
+$a_s,b_s,c_s:S^3\to\mathbb R$ with each of the three coefficients
+equal to $0$ at $s=0$ and $1$ at $s=1$, the diagonal path
+$d+a_sI\theta_1+b_sJ\theta_2+c_sK\theta_3$ has ceiling at least
+$2\Phi(\varepsilon)$.  The same holds after adding any central
+one-form path vanishing at the endpoints.
+
+The same lower bound holds for paths $f_s^*B_{r(s)}$, where $B_r$ is
+the balanced bridge, $r(0)=0$, $r(1)=1$, and each smooth self-map
+$f_s:(S^3,g_\varepsilon)\to(S^3,g_\varepsilon)$ has degree one.
+Its final flat endpoint may be joined to $d^u$ through flat
+connections.  If this pullback path has ceiling exactly
+$2\Phi(\varepsilon)$, every $f_s$ with $r(s)=t_\varepsilon$ is an
+isometry.  These are statements only about the specified families.
+\end{proposition}
+\begin{proof}
+At a point, the $I,J,K$ components of the curvature on the $23,31,12$
+planes are respectively $2(bc-a),2(ca-b),2(ab-c)$.  Derivatives of
+$a,b,c$ lie in other color components and cannot cancel them.  For
+$p=ab=T^2>0$, the elementary estimate
+\[
+ \max\{|bc-a|,|ca-b|\}\ge\sqrt p\,|1-c|
+\]
+follows by writing $|a|,|b|$ and using their arithmetic-geometric
+mean.  Minimizing
+$2\max\{T|1-c|/\varepsilon,|T^2-c|\}$ over $c\in\mathbb R$
+gives $2T(1-T^2)/(\varepsilon+T)$ when $0\le T\le1$.  At any fixed
+point, $s\mapsto a_s b_s$ passes through $t_\varepsilon^2$, proving
+the first bound.  A central curvature term changes the operator norm
+of a traceless $2\times2$ curvature matrix from $\lambda$ to
+$|z|+\lambda$, so it cannot decrease the ceiling.
+
+At the balanced peak $B_{t_\varepsilon}$, curvature is
+$-q$ times an isometry from bivectors to $\mathfrak{su}(2)$, with
+$q=2\Phi(\varepsilon)$.  Hence
+$\|F_{f^*B_{t_\varepsilon}}\|_{\infty,g_\varepsilon}=qD_2(f)$.
+If the singular values of $df$ are $\sigma_1\ge\sigma_2\ge
+\sigma_3\ge0$, then
+$|\operatorname{Jac}f|\le(\sigma_1\sigma_2)^{3/2}
+\le D_2(f)^{3/2}$.  The degree-one formula on equal-volume domain
+and target gives $D_2(f)\ge1$; equality forces all singular values to
+equal one everywhere, so $f$ is an isometry.  Every $r(s)$ crosses
+$t_\varepsilon$.  The two degree-one maps $u\circ f_1$ and $u$ are
+homotopic as maps $S^3\to SU(2)$, giving a flat connector between
+their gauge-transformed flat endpoints.
+\end{proof}
+
+The balanced peak gives additional information for arbitrary spatial
+perturbations, without establishing a global minimax lower bound.
+Write $t=t_\varepsilon$, $c=1-2t^2$, $q=2\Phi(\varepsilon)$, and
+$A_*=d+t(I\theta_1+J\theta_2)+cK\theta_3$.  In the oriented
+$g_\varepsilon$-orthonormal coframe
+$e^1=\theta_1,e^2=\theta_2,e^3=\varepsilon\theta_3$,
+\begin{equation}\label{eq:peak-curvature}
+ F_{A_*}=-q(Ie^2\wedge e^3+Je^3\wedge e^1+Ke^1\wedge e^2).
+\end{equation}
+\begin{proposition}[First-order peak obstruction]\label{prop:peak-stationary}
+Set $\beta=2t/\varepsilon$ and
+$\Xi=Ie^2\wedge e^3+Je^3\wedge e^1+
+\beta Ke^1\wedge e^2$.  Then $d_{A_*}^*\Xi=0$, and every
+$U(2)$ connection $A_*+a$ satisfies
+\begin{equation}\label{eq:peak-calibration}
+ \|F_{A_*+a}\|_{\infty,g_\varepsilon}
+ \ge q-\frac{1}{(2+\beta)\vol(g_\varepsilon)}
+       \int_{S^3}\langle a\wedge a,\Xi\rangle\,dV.
+\end{equation}
+For a $C^1$ path $A_s$ in the $C^\infty$ topology with $A_0=A_*$,
+$\liminf_{s\to0}(\|F_{A_s}\|_{\infty,g_\varepsilon}-q)/|s|\ge0$.
+This is first-order stationarity, not local minimality.
+\end{proposition}
+\begin{proof}
+The Maurer--Cartan equations and
+$\varepsilon(1-3t^2)=2t^3$ give
+$d_{A_*}(*\Xi)=0$; for a two-form in dimension three
+$d_{A_*}^*\Xi=*d_{A_*}*\Xi=0$.  Pair the curvature expansion
+$F_{A_*+a}=F_{A_*}+d_{A_*}a+a\wedge a$ with the traceless $\Xi$.
+Integration by parts removes the linear term.  Each of the three
+colored curvature components in the pairing has magnitude at most
+the operator-norm ceiling, while~\eqref{eq:peak-curvature} pairs with
+$\Xi$ to give $-(2+\beta)q$ pointwise.  This proves
+\eqref{eq:peak-calibration}.  Along a $C^1$ perturbation the final
+integral is $O(s^2)$.
+\end{proof}
+
+\begin{proposition}[Linearized equality directions]\label{prop:peak-equality}
+Let $A_s=A_*+s(a^0+i\alpha\operatorname{Id})+o_{C^\infty}(s)$ as $s\downarrow0$,
+where $a^0$ is traceless and $\alpha$ is real.  Regard
+$d_{A_*}a^0$ as a real $3\times3$ color-versus-bivector matrix in
+the frames of~\eqref{eq:peak-curvature}.  If
+$\|F_{A_s}\|_{\infty,g_\varepsilon}\le q+o(s)$, its symmetric part
+vanishes pointwise and $d\alpha=0$.  Modulo infinitesimal gauge, the
+remaining equation is $d_{A_*}b=0$ for a symmetric
+$\mathfrak{su}(2)$-valued one-form $b$.  If the perturbation also
+preserves $\operatorname{CS}=C_*$ to first order, then
+$\int_{S^3}\operatorname{tr}_{\mathbb R^3}b\,dV=0$.
+
+The corresponding gauge-fixed first-order operator is not elliptic:
+at a covector parallel to $e^3$ it has a non-gauge characteristic
+direction $Ie^1+Je^2$.  At $\varepsilon=1$ there are also actual
+nonhomogeneous, nongauge solutions satisfying the integrated-trace
+condition.  These statements do not imply a lower-ceiling path.
+\end{proposition}
+\begin{proof}
+For a unit bivector represented by $v\in\mathbb R^3$, the first
+variation of its curvature norm is
+$-v^{\mathsf T}Sv+|d\alpha(v)|$, where $S$ is the symmetric part
+of the matrix of $d_{A_*}a^0$.  Hence $S\ge0$.  The coclosed
+$\Xi$ of Proposition~\ref{prop:peak-stationary} gives
+$\int\operatorname{tr}(WS)=0$ with
+$W=\operatorname{diag}(1,1,2t/\varepsilon)>0$.  Thus $S=0$ and
+$d\alpha=0$.  Since $H^1(S^3)=0$, the central part is infinitesimal
+gauge.  The map $\phi\mapsto[F_{A_*},\phi]$ is a pointwise
+isomorphism from $\mathfrak{su}(2)$ onto the skew $3\times3$
+matrices.  Subtracting $d_{A_*}\phi$ from $a^0$ therefore gives
+$b$ with $d_{A_*}b=0$.  Applying $d_{A_*}$ once more yields
+$[F_{A_*},b]=0$, which makes its color-versus-one-form matrix
+symmetric.  The first variation of Chern--Simons pairs $b$ with
+$F_{A_*}$, so its vanishing is exactly the stated integrated-trace
+condition.
+
+At a unit covector $e^3$, the principal symbol of
+$\operatorname{sym}(*d_{A_*})$ sends
+$(a_1,a_2,a_3)$ to the symmetric part of the matrix with columns
+$(-a_2,a_1,0)$.  Its kernel has
+$a_1=hI$, $a_2=hJ$, and arbitrary $a_3$.  Gauge symbols account
+only for $a_3$; the Coulomb symbol removes $a_3$ but leaves $h$.
+For an actual round example put $f=x_0^2-x_1^2$ on the unit
+$S^3\subset\mathbb R^4$ and identify
+$b=\nabla^2f+fg_1$ with an adjoint-valued one-form using the
+round Levi-Civita connection, which agrees with the adjoint
+connection of $A_*$ when $\varepsilon=1$.  The constant-curvature
+commutation identity gives $d_{A_*}b=0$.  The nonnegative scalar
+Laplacian has $\Delta f=8f$, so
+$\operatorname{tr}b=-\Delta f+3f=-5f$ and its integral is zero.
+The tensor is nonzero and cannot be infinitesimal gauge: that would
+imply $[F_{A_*},\phi]=0$, forcing $\phi=0$ since the three
+curvature components span $\mathfrak{su}(2)$.  This example is only
+at the already understood round parameter.
+\end{proof}
+
+For $0<\varepsilon'<\varepsilon$, comparison of the same paths gives
+\begin{equation}\label{eq:berger-monotonic}
+ \tau_2(g_\varepsilon)\le\tau_2(g_{\varepsilon'})
+ \le(\varepsilon/\varepsilon')\tau_2(g_\varepsilon).
+\end{equation}
+Thus the unrestricted minimax is continuous and nonincreasing in the
+Berger parameter.  This is a specialization of the metric comparison
+in Proposition~\ref{prop:metric}, with the sharper one-sided constants
+coming from the horizontal and mixed bivector lengths.
+
+\subsection{The balanced Chern--Simons level}
+For a traceless connection $A=d+a$ in the fixed trivialization set
+\[
+ \operatorname{CS}(A)=\frac1{8\pi^2}\int_{S^3}
+ \operatorname{tr}(a\wedge da+\tfrac23a\wedge a\wedge a).
+\]
+Our orientation gives $\operatorname{CS}(d)=0$ and
+$\operatorname{CS}(d^u)=1$.  For a homogeneous diagonal connection
+$d+xI\theta_1+yJ\theta_2+zK\theta_3$, direct substitution gives
+$\operatorname{CS}=x^2+y^2+z^2-2xyz$.  Hence
+\begin{equation}\label{eq:peak-cs}
+ C_*:=\operatorname{CS}(A_*)=1-4t^2+8t^4
+ =\tfrac12+8(t^2-\tfrac14)^2\in[\tfrac12,1).
+\end{equation}
+Every fixed-endpoint $SU(2)$ path crosses the real level $C_*$.
+For a $U(2)$ path this assertion applies to its traceless projection,
+as provided by Proposition~\ref{prop:central}; it is not an
+unqualified Chern--Simons assertion about the original $U(2)$ path.
+
+\begin{lemma}[A one-sided Berger curl estimate]\label{lem:berger-curl}
+For $0<\varepsilon\le1$, the positive spectrum of
+$*_{g_\varepsilon}d$ on co-exact one-forms, with orientation
+$\theta_1\wedge\theta_2\wedge\theta_3$, lies in $[1,\infty)$.
+\end{lemma}
+\begin{proof}
+Reverse the orientation, put $\eta=-\theta_3$, and give the round
+sphere its standard Sasakian structure with Reeb field $-E_3$.
+Its $D$-homothetic deformation of parameter $a=\varepsilon^2$ has
+$g'=a g_1+a(a-1)\eta^2=\varepsilon^2g_\varepsilon$ and
+$\eta'=a\eta$.  The proved Reeb-component identity of
+\cite[Prop.~1]{PeraltaSlobodeanu} says that a $g'$ curl eigenfield of
+eigenvalue $\mu$ has $f=\eta'(X)$ satisfying
+$\Delta_{g'}f=\mu(\mu-2)f$, with the nonnegative scalar Laplacian.
+
+Let $\alpha$ have positive $g_\varepsilon$ curl eigenvalue $\lambda$
+in the problem orientation.  Its $g'$ eigenvalue in the reversed
+orientation is $\mu=-\lambda/\varepsilon$.  If its Reeb component is
+nonzero, scaling the scalar Laplacian gives
+$\Delta_{g_\varepsilon}f=\lambda(\lambda+2\varepsilon)f$.
+The first positive scalar eigenvalue of $g_\varepsilon$ is at least
+$3$: for $\varepsilon\le1$ the inverse metric dominates the round
+one, the volume densities differ by a constant, and the round scalar
+gap is $3$.  Thus $\lambda\ge\sqrt{\varepsilon^2+3}-\varepsilon
+\ge1$.
+
+If the Reeb component vanishes, $\alpha$ is horizontal.  Direct
+Hodge-star scaling on horizontal and mixed two-forms shows that it
+is a round curl eigenform of eigenvalue $-\varepsilon\lambda$.
+Every nonzero round curl eigenvalue has magnitude at least $2$ by
+the round Weitzenb\"ock identity and
+$\|\nabla\alpha\|_2^2\ge\tfrac12\|d\alpha\|_2^2$ for a co-closed
+one-form.  Hence $\lambda\ge2/\varepsilon$.  No classification of
+the full Berger curl spectrum is used.
+\end{proof}
+
+\begin{proposition}[Reducible connections at the peak level]
+\label{prop:berger-reducible}
+Let $B$ be a reducible $SU(2)$ connection on the fixed $E_2$ with
+$\operatorname{CS}(B)=C_*$.  Put
+$z_0=(5-2\sqrt2)/17$ and
+$\varepsilon_0=2z_0^{3/2}/(1-3z_0)$.  Then
+\begin{equation}\label{eq:reducible-margin}
+ \|F_B\|_{\infty,g_\varepsilon}\ge r_{\rm red}(\varepsilon)>q,
+\quad r_{\rm red}(\varepsilon)=
+ \begin{cases}
+ \min\{2\sqrt{C_*},\sqrt{8t^2(1-2t^2)/\varepsilon}\},
+       &0<\varepsilon\le\varepsilon_0,\\
+ 4t\sqrt{1-2t^2}/\max\{1,\varepsilon\},
+       &\varepsilon>\varepsilon_0.
+ \end{cases}
+\end{equation}
+Consequently any $SU(2)$ endpoint path with ceiling at most $q$ has
+only irreducible crossings of the level $C_*$.  For a $U(2)$ path the
+same conclusion concerns its traceless projection.
+\end{proposition}
+\begin{proof}
+A parallel adjoint unit section of $B$ is a map $S^3\to S^2$.
+Since $H^2(S^3;\mathbb Z)=0$, its Hopf pullback lifts to an $SU(2)$
+gauge, taking $B$ to $d+K\alpha$ for a real one-form $\alpha$.
+The curvature norm is unchanged; the real Chern--Simons value becomes
+$C_*-k$ for some $k\in\mathbb Z$.  On the round sphere, the
+co-closed representative of $\alpha$ satisfies
+$\|\alpha\|_2\le\tfrac12\|d\alpha\|_2$ by the round
+Weitzenb\"ock identity.  Since
+$\operatorname{CS}(d+K\alpha)
+=-(4\pi^2)^{-1}\int\alpha\wedge d\alpha$,
+Cauchy--Schwarz and $\vol(g_1)=2\pi^2$ give
+$|\operatorname{CS}(d+K\alpha)|
+\le\tfrac14\|F_{d+K\alpha}\|_{\infty,g_1}^2$.
+Metric comparison therefore yields
+\[
+ \|F_B\|_{\infty,g_\varepsilon}\ge
+ \frac{2\sqrt{\operatorname{dist}(C_*,\mathbb Z)}}
+      {\max\{1,\varepsilon\}}
+ =\frac{4t\sqrt{1-2t^2}}{\max\{1,\varepsilon\}}.
+\]
+Using $q=2(1-3t^2)$ and
+$\varepsilon=2t^3/(1-3t^2)$, this is strictly greater than $q$
+for $\varepsilon>\varepsilon_0$; for
+$0<\varepsilon\le\varepsilon_0$ the signed argument below is needed.
+
+In that remaining range $\varepsilon<1$.  If $k\le0$, the round
+estimate gives $\|F_B\|_{\infty,g_\varepsilon}\ge2\sqrt{C_*}>q$.
+If $k\ge1$, then $\operatorname{CS}(d+K\alpha)<0$ and its magnitude
+is at least $1-C_*=4t^2(1-2t^2)$.  After removing the exact part of
+$\alpha$, the positive curl spectrum bound of
+Lemma~\ref{lem:berger-curl} gives
+$0<\int\alpha\wedge d\alpha\le
+\int|d\alpha|_{g_\varepsilon}^2dV_{g_\varepsilon}$.
+Negative curl modes contribute nonpositively to the helicity, while
+every positive eigenvalue is at least one.  Since
+$\vol(g_\varepsilon)=2\pi^2\varepsilon$, it follows that
+$|\operatorname{CS}(d+K\alpha)|
+\le(\varepsilon/2)\|F_B\|_{\infty,g_\varepsilon}^2$.
+This yields the first line of~\eqref{eq:reducible-margin}.
+Both of its entries exceed $q$: the first because
+$C_*-(1-3t^2)^2=2t^2-t^4>0$, and the second because
+$1-2t^2>t(1-3t^2)$ for $t\le1/2$.  This proves the stated positive
+margin.
+\end{proof}
+
+\begin{remark}[What the level argument leaves open]
+Proposition~\ref{prop:berger-reducible} does not bound irreducible
+connections at level $C_*$.  In fact the balanced peak is not an
+equality case of a sharp \emph{quadratic-energy} inequality at that
+level when $\varepsilon\ne1$: for homogeneous coefficients $(r,r,z)$,
+the normalized energy is
+$2[2r(z-1)/\varepsilon]^2+[2(r^2-z)]^2$.
+Holding $\operatorname{CS}=2r^2+z^2-2r^2z$ fixed at $C_*$ gives
+$z'(t)=-2\varepsilon$ and energy derivative
+$8q(2t-\varepsilon)(\varepsilon+t)/\varepsilon\ne0$ at the peak.
+One direction lowers this energy.  This does not produce a path
+whose $L^\infty$ curvature ceiling is below $q$.
+\end{remark}

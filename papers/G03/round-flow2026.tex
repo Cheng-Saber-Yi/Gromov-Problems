@@ -1,0 +1,163 @@
+\subsection{The round sublevels up to the critical ceiling}
+\label{sec:round-flow}
+On a unit round sphere write $M(A)=\|F_A\|_{\infty,g_0}$.
+The Yang--Mills heat flow $\partial_\tau A=-d_A^*F_A$ acts on
+connections on the fixed bundle. We use smooth short-time existence,
+continuous dependence on smooth data, and the continuation criterion
+that a finite maximal time forces the supremum of the curvature tensor
+to be unbounded \cite[Appendix~A, Theorems~A.2 and~A.3 in the preprint]{DayapremaWaldron}.
+Continuous dependence in the smooth topology follows by applying the
+Sobolev estimates at each sufficiently large index and using uniqueness.
+
+\begin{lemma}[Pointwise operator norm along the round flow]
+\label{lem:round-flow}
+Let $n>2$ and let $A(\tau)$ be the Yang--Mills heat flow on the unit
+round $S^n$. If $M(A(0))\le s\le1/2$, the flow exists for all finite
+times and satisfies
+\[
+ M(A(\tau))\le \frac{s}{2s+(1-2s)e^{2(n-2)\tau}}.
+\]
+\end{lemma}
+\begin{proof}
+Write $F_{ij}=F_A(e_i,e_j)$ in an orthonormal frame, and take the rough
+Laplacian $\Delta^{\nabla_A}=\operatorname{tr}\nabla_A^2$, with the
+Levi-Civita connection acting on the form indices. The curvature evolves by
+\begin{equation}\label{eq:round-flow-curvature}
+ (\partial_\tau-\Delta^{\nabla_A})F_{ij}
+ =-2(n-2)F_{ij}-2\sum_{\ell\ne i,j}[F_{i\ell},F_{j\ell}].
+\end{equation}
+Indeed, differentiation of the flow and the Bianchi identity give
+$\partial_\tau F=-(d_A d_A^*+d_A^*d_A)F$. In the form
+Weitzenb\"ock identity the two Ricci actions contribute $2(n-1)F_{ij}$
+and the action on two-forms subtracts $2F_{ij}$. The twisting term is
+$2\sum_\ell[F_{i\ell},F_{j\ell}]$. These are the round specializations of
+the curvature identities in \cite[\S4.1]{OliveiraWaldron}.
+
+For brevity put $M=M(A(\tau))$. It is the maximum of
+$\langle-iF_A(v,w)z,z\rangle$ over orthonormal pairs $(v,w)$ and unit
+fibre vectors $z$. Reversing a pair includes the negative eigenvalues.
+At a maximizer, extend the three vectors by radial parallel transport
+at the given time. The resulting real scalar test function has a spatial
+maximum. Taking its second derivatives along the radial geodesics and
+tracing shows that the tested rough Laplacian is nonpositive there.
+Each commutator in \eqref{eq:round-flow-curvature} has norm at most
+$2M^2$. Holding the maximizing data fixed for the time derivative
+therefore gives the bound $-2(n-2)M+4(n-2)M^2$. The maximum is locally
+Lipschitz in time. Its upper right derivative is bounded by the largest
+time derivative at its current maximizers, as follows by taking a
+convergent subsequence of maximizers at times decreasing to the given
+time. Thus the scalar comparison equation
+$y'=-2(n-2)y+4(n-2)y^2$ gives the displayed estimate. In orthonormal
+coordinates the full Hilbert--Schmidt curvature norm is at most
+$\sqrt{k\binom n2}M$. The continuation criterion yields existence on
+every finite time interval.
+\end{proof}
+
+\begin{theorem}[Strong deformation on strict round sublevels]
+\label{thm:round-flow}
+Let $n>2$, $k\ge1$ and $0\le b<1/(2R^2)$. On the radius-$R$ round
+sphere, $\U_0$ is a strong deformation retract of $\U_b$ within $\U_b$.
+In particular, each inclusion between two such strict sublevels is a
+homotopy equivalence.
+\end{theorem}
+\begin{proof}
+Scale to $R=1$ by \eqref{eq:scale}. For $0<b<1/2$ the comparison
+function in Lemma~\ref{lem:round-flow} tends to zero. Choose one finite
+time $T$ such that it is at most $1/3200$ at $T$. Follow the flow to
+$T$, then apply the strong deformation of
+Theorem~\ref{thm:wide-retract} on $\U_{1/3200}$. Both stages are
+continuous in the initial connection and preserve the flat connections.
+The first stays below the initial curvature by scalar comparison.
+The affine interpolation in the proof of
+Theorem~\ref{thm:wide-retract} also stays below its input's curvature,
+by its pointwise form bound \eqref{eq:repair-frame}. Thus the
+concatenated homotopy stays in $\U_b$. For $b=0$ it is constant.
+The inclusions of $\U_0$ into the two strict sublevels are homotopy
+equivalences and their composition with the sublevel inclusion commutes.
+The latter inclusion is consequently a homotopy equivalence as well.
+\end{proof}
+
+\begin{corollary}[Homotopy groups in the strict round range]
+\label{cor:round-flow-homotopy}
+At a flat basepoint of a round strict sublevel in
+Theorem~\ref{thm:round-flow}, the group $\pi_j$ is
+$\pi_{n+j}(U(k))$ for $j\ge1$. The path-component set is indexed by
+$\pi_n(U(k))$. These identifications are preserved under the inclusions
+between strict sublevels. Thus, in this range, the homomorphism in
+\S4.1.4(b) is zero exactly when $\pi_{n+j}(U(k))=0$.
+\end{corollary}
+\begin{proof}
+Use the strong deformation and the based smooth gauge-map model of
+the flat space from Proposition~\ref{prop:flat}. Based adjunction and
+smooth approximation identify the higher groups. All the inclusion
+maps commute with the inclusions of the flat space.
+\end{proof}
+
+\begin{proposition}[The closed critical sublevel on the round three-sphere]
+\label{prop:round-flow-critical}
+On the round $S^3$ of radius $R$, the rank-two space
+$\U_{1/(2R^2)}$ is path connected.
+\end{proposition}
+\begin{proof}
+Scale to $R=1$. In the fixed product trivialization write the
+connection as $d+A_0+i\alpha I$, with $A_0$ traceless. For each plane,
+the two eigenvalues of its curvature have the form $i(z+\lambda)$
+and $i(z-\lambda)$ with real $z,\lambda$. Multiplying $\alpha$ by a
+scalar decreasing from $1$ to $0$ decreases the central contribution
+to the norm $|z|+|\lambda|$. It thus suffices to flatten the traceless
+connection within the closed ceiling $1/2$.
+
+Flow this $SU(2)$ connection for unit time. By Lemma~\ref{lem:round-flow}
+the ceiling remains at most $1/2$. If the final curvature is strictly
+below $1/2$, Theorem~\ref{thm:round-flow} joins the endpoint to a flat.
+We show that any flow slice with $M=1/2$ at a positive time is smoothly
+gauge equivalent to $A_{\rm mid}=d+\tfrac12 x^{-1}dx$ on the unit
+quaternion sphere.
+
+Identify $\mathfrak{su}(2)$ with the imaginary quaternions, with
+operator norm equal to Euclidean length and bracket twice cross
+product. Orient $S^3$ by the left quaternion frame. Set $D=*F_A$ and
+let its columns in oriented orthonormal frames be $F_{23},F_{31},F_{12}$.
+Its largest singular value is the pointwise operator comass, since
+every bivector in dimension three is simple. For $e=|D|_{\rm HS}^2$,
+pairing \eqref{eq:round-flow-curvature} with twice the curvature gives
+\[
+ (\partial_\tau-\Delta)e=-2|\nabla_A F|^2-4e-24\det D .
+\]
+Here each cyclic commutator contributes $-8\det D$. The three singular
+values are bounded by $1/2$, so $e\le3/4$ and
+$|\det D|\le(e/3)^{3/2}\le e/6$. Thus $e$ is a scalar subsolution.
+
+At a positive time when $M=1/2$, take a maximizing plane $(e_1,e_2)$
+and a unit fibre vector as in Lemma~\ref{lem:round-flow}. The tested
+time derivative is zero because this interior time attains the
+invariant bound with the maximizing data held fixed. The tested rough
+Laplacian is nonpositive. In \eqref{eq:round-flow-curvature} the
+remaining commutator term must therefore have norm at least $1$.
+Its norm is at most $4|F_{13}|\,|F_{23}|\le1$, so both other
+components have norm $1/2$ at that point. Hence $e=3/4$ there.
+The strong parabolic maximum principle on the connected sphere gives
+$e\equiv3/4$ through this time on the preceding positive time interval.
+The differential identity and continuity give $\nabla_A F=0$ at
+the specified slice. The three singular values there are all $1/2$.
+It follows that $2*F_A$ is a parallel isometry from the tangent bundle
+to the adjoint bundle.
+
+For $A_{\rm mid}$ the same parallel isometry is explicit. In the
+left-invariant frame with imaginary quaternion basis $I_i$, the
+columns of $*F_{A_{\rm mid}}$ are $-I_i/2$. The coefficients of the
+Levi-Civita connection in this frame are $\epsilon_{ij\ell}$, and
+$[I_i/2,I_j]=\epsilon_{ij\ell}I_\ell$. Composing the two parallel
+isometries identifies the adjoint connections. Multiplication by
+minus the identity if needed makes this an orientation-preserving
+isomorphism. In the fixed adjoint trivializations it is a map to
+$SO(3)$ and lifts smoothly to $SU(2)$ by simple connectedness.
+Faithfulness of the adjoint Lie algebra representation then identifies
+the two $SU(2)$ connections by this gauge.
+
+The path $d+\lambda x^{-1}dx$ for $0\le\lambda\le1/2$ joins
+$A_{\rm mid}$ to a flat at ceiling $1/2$. Translate the path by the
+fixed gauge just obtained to flatten the flow endpoint. Finally
+Theorem~\ref{thm:polar-sharp} at $a\equiv1$, $m=1$, $k=2$ joins
+all flats at the same ceiling.
+\end{proof}

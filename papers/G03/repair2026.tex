@@ -1,0 +1,123 @@
+% Stronger, all-dimensional result from the 2026-11-06 repair draft.
+\section{A wide flat retraction and an explicit same-ceiling deformation}
+The two-pole gauge construction below adapts Listing's radial parallel
+transport and logarithmic patching \cite[\S2, Theorems~2.1 and~2.6]{ListingRelative}.
+We record the parameter dependence and the curvature of the interpolation
+because the present statements concern the unquotiented connection space
+and paths inside a fixed pointwise curvature sublevel.
+In this section only, $n\ge2$ is permitted. The reference $g_0$ is the
+unit round metric; radius $R$ is restored by scaling. For two metrics use
+\[
+ \Delta_2(g,h)=\sup_{\substack{|\xi|_h=1\\\xi\ \text{simple}}}|\xi|_g.
+\]
+Thus $\|F\|_{\infty,h}\le\Delta_2(g,h)\|F\|_{\infty,g}$, and
+$\Delta_2(g,g_0)\le\beta$ if $\alpha g_0\le g\le\beta g_0$.
+
+\begin{theorem}[Continuous flat retraction and same-ceiling deformation]
+\label{thm:wide-retract}
+For every $n\ge2$ and $k\ge1$ there is a continuous retraction
+\[
+ \mathcal R:\U_{<1/2}(g_0,k)\longrightarrow\U_0(g_0,k),
+ \qquad\mathcal R|_{\U_0}=\mathrm{id}.
+\]
+For an arbitrary smooth $g$, its restriction to $\U_b(g,k)$ is defined
+whenever $b<1/[2\Delta_2(g,g_0)]$. In this strict range inclusion of
+flats is split injective on path components and every based homotopy
+group, without a stable-rank assumption. If
+$\alpha g_0\le g\le\beta g_0$, then for every
+\begin{equation}\label{eq:epsilon-improved}
+ 0\le b\le\epsilon_g^{\rm new}:=\frac{\alpha}{3200\beta^2},
+\end{equation}
+$\U_0(g,k)$ is a strong deformation retract of the \emph{whole}
+$\U_b(g,k)$, through connections of curvature at most $b$.
+\end{theorem}
+\begin{proof}
+Let $N,S$ be opposite round poles and fix a reference meridian from $N$
+to $S$. Parallel transport from $N$ along the radial meridian defines a
+unitary frame $P_N$ away from $S$. Transport first along the reference
+meridian and then radially from $S$ defines $P_S$ away from $N$. Both
+are normalized at the fibre over $N$. Their transition $W=P_N^{-1}P_S$
+depends only on the longitude $v\in S^{n-1}$ and is the based holonomy
+around two meridians. A shortest angular arc from the reference longitude
+to $v$ has length at most $\pi$; its meridians sweep a round lune of area
+at most $2\pi$. The parallel-transport variation equation gives a path
+$W(s)$ from $I$ to $W(v)$ with
+\begin{equation}\label{eq:repair-holonomy}
+ \int\|W(s)^{-1}\dot W(s)\|_{\op}\,ds
+ \le 2\pi\|F_A\|_{\infty,g_0}.
+\end{equation}
+Indeed, in radial gauge the logarithmic derivative of endpoint transport
+is the integral of unitary conjugates of
+$F_A(\partial_\theta,\partial_s)$; the endpoint terms vanish because the
+poles are fixed. The lune area density is $\sin\theta\,d\theta\,ds$.
+If $\|F_A\|_{\infty,g_0}<1/2$, the right side is less than $\pi$.
+An eigenvalue $-1$ of $W(v)$ would send some unit vector to its antipode
+along the path $W(s)$ in length below $\pi$, which is impossible.
+The principal skew-Hermitian logarithm $L_A=\log W$ therefore exists.
+Choose a fixed smooth latitude cutoff $\chi$, zero near $N$ and one near
+$S$. The frame $P_A=P_N\exp(\chi L_A)$ equals $P_N$ on a north cap and
+$P_NW=P_S$ on a south cap. Parallel transport and the principal logarithm
+depend continuously on $A$ in all $C^\infty$ seminorms: the former
+follows by differentiating its linear ODE on compact path families, and
+the latter by the resolvent integral for the logarithm on a compact
+spectral subset avoiding $-1$. Consequently
+\[
+ \mathcal R(A)=d+0^{P_A^{-1}}=d-(dP_A)P_A^{-1}
+\]
+is a continuous flat connection. For flat $A$, path independence makes
+$W=I$ and $P_A$ its normalized parallel frame, so $\mathcal R(A)=A$.
+The metric comparison stated before the theorem gives the arbitrary-$g$
+domain. Composing paths and based homotopies with $\mathcal R$ proves
+the split-injectivity assertions. This does \emph{not} yet give a
+same-ceiling deformation throughout the strict retraction range.
+
+For the latter, take $\chi=0$ at colatitude $\theta\le\pi/3$, $\chi=1$
+at $\theta\ge2\pi/3$, and $|d\chi|_{g_0}\le2$. Put
+$f=\|F_A\|_{\infty,g_0}$. On the transition belt the radial-gauge
+curvature formula gives
+$\|a_N\|_{g_0},\|a_S\|_{g_0}\le\sqrt3 f$, hence
+$\|dW\|_{g_0}\le2\sqrt3 f$. If $f\le1/(4\pi)$, then
+$\|W-I\|\le2\pi f\le1/2$ by \eqref{eq:repair-holonomy}.
+The norm-convergent logarithm series, differentiated without assuming
+commutativity, yields
+\[
+ \|L_A\|\le4\pi f,\qquad \|dL_A\|_{g_0}\le4\sqrt3 f.
+\]
+For skew-Hermitian $X$, the integral differential of $e^X$ has norm at
+most $\|dX\|$. Thus the connection form $a_A=A^{P_A}$ in the patched
+frame obeys, on the belt,
+\[
+ \|a_A\|_{g_0}\le
+ \sqrt3 f+4\sqrt3 f+8\pi f<40f.
+\]
+The radial estimates on the remaining caps are smaller. Under
+$\alpha g_0\le g\le\beta g_0$ and
+$b=\|F_A\|_{\infty,g}$, this becomes
+\begin{equation}\label{eq:repair-frame}
+ \|a_A\|_{\infty,g}\le C_gb,
+ \qquad C_g=\frac{40\beta}{\sqrt\alpha}.
+\end{equation}
+For $b\le\epsilon_g^{\rm new}$, one has
+$f\le\beta b\le1/3200<1/(4\pi)$, so every estimate used above
+applies. The affine interpolation in this fixed frame satisfies
+\[
+ F_{s a_A}=sF_{a_A}-s(1-s)a_A\wedge a_A,\qquad
+ \|F_{s a_A}\|_{\infty,g}
+ \le sb+2s(1-s)C_g^2b^2\le(2s-s^2)b\le b,
+\]
+because $2C_g^2b\le1$. Undoing the same frame at each parameter gives
+$H(A,t)=\bigl(d+(1-t)a_A\bigr)^{P_A^{-1}}$.
+It starts at $A$, ends at $\mathcal R(A)$, is continuous in $A,t$,
+and fixes flat $A$ since then $a_A=0$. This is the asserted strong
+deformation retraction, including the equality endpoint in
+\eqref{eq:epsilon-improved}.
+\end{proof}
+
+\begin{remark}[Normalization and object identity]
+For a round reference of radius $R$, the two bounds in the theorem become
+$1/(2R^2\Delta_2(g,R^2g_0))$ and
+$\alpha/(3200R^2\beta^2)$, with
+$\alpha R^2g_0\le g\le\beta R^2g_0$.
+The retraction and homotopy act on the original unquotiented rank-$k$
+space, and retain all finite-rank torsion classes.
+\end{remark}

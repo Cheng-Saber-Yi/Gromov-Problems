@@ -1,0 +1,852 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[top=0.85in,bottom=0.85in,left=0.95in,right=0.95in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Flat-component mergers of curvature-bounded unitary connections on metric spheres},
+pdfsubject={Partial results on a component-image problem for bounded connections}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\U}{\mathcal U}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\vol}{\operatorname{Vol}}
+\newcommand{\Scal}{\operatorname{Scal}}
+\newcommand{\Z}{\mathbb Z}
+\title[Connections on metric spheres]{Flat-component mergers of curvature-bounded unitary connections on metric spheres}
+\subjclass[2020]{Primary 53C07; Secondary 55Q52, 58J30, 53C20}
+\keywords{curvature-bounded connections, metric spheres, flat connections, spectral flow}
+\date{4 December 2026}
+\begin{document}
+\begin{abstract}
+We study the path-component image of an inclusion between two curvature sublevels of unitary connections on a fixed trivial Hermitian bundle over a metric sphere. Curvature is measured by the pointwise operator norm on unit simple bivectors. We construct an explicit family of polar metrics, including nonround metrics, for which every connection of curvature at most $b<1/(2R^2)$ can be joined to a flat connection at every ceiling strictly above $b$, in every dimension $n\ge3$ and every rank. The proof interpolates the meridional connection forms with a pointwise curvature estimate on all two-planes and contracts the transition map with a derivative bound. In odd dimension $n=2m+1$ and rank $k\ge2^m$, the image for every source ceiling $b<1/(2R^2)$ is a singleton precisely at target ceilings at least $1/(2R^2)$. For round metrics, Yang--Mills heat flow gives a strong deformation to the flat space within each strict subcritical level. The closed critical sublevel on the round three-sphere is path connected in rank two. For arbitrary smooth metrics we give small-curvature retractions, spectral-flow lower bounds in odd dimensions, and a finite sufficient target for each finite source. In the first unstable even rank, fixed-volume collapse yields metrics with arbitrarily small positive flat-merger thresholds.
+\end{abstract}
+\maketitle
+
+\section{The question and conventions}
+Gromov asks in \emph{Four Lectures on Scalar Curvature}, \S4.1.4(a), when all connections in a curvature-bounded space $\U_{b_1}(k,X)$ become homotopic inside $\U_{b_2}(k,X)$ for $b_2>b_1$ \cite[p.~71]{Gromov2019}\cite[p.~218]{Gromov2021}. We study the path-component image for $X$ diffeomorphic to a sphere. For part (b), Corollary~\ref{cor:round-flow-homotopy} determines the maps on higher homotopy between strict subcritical round sublevels.
+The related $K$-area and curvature-gap literature measures small curvature in topologically essential bundles and its relation to scalar curvature \cite{Gromov2019,Listing}. Here the bundle is always the specified product bundle, while different flat gauge transforms are retained as separate points: the invariant records when their path components merge inside a bounded-curvature connection space. In particular, finite-rank torsion in $\pi_{2m}(U(m))$ enters even though this fixed bundle has trivial Chern classes. The Dirac estimates below use spectral-flow information along connection paths, not only a curvature gap for an individual bundle.
+Our small-curvature gauge construction uses the parallel transport and logarithmic patching of Listing \cite[Theorems~2.1 and~2.6]{ListingRelative}. We use these gauges to produce a continuous retraction and, at smaller curvature, a deformation within the original pointwise ceiling. Dayaprema and Waldron obtain a related flat retraction by Yang--Mills flow under a small Morrey-norm hypothesis \cite[Theorem~1.4]{DayapremaWaldron}. For odd round spheres, the Clifford bridge between flat connections and its curvature computation appear in Li--Su--Wang's spectral-flow proof of Llarull rigidity \cite[\S2]{LiSuWang}. The use of that bridge here is to merge flat classes at the target ceiling.
+Fix $n\ge3$, a smooth metric $g$ on a manifold identified with $S^n$, and the \emph{fixed} bundle $E_k=S^n\times\mathbb C^k$. No gauge quotient is taken. For a smooth unitary connection $A$ set
+\begin{equation}\label{eq:norm}
+ \|F_A\|_{\infty,g}=\sup_{x\in S^n}\sup_{\substack{\xi\text{ simple}\\|\xi|_g=1}}\|F_A(\xi)\|_{\op},
+ \qquad \U_b(g,k)=\{A:\|F_A\|_{\infty,g}\le b\}.
+\end{equation}
+The topology is $C^\infty$. For $0\le b_1<b_2$, let $P(g,k;b_1,b_2)$ mean that the image of $\pi_0\U_{b_1}(g,k)\to\pi_0\U_{b_2}(g,k)$ is a singleton. This is weaker than connectedness of the target. We write $d^u=d+u^{-1}du$ and use $c(v)c(w)+c(w)c(v)=-2g(v,w)$ for Clifford multiplication. For a matrix-valued one-form $a$ we separately set $\|a\|_{\infty,g}=\sup_{x,|v|_g=1}\|a_x(v)\|_{\op}$. If $g'=R^2g$, a $g'$-unit simple bivector is $R^{-2}$ times a $g$-unit one, so
+\begin{equation}\label{eq:scale}
+ \|F_A\|_{\infty,g'}=R^{-2}\|F_A\|_{\infty,g},
+ \qquad P(g',k;b_1,b_2)\Longleftrightarrow P(g,k;R^2b_1,R^2b_2).
+\end{equation}
+All geometric bounds below respect this scaling.
+
+\noindent\textbf{Main conclusions.}
+The main construction is Proposition~\ref{prop:polar-flatten}. In the polar family \eqref{eq:polar-metric}, radial and angular lengths change by reciprocal factors. The area of each meridional strip is preserved, so integration of the mixed curvature controls the transition between the two polar frames up to the full subcritical bound. In those frames, a curvature identity expresses the interpolated curvature as a convex combination of uniformly controlled two-forms. A cutoff near the poles costs arbitrarily little curvature, and a contraction of the transition map preserves its derivative bound. These steps apply to every connection in the polar sublevel. The round-to-polar curvature comparison transfers round paths to the polar ceiling, with the round sublevel contained in the polar sublevel at the same ceiling. Theorem~\ref{thm:polar-sharp} combines the polar source construction with flat-class separation and the Clifford bridge to obtain the exact two-parameter criterion in odd dimension $n=2m+1$ and rank $k\ge2^m$, including the target at equality.
+
+For arbitrary metrics, Theorem~\ref{thm:merger} describes the flat-source image by a subgroup and classwise merger costs. Theorem~\ref{thm:wide-retract} gives flat-class separation and a same-ceiling deformation for small curvature. Proposition~\ref{prop:cofinal} gives a finite sufficient target for each finite source, and Theorem~\ref{thm:odd-obstruction} supplies spectral-flow lower bounds in odd dimensions. In the first unstable even rank $k=m$ on $S^{2m}$, a characteristic bridge has ceiling at most $2/\alpha$ when $g\ge\alpha g_0$ (Proposition~\ref{prop:even-bridge}). Theorem~\ref{thm:collapse} and Corollary~\ref{cor:anybackground} use collapse in one angular direction to construct equal-volume metrics with opposite answers at a fixed positive target ceiling.
+
+The three-sphere Berger estimates are a specialized comparison example, not an exact formula for all paths. In particular, Theorem~\ref{thm:berger-strict} gives a strict rank-two lower gap for nonround Berger metrics; its compactness input remains a priority for independent expert review. The polar and Berger metrics are distinct families, and no polar exact value is transferred to the Berger case. A separate manuscript studies a fixed triaxial $S^3$ metric and an open neighborhood in the space of metrics for the rank-two fixed-endpoint minimax. The present paper neither uses that local attachment theorem nor asserts its conclusion for arbitrary metrics or ranks.
+
+On round spheres the pointwise curvature estimate for Yang--Mills flow extends the strong deformation to the full strict subcritical interval (Theorem~\ref{thm:round-flow}). The round rank-two three-sphere also admits a direct path through the closed critical sublevel (Proposition~\ref{prop:round-flow-critical}).
+
+The paper first develops the flat-component algebra, small-curvature retractions, and general finite-target bounds. It then treats the odd-dimensional spectral-flow bounds, the polar and round results, and the first-unstable even-rank constructions. The three-sphere comparisons and the scope of the remaining open problem come last.
+
+\section{Flat components and their merger levels}
+Fix $x_0\in S^n$ and write $\mathcal G_*=C^\infty_*(S^n,U(k))$ for smooth maps taking $x_0$ to $I$. For the explicit sphere coordinates used later, choose $x_0$ to be the north pole; the characteristic and Hopf-suspension maps then take the value $I$ there.
+\begin{proposition}\label{prop:flat}
+The map $u\mapsto d^u$ is a homeomorphism $\mathcal G_*\to\U_0(g,k)$. Hence $\pi_0\U_0(g,k)\cong G_k:=\pi_n(U(k))$. The rank-one space $\U_b(g,1)$ is convex for every $b\ge0$. In the stable range $n<2k$, $G_k$ is zero for even $n$ and $\Z$ for odd $n$; also $\pi_3(U(k))=\Z$ for $k\ge2$ and $\pi_4(U(2))=\Z/2$.
+\end{proposition}
+\begin{proof}
+A flat connection on the simply connected sphere has a unique based global parallel frame $T$, obtained by parallel transport; with $u=T^{-1}$ it is $d^u$. The Maurer--Cartan identity proves the converse. If $u^{-1}du=v^{-1}dv$, then $vu^{-1}$ is constant and hence $I$. Smooth dependence of transport on $A$, with spatial derivatives on a finite chart cover, gives continuity of the inverse. The homotopy assertions follow by smooth approximation, Bott periodicity and $U(k)\to U(k+1)\to S^{2k+1}$ \cite{Bott1959}. The determinant fibration and $SU(2)\cong S^3$ give $\pi_4(U(2))\cong\pi_4(S^3)=\Z/2$ \cite[Cor.~4J.4]{Hatcher}. A line connection is $d+i\alpha$ with curvature $i\,d\alpha$; its bound is convex in $\alpha$.
+\end{proof}
+\begin{remark}[Higher homotopy of the flat source]
+At any flat basepoint, the same mapping-space homeomorphism and based adjunction give $\pi_j\U_0(g,k)\cong\pi_{n+j}(U(k))$ for $j\ge1$. Corollary~\ref{cor:round-flow-homotopy} extends this identification to the strict subcritical round sublevels and their inclusion maps.
+\end{remark}
+
+For $a\in G_k$ choose a based representative $u_a$ and define
+\begin{equation}\label{eq:tau}
+ \tau_a(g,k)=\inf_{A_t:d\leadsto d^{u_a}}\max_t\|F_{A_t}\|_{\infty,g},\qquad
+ H_b(g,k)=\{a\in G_k:d\leadsto d^{u_a}\text{ inside }\U_b(g,k)\}.
+\end{equation}
+The paths are continuous in $C^\infty$. Homotopic representatives have flat-connected endpoints, so both definitions are representative independent.
+
+\begin{theorem}\label{thm:merger}
+$H_b$ is a subgroup of $G_k$, and the image of the flat source in $\pi_0\U_b(g,k)$ is naturally in bijection with the \emph{coset set} $G_k/H_b$. The costs satisfy
+\[
+ \tau_0=0,\qquad \tau_{-a}=\tau_a,\qquad
+ \tau_{a+c}\le\max\{\tau_a,\tau_c\}.
+\]
+The group $G_k$ is finitely generated. For any finite generating set $S$ (take $S=\{0\}$ if $G_k=0$),
+\begin{equation}\label{eq:T}
+ T(g,k):=\sup_{a\in G_k}\tau_a(g,k)=\max_{s\in S}\tau_s(g,k)<\infty.
+\end{equation}
+If $G_k\ne0$, flat-source success fails for $b<T$, holds for $b>T$, and holds at $b=T$ exactly when every generator $s\in S$ with $\tau_s=T$ has a path attaining its infimum. If $G_k=0$, flat-source success holds for every $b>0$.
+\end{theorem}
+\begin{proof}
+A fixed gauge map acts on connections on the same $E_k$ and preserves curvature. Gauge translation, concatenation and reversal of paths show that $H_b$ is a subgroup and give the strong triangle inequality after taking near-minimizers. Two flat endpoints in classes $a,c$ merge precisely when $c-a\in H_b$; no group structure on the entire target component set is asserted. For $k\ge2$, the determinant fibration identifies $G_k$ with $\pi_n(SU(k))$. The compact simply connected Lie group $SU(k)$ has finite CW type, so Serre's theorem gives finite generation \cite[Thm.~4.5.4]{MayPonto}; rank one is immediate. For each smooth $u_s$, the affine path $d+t u_s^{-1}du_s$ has finite ceiling. Every class is an integral combination of elements of $S$, giving \eqref{eq:T}. The strict and equality cases follow from the definition of an infimum and the criterion $H_b=G_k$.
+\end{proof}
+
+\begin{corollary}\label{cor:cyclic}
+Suppose $G_k\cong\Z/N$, $N>1$, and $N=\prod_p p^{e_p}$. Write $\Omega(N)=\sum_p e_p$ for the number of prime factors with multiplicity. Let $\lambda_{p,j}$ be the cost of a generator of the unique subgroup of order $p^j$. It is independent of the choice, and
+\[
+ 0<\lambda_{p,1}\le\cdots\le\lambda_{p,e_p}<\infty.
+\]
+If $a=\sum_pa_p$ with $a_p$ of order $p^{j_p}$, then $\tau_a=\max_p\lambda_{p,j_p}$. At target $b$, let $r_p(b)$ be the largest $j$ for which an order-$p^j$ element lies in $H_b$, taking $0$ if none does. The flat-source image has
+\begin{equation}\label{eq:count}\prod_p p^{e_p-r_p(b)}\end{equation}
+components. The complete flat-merger cost is
+\[
+ T(g,k)=\max_p\lambda_{p,e_p}.
+\]
+At $b=T$, merger occurs exactly when, for every prime attaining this maximum, a generator of its full $p$-primary subgroup has a path attaining its cost. More generally, membership at $b=\lambda_{p,j}$ is equivalent to path-infimum attainment for that primary class. There are at most $\Omega(N)$ distinct positive merger costs.
+\end{corollary}
+\begin{proof}
+Repeated use of the strong triangle inequality gives $\tau_{ra}\le\tau_a$ for every integer $r$. Generators of the same cyclic subgroup are integer multiples of one another, so they have the same cost. Chinese-remainder projections $r_pa=a_p$ show $\tau_{a_p}\le\tau_a$, and the strong triangle inequality gives the reverse maximum bound. Every subgroup of $\Z/N$ is the sum of its primary intersections, proving \eqref{eq:count}; taking generators of the full primary factors gives the displayed formula for $T$. At its endpoint, the factors with smaller costs already lie in $H_T$, while each maximizing factor lies there precisely when a representative path attains $T$. The strict positivity asserted here follows from the uniform separation bound proved in Theorem~\ref{thm:small} below. Crossing a distinct cost causes a strict increase of the subgroup, whether or not a path attains the cost at equality; a strict subgroup chain has length at most $\Omega(N)$.
+\end{proof}
+
+\begin{corollary}[Finite flat groups]\label{cor:finite-primary}
+If $G_k$ is finite and nontrivial, let $G_k=\bigoplus_p G_{k,p}$ be its primary decomposition. For $a=\sum_p a_p$ one has
+\[
+ \tau_a=\max_p\tau_{a_p},\qquad
+ H_b=\bigoplus_p(H_b\cap G_{k,p}),\qquad
+ |G_k/H_b|=\prod_p[G_{k,p}:H_b\cap G_{k,p}].
+\]
+There are at most $\Omega(|G_k|)$ distinct nonzero classwise costs. Their numerical values and endpoint attainment are not determined by this group-theoretic statement.
+\end{corollary}
+\begin{proof}
+Chinese-remainder integers project onto each primary factor, so $\tau_{a_p}\le\tau_a$ by the ultrametric inequality; applying the same inequality to $a=\sum_p a_p$ gives equality. The integer projections also preserve $H_b$, yielding its direct-sum decomposition and the index formula. Every distinct positive class cost causes a strict increase of $H_b$ as the ceiling passes it. Each strict increase consumes at least one prime factor of $|G_k|$.
+\end{proof}
+
+\begin{proposition}[Removing the central curvature]\label{prop:central}
+Let $\mathcal S_b(g,k)$ be the space of traceless $SU(k)$ connections on the same fixed product bundle, with curvature ceiling $b$, and put $r_k=2(1-1/k)$ for $k\ge2$. The canonical central contraction takes every $A\in\U_b(g,k)$ to a point of $\mathcal S_{r_kb}(g,k)$ along a path in $\U_{r_kb}(g,k)$ and fixes traceless connections. The factor $r_k$ is sharp for the pointwise traceless-projection inequality. In rank two it is a same-ceiling strong deformation retraction, compatible with all inclusions in $b$; thus $P(g,2;b_1,b_2)$ agrees with the corresponding component-image question in the traceless spaces. In higher rank no same-ceiling retraction is asserted.
+\end{proposition}
+\begin{proof}
+In the fixed trivialization write $A=d+B+i\vartheta I$ with $\operatorname{tr}B=0$. On a unit simple bivector $F_A=iH$ has Hermitian eigenvalues $\lambda_j\in[-b,b]$. Subtracting their mean produces the traceless curvature and
+\[
+ |\lambda_j-k^{-1}\textstyle\sum_\ell\lambda_\ell|
+ \le2(1-1/k)b=r_kb.
+\]
+Since $F_{d+B+i(1-t)\vartheta I}=(1-t)F_A+tF_{d+B}$, norm convexity controls the whole path. The diagonal matrix $i\operatorname{diag}(1,\ldots,1,-1)$ attains the factor. For $k=2$, a traceless curvature has eigenvalues $\pm i\lambda$ and the central part adds $iz$ to both; its norm is $\max\{|z+\lambda|,|z-\lambda|\}=|z|+\lambda$. Contracting $z$ therefore never increases the norm, proving the final assertion.
+\end{proof}
+
+\begin{corollary}[Comparison with the traceless problem]\label{cor:su-comparison}
+Write $P_{SU}(g,k;b_1,b_2)$ for the singleton-image condition for $\mathcal S_{b_1}(g,k)\hookrightarrow\mathcal S_{b_2}(g,k)$. With $r_k=2(1-1/k)$,
+\[
+ P(g,k;b_1,b_2)\ \Longrightarrow\ P_{SU}(g,k;b_1,r_kb_2).
+\]
+If $r_kb_1<b_2$ and $P_{SU}(g,k;r_kb_1,b_2)$ holds, then $P(g,k;b_1,b_2)$ holds. In rank two the two component-image conditions are equivalent at the \emph{same} source and target ceilings.
+\end{corollary}
+\begin{proof}
+Project a $U(k)$ target path between traceless endpoints by the central contraction; its new ceiling is at most $r_kb_2$. Conversely, project each $U(k)$ source connection along the path in Proposition~\ref{prop:central} inside $\U_{r_kb_1}\subset\U_{b_2}$, then join the projected endpoints by the assumed traceless target path. The rank-two statement follows from the same-ceiling strong deformation retraction.
+\end{proof}
+
+\begin{proposition}\label{prop:metric}
+If $cg\le g'\le Cg$ as quadratic forms, then
+\[
+ C^{-1}\tau_a(g,k)\le\tau_a(g',k)\le c^{-1}\tau_a(g,k),\qquad
+ C^{-1}T(g,k)\le T(g',k)\le c^{-1}T(g,k).
+\]
+Thus every classwise cost and $T$ are $C^0$-continuous in the smooth metric. Under the specified block inclusion $E_k\hookrightarrow E_{k+1}$, surjectivity of $G_k\to G_{k+1}$ implies $T(g,k+1)\le T(g,k)$. If $f:(S^n,g)\to(S^n,h)$ has degree $d$ and two-dilation
+\[
+ L_2(f;g,h)=\sup_{\substack{|\xi|_g=1\\\xi\text{ simple}}}|\Lambda^2df(\xi)|_h,
+\]
+then surjectivity of multiplication by $d$ on $G_k$ implies $T(g,k)\le L_2(f;g,h)T(h,k)$.
+\end{proposition}
+\begin{proof}
+The induced area norms satisfy $c|\xi|_g\le|\xi|_{g'}\le C|\xi|_g$. Compare the ceiling of the \emph{same} path on the same fixed bundle, then take infima and suprema. Block addition of a trivial line sends an $E_k$ path to a specified $E_{k+1}$ path with the same curvature norm. For the last claim, pull a target-sphere connection back to $f^*E_k$ and identify that pullback with the domain product bundle using its pulled-back product trivialization. The curvature is $f^*F_A$ and its norm grows by at most $L_2$. If $u$ is based at the target basepoint $y_0$ and $x_0$ is the domain basepoint, the pulled-back flat connection is represented by the \emph{based} map $x\mapsto u(f(x_0))^{-1}u(f(x))$: left multiplication by the constant $u(f(x_0))^{-1}$ leaves $(u\circ f)^{-1}d(u\circ f)$ unchanged. Precomposition by degree $d$, with this basepoint normalization, acts by multiplication by $d$ on $\pi_n(U(k))$. These are maps between separately specified spaces; their elements are never silently identified.
+\end{proof}
+
+\begin{proposition}[Transfer of the full component-image question]\label{prop:metric-transfer}
+Suppose $cg\le g'\le Cg$ for $0<c\le C$. If $Cb_1<cb_2$ and $P(g,k;Cb_1,cb_2)$ holds, then $P(g',k;b_1,b_2)$ holds. If $P(g,k;cb_1,Cb_2)$ fails, then $P(g',k;b_1,b_2)$ fails. Thus a success statement with strict room in both source and target bounds, and likewise a failure statement with strict room, persists under sufficiently small $C^0$ metric perturbations.
+\end{proposition}
+\begin{proof}
+The pointwise curvature comparison used in Proposition~\ref{prop:metric} gives
+\[
+\U_{b_1}(g',k)\subset\U_{Cb_1}(g,k),\quad
+\U_{cb_2}(g,k)\subset\U_{b_2}(g',k).
+\]
+These inclusions transfer a target path from $g$ to $g'$. For failure use
+\[
+\U_{cb_1}(g,k)\subset\U_{b_1}(g',k),\quad
+\U_{b_2}(g',k)\subset\U_{Cb_2}(g,k).
+\]
+A pair witnessing failure for the larger $g$-target still witnesses failure for $g'$. Choosing $c,C$ close to one proves the stability assertion with the stated strict margins.
+\end{proof}
+
+\begin{corollary}[Naturality of flat mergers]\label{cor:naturality}
+Let $i_k:G_k\to G_{k+1}$ be the map induced by the specified block inclusion. For every $a\in G_k$ and $b\ge0$,
+\[
+i_k(H_b(g,k))\subseteq H_b(g,k+1),\qquad
+\tau_{i_k(a)}(g,k+1)\le\tau_a(g,k).
+\]
+Consequently $i_k$ induces a map of coset sets $G_k/H_b(g,k)\to G_{k+1}/H_b(g,k+1)$, surjective when $i_k$ is surjective. In the stable range $n<2k$, the map on $G_k$ is an isomorphism and the classwise costs cannot increase with rank. If $f:(S^n,g)\to(S^n,h)$ has degree $d$ and two-dilation $L_2=L_2(f;g,h)$, then
+\[
+dH_b(h,k)\subseteq H_{L_2b}(g,k),\qquad
+\tau_{da}(g,k)\le L_2\tau_a(h,k).
+\]
+If multiplication by $d$ is onto $G_k$, a flat-source success at ceiling $b$ for $h$ transfers to a success at ceiling $L_2b$ for $g$. The surjectivity condition holds for $d=\pm1$ and, when $G_k$ is finite of exponent $E$, exactly when $\gcd(d,E)=1$.
+\end{corollary}
+\begin{proof}
+Block addition of a trivial line sends an $E_k$ connection path to an $E_{k+1}$ path with the same curvature ceiling and sends its flat gauge endpoint to $u\oplus1$. This proves the first two assertions and the induced coset map. The fibration $U(k)\to U(k+1)\to S^{2k+1}$ gives the stable-range statement. For pullback, first use $f^*E_k$ and then its pulled-back product trivialization to identify it with the domain product bundle. Curvature satisfies $F_{f^*A}=f^*F_A$, so the ceiling increases by at most $L_2$. The endpoint map $u\circ f$ is normalized at the domain basepoint by the constant left factor $u(f(x_0))^{-1}$, which changes no connection; its based class is $d[u]$. This proves the subgroup and cost assertions, including at a closed ceiling. Surjectivity then covers every domain flat class. The last algebraic criterion follows from the structure of finite abelian groups.
+\end{proof}
+
+\begin{corollary}[Stability away from merger levels]\label{cor:metric-stability}
+Suppose $G_k$ is finite and $b>0$ is distinct from every classwise cost $\tau_a(g,k)$. Then $H_b(g',k)=H_b(g,k)$ for all metrics $g'$ sufficiently close to $g$ in $C^0$. If also $0\le b_1<\epsilon_g$ as defined in \eqref{eq:epsilon} below and $b>b_1$, the cardinality of the source image in $\pi_0\U_b(g',k)$ is locally constant for the same fixed $b_1,b$, provided $g'$ is sufficiently close. No claim is made at a merger level.
+\end{corollary}
+\begin{proof}
+Since $G_k$ is finite, the distances from $b$ to its finitely many costs have a positive minimum. Proposition~\ref{prop:metric} keeps their strict order relative to $b$ under a small $C^0$ change of metric. Away from equality, $a\in H_b$ exactly when $\tau_a<b$, because a path with ceiling strictly between them exists by the definition of the infimum. The comparison constants $\alpha,\beta$ can be chosen continuously near $g$, so $b_1<\epsilon_{g'}$ persists. The same-ceiling deformation of Theorem~\ref{thm:small} below then identifies the source image with the flat-source coset set.
+\end{proof}
+
+\input{repair2026.tex}
+
+\section{A wider source-flattening estimate}
+Fix a unit round reference metric $g_0$ and choose $0<\alpha\le\beta$ such that $\alpha g_0\le g\le\beta g_0$. Put
+\begin{equation}\label{eq:epsilon}
+ C_0=61\sqrt3,\qquad \epsilon_g=\frac{\alpha}{3200\,\beta^2},\qquad
+ Q_g(b)=b+\frac{C_0^2\beta^2}{2\alpha}b^2.
+\end{equation}
+The improved same-ceiling constant $\epsilon_g$ is from
+Theorem~\ref{thm:wide-retract}; $C_0$ and $Q_g$ below control a
+\emph{different}, wider source-flattening path which may raise the ceiling.
+\begin{lemma}\label{lem:gauge}
+If $0\le b\le1/32$, every $A\in\U_b(g_0,k)$ has a global smooth unitary frame, chosen $C^\infty$-continuously in $A$, in which its connection form $a$ satisfies $\|a\|_{\infty,g_0}\le C_0b$. For flat $A$ the frame is parallel.
+\end{lemma}
+\begin{proof}
+Take antipodal points $N,S$ and radial parallel frames on balls of radius $2\pi/3$. The radial curvature formula and the round Jacobi field give $\|a_N(v)\|\le b\tan(\rho/2)|v|$, where $\rho=d_{g_0}(N,x)$, and the analogous estimate from $S$. Both forms are at most $\sqrt3b$ on the overlap. If $e_N=e_Sh$, the connection transformation law gives $\|dh\|\le2\sqrt3b$. Every overlap point can be joined to a fixed equatorial point $q$ by an equatorial segment of length at most $\pi$ and a meridional segment of length at most $\pi/6$ inside the overlap. Hence
+\[
+ \|h(q)^{-1}h(x)-I\|\le \frac{7\pi\sqrt3}{3}b<\frac12.
+\]
+The principal logarithm $L=\log(h(q)^{-1}h)$ is defined, with $\|L\|\le 2(7\pi\sqrt3/3)b$ and $\|dL\|\le4\sqrt3b$. Choose a radial cutoff $\chi$ equal to one for $\rho\le5\pi/12$, zero for $\rho\ge7\pi/12$, and $|d\chi|\le12/\pi$. Replacing the southern transition by $h(q)\exp(\chi L)$ patches a global frame: it equals $h$ on the inner band and is constant on the outer band. Differentiating the exponential of the skew-Hermitian $\chi L$ gives
+\[
+ \|a\|\le\sqrt3b+4\sqrt3b+(12/\pi)\,2(7\pi\sqrt3/3)b=61\sqrt3b.
+\]
+Radial transport, principal logarithm within this fixed norm ball, and patching depend continuously on $A$ with every derivative. For flat $A$, the radial forms and $dh$ vanish, so the patched frame is parallel.
+\end{proof}
+\begin{theorem}\label{thm:small}
+For $0\le b\le\epsilon_g$, the flat subspace $\U_0(g,k)$ is a strong deformation retract of $\U_b(g,k)$. Hence for every $0\le b_1\le\epsilon_g$ and $b_2>b_1$,
+\begin{equation}\label{eq:source-equal}
+ P(g,k;b_1,b_2)\Longleftrightarrow P(g,k;0,b_2).
+\end{equation}
+If $G_k\ne0$, the property fails whenever
+$b_1<b_2<1/[2\Delta_2(g,g_0)]$; if $G_k=0$, it holds for every
+$b_2>b_1$ with $b_1\le\epsilon_g$. For
+$b_1\le1/(32\beta)$, every source connection can be joined to
+some flat connection at the possibly larger ceiling $Q_g(b_1)$.
+\end{theorem}
+\begin{proof}
+The same-ceiling assertion and the strict flat separation follow from
+Theorem~\ref{thm:wide-retract}. The former identifies the source
+image with the flat-source image, proving \eqref{eq:source-equal};
+if $G_k=0$ this image is a singleton. For the wider source-flattening
+range, Lemma~\ref{lem:gauge} gives a continuously chosen frame with
+$A=A^\flat+a$, where $A^\flat$ is flat and
+$\|a\|_{\infty,g}\le K_gb_1$,
+$K_g=C_0\beta/\sqrt\alpha$. The interpolation
+$A_s=A^\flat+sa$ has
+\[
+ F_{A_s}=sF_A+s(s-1)a\wedge a,\qquad
+ \|F_{A_s}\|_{\infty,g}
+ \le sb_1+2s(1-s)K_g^2b_1^2\le Q_g(b_1).
+\]
+The resulting path may leave $\U_{b_1}$; its sole role is the
+explicit sufficient target $Q_g(b_1)$.
+\end{proof}
+In particular $\tau_a(g,k)\ge1/[2\Delta_2(g,g_0)]$
+for every nonzero $a$. Thus the classwise cost in
+Theorem~\ref{thm:merger} is a genuine translation-invariant ultrametric.
+
+\begin{corollary}[Homotopy persistence in the small-curvature range]\label{cor:small-homotopy}
+For $0\le b_1\le b_2\le\epsilon_g$, the inclusion
+$\U_{b_1}(g,k)\hookrightarrow\U_{b_2}(g,k)$ is a homotopy equivalence. In particular it induces bijections on components and isomorphisms on all based homotopy groups.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:small}, both spaces strongly deformation retract onto the common flat subspace, and the inclusion restricts to the identity there. The two retractions provide the required homotopy inverse.
+\end{proof}
+
+\begin{corollary}[Cyclic component count at a small positive source]\label{cor:small-cyclic-count}
+Suppose $G_k\cong\mathbb Z/N$, $N>1$, with the notation of Corollary~\ref{cor:cyclic}. For every $0\le b_1\le\epsilon_g$ and $b_2>b_1$, the image of
+$\pi_0\U_{b_1}(g,k)\to\pi_0\U_{b_2}(g,k)$ has exactly
+$\prod_p p^{e_p-r_p(b_2)}$ elements. This counts the image, not necessarily all components of the target.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:small} deforms the source to its flat subspace within the source ceiling. Its image at level $b_2$ therefore equals the flat-source image, counted in Corollary~\ref{cor:cyclic}.
+\end{proof}
+
+\section{Finite target ceilings and general bounds}
+Choose smooth based maps $u_1,\ldots,u_s:S^n\to U(k)$ representing a finite generating set of $G_k$; when $G_k=0$ take $s=1$ and $u_1=I$. For this choice define the finite flat-bridge ceiling
+\[
+ B_0(g,k)=\frac12\max_{1\le j\le s}
+ \left(\sup_{x,\,|v|_g=1}\|u_j^{-1}du_j(v)\|_{\op}\right)^2.
+\]
+The value depends on the chosen generators and is used only as an upper bound.
+\begin{proposition}\label{prop:cofinal}
+For every fixed $g,k$ and finite source bound $b_1$, there is a finite, generally nonsharp $M(g,k;b_1)$ such that $P(g,k;b_1,b_2)$ holds whenever $b_2>b_1$ and $b_2\ge M(g,k;b_1)$. The choices can be made with $M(R^2g,k;R^{-2}b_1)=R^{-2}M(g,k;b_1)$.
+\end{proposition}
+\begin{proof}
+The affine path for each chosen $u_j$ has ceiling at most $\frac12 L_j^2$, where $L_j=\sup_{|v|_g=1}\|u_j^{-1}du_j(v)\|$. Translation and concatenation give the common ceiling $B_0(g,k)$ joining every flat connection to $d$.
+
+For the nonflat source choose finitely many precompact normal balls $U_i$ and a smooth nonnegative partition of unity $\chi_i$ with $K_i:=\operatorname{supp}\chi_i\Subset U_i$. Radial parallel transport for $A\in\U_{b_1}$ gives local unitary frames $e_i^A$. The radial curvature integral and the bounded Jacobi fields on these fixed balls imply a uniform bound $\|a_i^A\|\le a_0:=Rb_1$ for their connection forms, where $R$ depends only on the cover and $g$. On overlaps write $e_j^A=e_i^Ah_{ij}^A$. The connection transformation law gives $\|dh_{ij}^A\|\le2a_0$. Restricted to the finitely many compact overlap sets $K_i\cap K_j$, the tuple $(h_{ij}^A)_{ij}$ is uniformly bounded and equicontinuous. Arzel\`a--Ascoli therefore supplies a finite uniform $1/4$-net of tuples, chosen from \emph{actual} connections $A^{(q)}\in\U_{b_1}$. Fix a global smooth unitary frame $f^{(q)}$ for each of these finitely many references.
+
+Given $A$, select $q$ whose transition tuple is within $1/4$ of that of $A$. Let $T_i$ be the unitary bundle map taking $e_i^{A^{(q)}}$ to $e_i^A$ on $U_i$, and form $T=\sum_i\chi_i T_i$. At a point with $\chi_p>0$, the matrix of $T$ in the two $p$-th radial frames is
+\[
+ T_p=\sum_j\chi_j h_{pj}^A(h_{pj}^{A^{(q)}})^{-1}.
+\]
+Every nonzero summand is evaluated on $K_p\cap K_j$, hence $\|T_p-I\|\le1/4$, its smallest singular value is at least $3/4$, and $\|T_p\|\le1$. If $H=\sup_{x,|v|_g=1}\sum_i|d\chi_i(v)|$, then $\|dT_p\|\le H+4a_0$ on this region. The polar factor $Q=T(T^*T)^{-1/2}$ is a globally defined smooth unitary map between the two fixed copies of $E_k$. Differentiating the inverse square root through its resolvent integral, with the singular-value bound $3/4$, gives the safe estimate $\|dQ_p\|\le10(H+4a_0)$. Since there are finitely many reference frames, their matrices in the radial frames and their first derivatives on each $K_i$ have a common finite bound $D$. The global frame $Qf^{(q)}$ consequently has connection one-form bounded by some
+\[
+ C(g,k;b_1)\le D+10H+41Rb_1<\infty.
+\]
+The selected frame may depend discontinuously on $A$, which suffices because each source connection is joined by its own path.
+
+The affine path $A^\flat+ta$ has curvature ceiling at most $b_1+\frac12 C^2$. Concatenate it with a flat bridge at $B_0$ and take $M=\max\{B_0,b_1+\frac12C^2\}$. Using the same cover, reference connections, and generators after $g\mapsto R^2g$ scales $B_0$ by $R^{-2}$ and $C$ by $R^{-1}$.
+\end{proof}
+\begin{corollary}[General bounds for all spheres]\label{cor:general-bounds}
+Let $\alpha g_0\le g\le\beta g_0$ and $n\ge3$. If $G_k=0$, then $P(g,k;0,b_2)$ holds for every $b_2>0$, and the same is true for $0\le b_1\le\epsilon_g$ and $b_2>b_1$. If $G_k\ne0$, then $P(g,k;b_1,b_2)$ fails whenever $0\le b_1<b_2<1/(2\beta)$; the sharper metric-specific bound is $b_2<1/[2\Delta_2(g,g_0)]$. For every $k$, flat-source success holds for $b_2\ge B_0$, small-source success holds for $b_1\le1/(32\beta)$ and $b_2\ge\max\{Q_g(b_1),B_0\}$ with $b_2>b_1$, and Proposition~\ref{prop:cofinal} supplies a finite sufficient target for every fixed finite $b_1$. These bounds do not compute the intervening thresholds.
+\end{corollary}
+\begin{proof}
+The flat source is connected when $G_k=0$ by Proposition~\ref{prop:flat}; Theorem~\ref{thm:small} transfers this to the stated small positive sources and gives the separation range when $G_k\ne0$. The paths at $B_0$ and $Q_g(b_1)$ in the preceding proof and Theorem~\ref{thm:small} give the success ranges.
+\end{proof}
+\subsection{An exact restricted comparison path}
+\begin{proposition}[A restricted path minimax]\label{prop:scalar-path}
+On any metric sphere $(S^n,g)$ with $n\ge3$, fix a smooth $u:S^n\to SU(2)$, put $\omega=u^{-1}du$, and let $D_2(u;g)$ be the maximum two-dilation of $u$ into the unit round $SU(2)$. Among paths $A_t=d+f_t\omega$ with smooth real functions $f_t$, $f_0=0$, and $f_1=1$, the least possible curvature ceiling is $D_2(u;g)/2$, attained by $f_t\equiv t$. The functions may vary spatially; the conclusion makes no claim about other connection paths.
+\end{proposition}
+\begin{proof}
+For $f=f_t$, the Maurer--Cartan identity gives
+\[
+ F_{d+f\omega}(v,w)=df(v)\omega(w)-df(w)\omega(v)
+ +f(f-1)[\omega(v),\omega(w)].
+\]
+In $\mathfrak{su}(2)$, the commutator is orthogonal to the span of its two arguments and has norm twice their area. The first two terms lie in that span. At each point $x$, continuity in $t$ supplies a time $t_x$ with $f_{t_x}(x)=1/2$, so the curvature norm there is at least one half of the two-dilation at $x$. Taking the supremum over $x$ proves the lower bound. The spatially constant affine choice eliminates the $df$ terms and attains it.
+\end{proof}
+
+\section{Odd-dimensional spheres in stable rank}
+Let $n=2m+1\ge3$ and $k\ge m+1$. For an auxiliary metric $h$ on the same sphere recall
+\[
+ \Delta_2(g,h)=\sup_{\substack{|\xi|_h=1\\\xi\text{ simple}}}|\xi|_g,
+ \qquad
+ \mu(h)=\lambda_1\bigl(d_h^*d_h+\Scal_h/4\bigr),
+\]
+and define
+\begin{equation}\label{eq:kappa-odd}
+ \kappa_n(g)=\sup_{\min\Scal_h>0}
+ \frac{\min\Scal_h}{2n(n-1)\Delta_2(g,h)},\qquad
+ \kappa_n^{\mathrm{Sch}}(g)=\sup_{\mu(h)>0}
+ \frac{2\mu(h)}{n(n-1)\Delta_2(g,h)}.
+\end{equation}
+Both suprema range over smooth metrics $h$ on $S^n$. The scalar operator in $\mu(h)$ is defined using the nonnegative Laplacian. These quantities have curvature units and scale by $R^{-2}$ under $g\mapsto R^2g$.
+
+\begin{lemma}[The gauge-endpoint spectral-flow integer]\label{lem:odd-sf}
+Let $n=2m+1\ge3$, $k\ge m+1$, and let $h$ be a metric on $S^n$ with $\mu(h)>0$. For a smooth based $u:S^n\to U(k)$ and \emph{any smooth path $A_t$ of connections on the fixed product bundle from $d$ to $d^u$}, the twisted Dirac family has
+\[
+ \operatorname{sf}(D_{A_t,h})=\pm[u]\in\Z,
+\]
+where the sign depends only on the orientation and spectral-flow convention. Thus it is nonzero when $[u]\ne0$. The endpoints are connections on the same fixed product bundle and their Dirac operators are unitarily conjugate.
+\end{lemma}
+\begin{proof}
+The endpoint operators are invertible by $\mu(h)>0$, the flat twisted Weitzenb\"ock identity, and Kato's inequality. For a path $A_t$, the spectral-flow formula of B\"ar--Ziemke \cite[Main Theorem]{BarZiemke} reads
+\[
+\operatorname{sf}(D_{A_t,h})
+=-\int_{S^n}\widehat A(TS^n,h)\wedge\operatorname{ch}_{\mathrm{odd}}(A_t)
+  +\xi(D_{d^u,h})-\xi(D_{d,h}).
+\]
+The endpoint operators are conjugate by the specified gauge map $u$ and hence isospectral, so the two $\xi$-terms cancel. The affine space of all unitary connections on this fixed bundle contracts any path from $d$ to $d^u$, with endpoints fixed, to $d+t u^{-1}du$. Spectral flow is invariant under this homotopy because the endpoints stay invertible; no curvature bound is needed during the homotopy. It therefore suffices to compute the affine path. Example~1 of \cite{BarZiemke} gives its degree-$n$ odd Chern term as
+\[
+ \frac{(-1)^m m!}{(2m+1)!(2\pi i)^{m+1}}
+ \operatorname{tr}\bigl((u^{-1}du)^{2m+1}\bigr).
+\]
+Every positive-degree $\widehat A$ component below degree $n$ is exact on $S^n$, while each lower odd-Chern component is closed \cite[Prop.~1.2]{Getzler}. Their products therefore integrate to zero. Getzler's Bott-generator calculation \cite[Prop.~1.4]{Getzler}, with the displayed normalization, identifies the remaining top integral with $\pm[u]$ in the stable group $\pi_n(U(k))\cong\Z$. The block inclusion into a larger stable unitary group leaves the trace form unchanged, so the statement holds already at every $k\ge m+1$. By the fixed-endpoint homotopy, this computes the spectral flow of the original arbitrary path as well.
+\end{proof}
+
+\begin{theorem}\label{thm:odd-obstruction}
+For every smooth $g$ on $S^{2m+1}$ and every $k\ge m+1$,
+\[
+ 0<\frac1{2\Delta_2(g,g_0)}\le\kappa_n(g)
+ \le\kappa_n^{\mathrm{Sch}}(g)<\infty.
+\]
+For every $0\le b_1<b_2<\kappa_n^{\mathrm{Sch}}(g)$, the image of $\pi_0\U_{b_1}(g,k)$ in $\pi_0\U_{b_2}(g,k)$ has infinitely many elements. No assertion at $b_2=\kappa_n^{\mathrm{Sch}}(g)$ follows from this theorem. In particular, the obstruction is positive for every $g$, regardless of the sign of $\Scal_g$.
+\end{theorem}
+\begin{proof}
+For a smooth $A$ the twisted Weitzenb\"ock identity, in the Clifford convention of Section~1, and the curvature comparison give the quadratic-form estimate
+\[
+ \langle D_{A,h}^2\psi,\psi\rangle
+ \ge\int\bigl(|\nabla^{A,h}\psi|^2+\Scal_h|\psi|^2/4\bigr)dV_h
+ -\tbinom n2\Delta_2(g,h)\|F_A\|_{\infty,g}\|\psi\|_2^2.
+\]
+Kato's inequality $|d|\psi||\le|\nabla^{A,h}\psi|$ and the Rayleigh characterization of $\mu(h)$ imply
+\begin{equation}\label{eq:odd-gap}
+ D_{A,h}^2\ge
+ \bigl(\mu(h)-\tbinom n2\Delta_2(g,h)\|F_A\|_{\infty,g}\bigr)I.
+\end{equation}
+The same estimate with $\mu(h)\ge\min\Scal_h/4$ gives the first supremum in \eqref{eq:kappa-odd}. For a target strictly below either relevant ratio, every twisted Dirac operator along a bounded connection path is invertible.
+
+The stability range $n<2k$ and Bott periodicity identify $G_k=\pi_n(U(k))$ with $\Z$. If flat endpoints from distinct integer classes joined inside such a target, gauge translation on the \emph{same fixed bundle} would give a path from $d$ to $d^u$, with $[u]\ne0$. Smooth its parameter inside the strict invertibility region; its spectral flow is zero because every operator on the path is invertible. Lemma~\ref{lem:odd-sf} makes the spectral flow of \emph{that same path} equal to $\pm[u]\ne0$, a contradiction. The conclusion holds for every integer class, giving infinitely many distinct source-image components.
+
+The round auxiliary metric has $\min\Scal_{g_0}=n(n-1)$ and proves the positive lower bound. The inequality $\kappa_n^{\mathrm{Sch}}\ge\kappa_n$ follows from $\mu(h)\ge\min\Scal_h/4$. Each nonzero stable class has a smooth representative and its affine Maurer--Cartan bridge has finite ceiling. If either supremum exceeded that ceiling, the just-proved obstruction would contradict the bridge; hence both are finite. Scaling follows directly from $\Delta_2(R^2g,h)=R^2\Delta_2(g,h)$.
+\end{proof}
+
+\begin{proposition}[A conformal auxiliary-metric restriction]\label{prop:odd-conformal}
+Let $n=2m+1\ge3$ and suppose an auxiliary metric $h_0$ on $S^n$ has constant scalar curvature $s_0$ and pointwise two-area distortion from $h_0$ to the curvature-measuring metric $g$ equal to the same constant $D=\Delta_2(g,h_0)$. For a smooth conformal metric $h=e^{2f}h_0$ with $\mu(h)>0$,
+\[
+ s_0>0,\qquad
+ \frac{2\mu(h)}{n(n-1)\Delta_2(g,h)}
+ \le\frac{s_0}{2n(n-1)D},
+\]
+with strict inequality if $f$ is nonconstant. Thus conformally changing an auxiliary metric satisfying these two constancy assumptions cannot improve its contribution to $\kappa_n^{\mathrm{Sch}}(g)$.
+\end{proposition}
+\begin{proof}
+Replace $h_0$ by $e^{2\min f}h_0$ and $f$ by $f-\min f$; this leaves $h$ fixed and both $s_0$ and $D$ acquire the same factor. We may therefore normalize $\min f=0$. The pointwise distortion is $e^{-2f}D$, hence $\Delta_2(g,h)=D$. In the Rayleigh quotient for $\mu(h)$ use $\varphi=e^{-(n-2)f/2}$. The conformal scalar-curvature formula and integration of its Laplacian term on the closed sphere give
+\[
+ \int\bigl(|d\varphi|_h^2+\tfrac14\Scal_h\varphi^2\bigr)dV_h
+ =\frac{s_0}{4}\vol(h_0)-\frac{n-2}{4}\int|df|_{h_0}^2dV_{h_0},
+ \quad
+ \int\varphi^2dV_h=\int e^{2f}dV_{h_0}\ge\vol(h_0).
+\]
+Since $\mu(h)>0$, the first integral is positive, forcing $s_0>0$. The two displays yield $\mu(h)\le s_0/4$, strictly when $f$ is nonconstant, and prove the claim.
+\end{proof}
+
+For the next upper bound let $r_-(g;g_0)$ and $r_+(g;g_0)$ be respectively the minimum and maximum of $|\xi|_g$ over all $g_0$-unit simple bivectors on $S^n$. They are positive and finite; $r_+=\Delta_2(g,g_0)$.
+\begin{theorem}\label{thm:odd-clifford}
+If $n=2m+1\ge3$ and $k\ge2^m$, then for every metric $g$,
+\[
+ P(g,k;0,b_2)\text{ fails if }0<b_2<\frac1{2r_+(g;g_0)},
+ \qquad
+ P(g,k;0,b_2)\text{ holds if }b_2\ge\frac1{2r_-(g;g_0)}.
+\]
+For $g=R^2g_0$ the two bounds coincide. Theorem~\ref{thm:polar-sharp} gives the full subcritical-source criterion for this metric and its polar generalization. The lower bound of Theorem~\ref{thm:odd-obstruction} also applies in the intermediate stable ranks $m+1\le k<2^m$.
+\end{theorem}
+\begin{proof}
+On the complex half-spinor space $S^+$ of $\mathbb R^{2m+2}$, of dimension $2^m$, choose skew-Hermitian Clifford multiplication $c$ with $c(v)c(w)+c(w)c(v)=-2\langle v,w\rangle$. At a north pole $e$ define the based unitary map
+\[
+ u(x)=-c(e)c(x)|_{S^+},\qquad x\in S^{2m+1}.
+\]
+Replacing $c$ by $i$ times Getzler's self-adjoint generators identifies this map with his Bott generator, up to a constant unitary change of basis \cite[Prop.~1.4]{Getzler}. In the stable range its class generates $\pi_n(U(2^m))=\Z$, and the specified block inclusion preserves that generator in $U(k)$. We record the curvature bound for the standard affine path used in \cite[\S2, Eq.~(2.7) in the preprint]{LiSuWang}. For tangent $v$, $\|du_x(v)\|_{\op}=|v|_{g_0}$, and hence $\omega=u^{-1}du$ satisfies $\|[\omega(v),\omega(w)]\|_{\op}\le2$ on a round-orthonormal pair. The path $d+t\omega$ has $F=t(t-1)\omega\wedge\omega$ and round ceiling at most $1/2$. A $g$-unit simple bivector has round area at most $1/r_-$, so the same path has $g$ ceiling at most $1/(2r_-)$. Gauge translations and concatenations join all flat classes there. The lower bound uses Theorem~\ref{thm:odd-obstruction} with $h=g_0$ and $r_+=\Delta_2(g,g_0)$.
+
+For $g=R^2g_0$, both area factors equal $R^2$, and the explicit bridge includes the equality endpoint.
+\end{proof}
+
+\begin{proposition}[A limit of phase-collapse bridges]\label{prop:odd-phase}
+Let $M^{2m+1}$ be a smooth manifold with a nowhere-zero vector field $K$, let $u:M\to U(k)$ be smooth, and put $\omega=u^{-1}du$. If $F_{d+\omega/2}(K,\cdot)=0$ everywhere, then $\operatorname{tr}(\omega^{2m+1})=0$ pointwise. Consequently, when $M=S^{2m+1}$ and $k\ge m+1$, this condition forces the based class of $u$, after normalization by constant left multiplication, to vanish in $\pi_{2m+1}(U(k))$. In particular a nonzero stable class has no affine bridge whose curvature annihilates a nowhere-zero direction globally.
+
+More precisely, on $S^{2m+1}\subset\mathbb C^{m+1}$ take the Hopf field $K_z=iz$, a metric $g$, and a fixed smooth $u:S^{2m+1}\to U(k)$ representing a nonzero stable class, with $k\ge m+1$. For its affine path $A_t=d+t u^{-1}du$ put
+\[
+ h_\varepsilon=g-(1-\varepsilon^2)
+ \frac{g(K,\cdot)\otimes g(K,\cdot)}{g(K,K)},\qquad
+ \widehat h_\varepsilon=\varepsilon^{-2/n}h_\varepsilon.
+\]
+Then $\vol(\widehat h_\varepsilon)=\vol(g)$ and, for this \emph{fixed} $u$ and affine path, there are positive finite constants $c(u,g),C(u,g)$ such that its ceiling in $\widehat h_\varepsilon$ lies between $c(u,g)\varepsilon^{2/n-1}$ and $C(u,g)\varepsilon^{2/n-1}$. This does not bound the infimum over all representatives or all paths.
+\end{proposition}
+\begin{proof}
+Write $\omega=u^{-1}du$. The Maurer--Cartan identity gives $F_{A_{1/2}}=-\omega\wedge\omega/4$. If its contraction with $K$ vanished, $X=\omega(K)$ would commute with every $\omega(V)$. In the alternating trace of $\omega^{2m+1}(K,V_1,\ldots,V_{2m})$, cyclicity of trace and commutation with $X$ make a cyclic shift of the $2m$ remaining factors leave the trace unchanged, while its alternating sign is $(-1)^{2m-1}=-1$. Thus this top trace form vanishes pointwise. The normalized top odd Chern integral detects the nonzero stable class \cite{Getzler}, a contradiction.
+
+The $h_\varepsilon$ area of a $g$-unit plane containing $K$ is $\varepsilon$, and every $g$-unit simple area shrinks by at most this factor. Some $F_{A_{1/2}}(K,V)$ is nonzero, so the fixed path ceiling in $h_\varepsilon$ is bounded above and below by positive constants times $\varepsilon^{-1}$. Its volume density is $\varepsilon$ times that of $g$; multiplying the metric by $\varepsilon^{-2/n}$ restores volume and multiplies curvature norms by $\varepsilon^{2/n}$.
+\end{proof}
+
+\input{polar2026.tex}
+\input{round-flow2026.tex}
+
+\section{First-unstable even ranks and fixed-volume collapse}
+For $m\ge2$, the last-column fibration and top Chern-number integrality give
+\begin{equation}\label{eq:factorial}
+ \pi_{2m}(U(m))\cong\Z/m!,\qquad \pi_{2m}(U(m+1))=0
+\end{equation}
+\cite[Prop.~4.2]{AdemDavisUnlu}. The first group is unstable torsion and cannot be replaced by the stable value. On $S^{2m}=\{(y,z)\in\mathbb R\oplus\mathbb C^m:y^2+|z|^2=1\}$ the characteristic map
+\begin{equation}\label{eq:u}
+ u_m(y,z)=I-\frac{2zz^*}{(1-iy)^2}
+\end{equation}
+is a smooth unitary generator. Indeed, if $z=r\zeta$, it acts as $-((1+iy)/(1-iy))^2$ on $\mathbb C\zeta$ and as $I$ on its orthogonal complement. It is the equatorial transition of $U(m)\to U(m+1)\to S^{2m+1}$, whose connecting map is onto by \eqref{eq:factorial}; see also \cite[\S3]{PuttmannRigas}.
+
+\begin{corollary}[Adjacent-rank contrast]\label{cor:adjacent-rank}
+Let $m\ge2$ and $g$ be any metric on $S^{2m}$, with
+$\alpha g_0\le g\le\beta g_0$. For
+$0\le b_1<b_2<1/(2\beta)$, the condition $P(g,m;b_1,b_2)$ fails,
+whereas $P(g,m+1;0,b_2)$ holds. If in addition $b_1\le\epsilon_g$,
+then $P(g,m+1;b_1,b_2)$ holds. At $0\le b\le\epsilon_g$,
+the whole rank-$m$ space $\U_b(g,m)$ has exactly $m!$ components
+and the whole rank-$(m+1)$ space $\U_b(g,m+1)$ is connected.
+\end{corollary}
+\begin{proof}
+Equation~\eqref{eq:factorial} and Theorem~\ref{thm:small} identify the low-curvature components with their flat-source classes. Distinct rank-$m$ flat classes cannot merge below $1/(2\beta)$ by Theorem~\ref{thm:wide-retract}; the rank-$(m+1)$ flat source has one component. For $b_1\le\epsilon_g$, the same-ceiling deformation retracts the entire source onto the flat subspace, giving the remaining assertions. The rank-$m$ and rank-$(m+1)$ connection spaces are kept distinct throughout.
+\end{proof}
+
+\begin{proposition}\label{prop:even-bridge}
+For $m\ge2$ and $g\ge\alpha g_0$, the affine path $d+t u_m^{-1}du_m$ has curvature ceiling at most $2/\alpha$. Its ceiling is exactly $2$ for $g_0$ and exactly $2/R^2$ for $R^2g_0$. Hence $P(g,m;0,b_2)$ holds whenever $b_2\ge2/\alpha$. For $0<b_1\le1/(32\beta)$ it also holds if $b_2>b_1$ and $b_2\ge\max\{Q_g(b_1),2/\alpha\}$. These are upper bounds on the unrestricted merger cost.
+\end{proposition}
+\begin{proof}
+Put $y=\cos\theta$, $z=\sin\theta\,\zeta$, $|\zeta|=1$, and $\lambda(y)=-((1+iy)/(1-iy))^2$. Then $u_m=I+(\lambda-1)\zeta\zeta^*$ and $\sigma=2\sin\theta/(1+y^2)\le2$. The radial derivative of $u_m$ has operator norm $2\sigma$; the angular derivative acts only on the direction of $\zeta$ orthogonal to its phase. In the splitting $\mathbb C\zeta\oplus\zeta^\perp$, a direct differentiation of this displayed formula writes $\omega=u_m^{-1}du_m$ on a round tangent vector $v=a\partial_\theta+X$ as
+\[
+ \omega(v)=\sigma M\left(-a,\frac{\lambda-1}{\sigma}V_\perp\right),\qquad
+ M(a,p)=\begin{pmatrix}2ia&-p^*\\p&0\end{pmatrix},
+\]
+where $V=d\zeta(X)$ and $V_\perp$ is its projection to $\zeta^\perp$. The real-linear map in the argument of $M$ is length nonincreasing: $|\lambda-1|/\sigma=\sin\theta$ and $\sin\theta|V_\perp|\le|X|_{g_0}$. It therefore does not increase the area of a simple two-vector.
+
+For completeness, $\|[M(v),M(w)]\|_{\op}\le2|v\wedge w|$ on $\mathbb R\oplus\mathbb C^{m-1}$. To see this, take the Hermitian Rayleigh quotient of $i[M(v),M(w)]$ in a unit vector $\xi$, rotate its last $m-1$ coordinates so that $\xi=(s,h,0,\ldots,0)$ with $s,h\ge0$, $s^2+h^2=1$, and write the first coordinate of $p$ as $x+iy$. Half that Rayleigh quotient is the real two-form
+\[
+ 2sh\,da\wedge dx+(s^2-h^2)\,dx\wedge dy
+ +s^2\sum_{j=2}^{m-1}dx_j\wedge dy_j.
+\]
+Its comass is one on the first three-dimensional block, because $(2sh)^2+(s^2-h^2)^2=1$, and at most one on the remaining block. Taking the supremum of the Rayleigh quotient proves the claim. Consequently $\|[\omega(v),\omega(w)]\|_{\op}\le2\sigma^2\le8$ on round-orthonormal $v,w$. The Maurer--Cartan identity and $t(1-t)\le1/4$ give the round curvature ceiling $2$.
+
+At the equator, $\sigma=2$. A radial unit vector and a horizontal angular unit vector map to orthonormal arguments of $M$ whose commutator has norm $2$; thus the ceiling of this \emph{particular path} attains $2$ at $t=1/2$. Scaling gives $2/R^2$, and $g\ge\alpha g_0$ gives $2/\alpha$. Since $u_m$ generates the cyclic group \eqref{eq:factorial}, translated copies of this path merge every flat class. The final positive-source statement follows by first flattening at ceiling $Q_g(b_1)$ in Theorem~\ref{thm:small}.
+\end{proof}
+
+\begin{proposition}[A Hopf-suspension bridge on $S^4$]\label{prop:hopf-four}
+Identify $S^4$ with $\{(q,t)\in\mathbb H\oplus\mathbb R:|q|^2+t^2=1\}$. The map
+\[
+u(q,t)=\sin(\pi t/2)+\frac{\cos(\pi t/2)}{1-t^2}\,q i\bar q
+\]
+extends smoothly over $t=\pm1$, takes values in $SU(2)$, and represents the nonzero class of $\pi_4(U(2))$. Its affine bridge $d+s u^{-1}du$ has ceiling at most $2/\alpha$ when $g\ge\alpha g_0$, and exactly $2/R^2$ when $g=R^2g_0$. On the round sphere every scalar gauge-form path $d+f_su^{-1}du$ has ceiling at least $2/R^2$. The same lower bound holds for the scalar gauge-form paths associated with any smooth separated suspension
+\[
+u_\psi(\theta,p)=\cos\psi(\theta)+\sin\psi(\theta)\,p i p^{-1},
+\quad\psi(0)=0,\quad\psi(\pi)=\pi.
+\]
+The restricted optimality does not determine the infimum over arbitrary connection paths.
+\end{proposition}
+\begin{proof}
+Write $q=\sin\theta\,p$ and $t=\cos\theta$. Then $u=\cos\phi(\theta)+\sin\phi(\theta)\,p i p^{-1}$ with $\phi(\theta)=\frac\pi2(1-\cos\theta)$. The coefficient $\cos(\pi t/2)/(1-t^2)$ has removable singularities with limit $\pi/4$ at both poles; the displayed Cartesian formula is therefore smooth. It is a reparametrized suspension of the Hopf map, representing the nonzero element of $\pi_4(S^3)=\Z/2$ \cite[Cor.~4J.4]{Hatcher}. The determinant fibration identifies this with the nonzero element of $\pi_4(U(2))$.
+
+The round metric is $d\theta^2+\sin^2\theta\,g_{S^3}$. The radial derivative of $u$ has length $|\phi'|=(\pi/2)\sin\theta<2$. On horizontal unit vectors the Hopf map has differential of norm $2$, so the angular differential of $u$ has norm at most $2\sin\phi/\sin\theta\le2$. The last inequality follows from $\sin(\pi z/2)\ge z$ for $z=|\cos\theta|\in[0,1]$. Radial and angular images are orthogonal. Hence $D_2(u;g_0)\le4$, with equality at the equator in the two horizontal directions. Proposition~\ref{prop:scalar-path} gives an attained scalar-path ceiling $D_2/2=2$, and metric comparison gives $2/\alpha$. For any $\psi$ as stated, some interior latitude has $\psi=\pi/2$; there the two horizontal directions have image area $4/\sin^2\theta\ge4$. The same restricted minimax proposition yields the claimed lower bound after scaling by $R^{-2}$.
+\end{proof}
+
+\begin{proposition}[A phase-shrunk comparison family]\label{prop:phase-shrink}
+Let $K_{(y,z)}=(0,iz)$ and $\eta=g_0(K,\cdot)$ on $S^{2m}\subset\mathbb R\oplus\mathbb C^m$. For $0<\varepsilon\le1$ put $g_\varepsilon=g_0-(1-\varepsilon^2)\eta\otimes\eta$. Its optimal lower comparison factor against $g_0$ is $\varepsilon^2$, but the affine characteristic bridge from Proposition~\ref{prop:even-bridge} has ceiling exactly $2$ in every $g_\varepsilon$. Thus the comparison upper bound $2/\varepsilon^2$ can be arbitrarily loose for this path, without computing the unrestricted merger threshold.
+\end{proposition}
+\begin{proof}
+Since $|K|_{g_0}^2=|z|^2$, the $g_0$-relative eigenvalue along $K$ is $\varepsilon^2+(1-\varepsilon^2)y^2$ and every orthogonal eigenvalue is one. The characteristic map $u_m$ is invariant under $z\mapsto e^{it}z$, so its affine-path curvature annihilates $K$. Projection onto $K^\perp$ cannot increase the norm of a simple bivector from $g_\varepsilon$ to $g_0$; the round ceiling $2$ therefore persists as an upper bound. At the equator, the radial and complex-horizontal vectors giving equality in Proposition~\ref{prop:even-bridge} lie in $K^\perp$ and retain their round lengths, giving equality.
+\end{proof}
+
+Let $g_0$ be unit round, $K_{(y,z)}=(0,iz)$, $r=|z|$, $\eta=g_0(K,\cdot)$, and choose smooth $\chi:[0,\infty)\to[0,1]$ vanishing on $[0,1]$ and equal to one on $[4,\infty)$. For $0<\varepsilon<1/4$ define
+\begin{equation}\label{eq:h}
+ h_\varepsilon=g_0-(1-\varepsilon^2)\chi(r^2/\varepsilon^2)
+ \frac{\eta\otimes\eta}{r^2}\quad(r>0),\qquad h_\varepsilon=g_0\quad(r=0),
+\end{equation}
+and set $v_\varepsilon=\vol(h_\varepsilon)/\vol(g_0)$ and $\widehat h_\varepsilon=v_\varepsilon^{-1/m}h_\varepsilon$.
+\begin{theorem}\label{thm:collapse}
+These are smooth metrics, $\vol(\widehat h_\varepsilon)=\vol(g_0)$, and
+\[
+ \varepsilon\le v_\varepsilon\le\varepsilon+O_m(\varepsilon^{2m}).
+\]
+The complete flat-merger cost satisfies the quantitative bracket
+\[
+\frac{v_\varepsilon^{1/m}}{2}
+\le T(\widehat h_\varepsilon,m)\le2v_\varepsilon^{1/m}.
+\]
+The displayed characteristic affine path itself has ceiling \emph{exactly} $2v_\varepsilon^{1/m}$; thus $P(\widehat h_\varepsilon,m;0,b)$ holds for $b\ge2v_\varepsilon^{1/m}$ and fails for $0<b<v_\varepsilon^{1/m}/2$. Consequently, for each fixed $0<b<1/2$ and all sufficiently small $\varepsilon$, the equal-volume metrics $g_0$ and $\widehat h_\varepsilon$ give opposite answers to $P(\,\cdot\,,m;0,b)$.
+\end{theorem}
+\begin{proof}
+The cutoff removes the apparent singularity near $r=0$. Off the polar caps $r<2\varepsilon$, the $g_0$-relative eigenvalue in the $K$ direction is $\varepsilon^2$ and all orthogonal eigenvalues are one. Everywhere the exceptional eigenvalue is in $[\varepsilon^2,1]$. The caps have round volume $O_m(\varepsilon^{2m})$, proving the estimate for $v_\varepsilon$. Multiplication of a real $2m$-dimensional metric by $v_\varepsilon^{-1/m}$ restores the volume.
+
+The map \eqref{eq:u} is invariant under $z\mapsto e^{it}z$, so $du_m(K)=0$. For its affine path $A_t=d+t u_m^{-1}du_m$, one has $F_{A_t}(K,\cdot)=0$. Projection to $K^\perp$ is length nonincreasing from $(TS^{2m},h_\varepsilon)$ to $(K^\perp,g_0)$, so Proposition~\ref{prop:even-bridge} bounds this path by $2$ in $h_\varepsilon$. At an equatorial point its equality vectors are radial and complex-horizontal, lie in $K^\perp$, and retain their round lengths; hence this particular path has ceiling exactly $2$. Scaling makes its ceiling exactly $2v_\varepsilon^{1/m}$. Since $u_m$ generates \eqref{eq:factorial}, gauge translation joins every flat class at that bound. Also $\widehat h_\varepsilon\le v_\varepsilon^{-1/m}g_0$, so Theorem~\ref{thm:wide-retract} gives $T(\widehat h_\varepsilon,m)\ge v_\varepsilon^{1/m}/2$ and failure below the displayed lower threshold. The same theorem separates distinct round flat classes for $b<1/2$, while $v_\varepsilon\to0$ gives success for the normalized metric at any fixed positive $b$.
+\end{proof}
+\begin{remark}
+The two bounds on $T(\widehat h_\varepsilon,m)$ need not coincide. Equality for one explicit bridge does not make it a minimizer among all connection paths.
+\end{remark}
+\begin{proposition}[A mod-two bracket on $S^4$]\label{prop:modtwo}
+For any smooth metric $g$ on $S^4$, choose $\alpha>0$ with $\alpha g_0\le g$ and put
+\[
+ \kappa_{4,2}^{\mathrm{mod}}(g)
+ =\sup_{\mu(h)>0}\frac{\mu(h)}{6\Delta_2(g,h)},
+ \qquad \mu(h)=\lambda_1(d_h^*d_h+\Scal_h/4).
+\]
+Then $1/[2\Delta_2(g,g_0)]\le\kappa_{4,2}^{\mathrm{mod}}(g)\le2/\alpha$. For $0\le b_1<b_2<\kappa_{4,2}^{\mathrm{mod}}(g)$, $P(g,2;b_1,b_2)$ fails; at flat source the image has exactly two components. At flat source success holds for $b_2\ge2/\alpha$, and for $b_1\le\epsilon_g$ it holds when $b_2>b_1$ and $b_2\ge2/\alpha$. No conclusion at the lower endpoint is asserted from the obstruction alone.
+\end{proposition}
+\begin{proof}
+In the fixed rank-two product trivialization write $A=d+B+i\vartheta I$ with $B$ traceless. For each simple bivector, $F_{d+B}$ has eigenvalues $\pm i\lambda$ and $i\,d\vartheta I$ contributes $iz$ to both. Thus $\|F_A\|_{\op}=\max\{|z+\lambda|,|z-\lambda|\}=|z|+\lambda$, pointwise. The path $d+B+i(1-t)\vartheta I$ never increases the curvature ceiling, fixes traceless connections, and takes a $U(2)$ path with $SU(2)$ flat endpoints to an $SU(2)$ path with the same endpoints.
+
+Let $u:S^4\to SU(2)$ represent the nonzero class in $\pi_4(SU(2))=\Z/2$. The mod-two index of the five-dimensional gauge-clutched mapping torus in the fundamental representation is one. Its mod-two family-index interpretation says that a generic smooth $SU(2)$ connection path from $d$ to $d^u$ has odd zero-crossing parity for the associated real fermion family \cite{Witten1982}\cite[\S2]{WangWenWitten}\cite[\S2.1]{FukayaEtAl}. The parity depends only on the clutching class. An arbitrary smooth path can be perturbed relative to its invertible endpoints to a generic one; if the original path had no zero, a sufficiently small perturbation would remain zero-free and would have even crossing parity. Thus some Dirac operator on every such path is noninvertible. Here the parity is the mod-two family invariant, not the ordinary integer spectral flow of the chirally symmetric full Dirac family.
+
+On the other hand, the four-dimensional Weitzenb\"ock estimate, two-area comparison, Kato inequality and scalar Rayleigh quotient give
+\[
+ D_{A,h}^2\ge\bigl(\mu(h)-6\Delta_2(g,h)\|F_A\|_{\infty,g}\bigr)I.
+\]
+For $b_2$ strictly below the displayed supremum, choose an $h$ whose ratio exceeds $b_2$. Every Dirac operator on a projected path at that ceiling would be invertible, a contradiction. The round auxiliary metric has $\mu(g_0)=3$, giving the explicit lower bound. Proposition~\ref{prop:even-bridge} with $m=2$ gives a bridge at $2/\alpha$, proving the upper bound on $\kappa_{4,2}^{\mathrm{mod}}$ and the flat-source success statement. Theorem~\ref{thm:small} transfers that success to the stated small positive sources.
+\end{proof}
+\begin{corollary}\label{cor:anybackground}
+Let $g$ be any smooth metric on $S^{2m}$, $m\ge2$, of prescribed volume $V>0$, with $\alpha g_0\le g\le\beta g_0$. The construction below gives metrics $\widehat h_\varepsilon^{(g)}$ of volume $V$ and numbers $v_\varepsilon^{(g)}=\vol(h_\varepsilon^{(g)})/V$ satisfying
+\[
+\varepsilon\le v_\varepsilon^{(g)}\le\varepsilon+O_g(\varepsilon^{2m}),\qquad
+\frac{(v_\varepsilon^{(g)})^{1/m}}{2\beta}
+\le T(\widehat h_\varepsilon^{(g)},m)
+\le\frac{2(v_\varepsilon^{(g)})^{1/m}}{\alpha}.
+\]
+Consequently, among all smooth metrics of volume $V$, the infimum of the nonzero complete flat-merger cost $T(\,\cdot\,,m)$ is zero, and the infimum is not attained. More precisely, for every fixed $0<b<1/(2\beta)$ and all sufficiently small $\varepsilon$,
+\[
+ P(g,m;0,b)\text{ fails},\qquad
+ P(\widehat h_\varepsilon^{(g)},m;0,b)\text{ holds}.
+\]
+The same opposite answers hold at every common positive source bound
+\[
+0<b_1\le\min\left\{\frac b2,\,
+\frac{\alpha\varepsilon^2(v_\varepsilon^{(g)})^{1/m}}{3200\beta^2}\right\}.
+\]
+\end{corollary}
+\begin{proof}
+On the complement of the poles put $q=g(K,K)$ and $\lambda=g(K,\cdot)$, and set
+\[
+ h_\varepsilon^{(g)}
+ =g-(1-\varepsilon^2)\chi(r^2/\varepsilon^2)
+       \frac{\lambda\otimes\lambda}{q};
+\]
+near the poles take $h_\varepsilon^{(g)}=g$. The cutoff makes the definition smooth. Relative to $g$, one eigenvalue lies in $[\varepsilon^2,1]$ and equals $\varepsilon^2$ off two caps of $g$-volume $O_g(\varepsilon^{2m})$; all others are one. Hence
+\[
+ v_\varepsilon^{(g)}
+ :=\vol(h_\varepsilon^{(g)})/\vol(g)
+ \in[\varepsilon,\,\varepsilon+C_g\varepsilon^{2m}]
+\quad\text{for a constant }C_g>0.
+\]
+Set $\widehat h_\varepsilon^{(g)}
+ =(v_\varepsilon^{(g)})^{-1/m}h_\varepsilon^{(g)}$.
+Projection to the $g$-orthogonal complement of $K$ does not increase length from $h_\varepsilon^{(g)}$ to $g$, and the affine curvature of $u_m$ annihilates $K$. Proposition~\ref{prop:even-bridge} bounds its ceiling in $g$ by $2/\alpha$. Its ceiling after volume normalization is therefore at most $2(v_\varepsilon^{(g)})^{1/m}/\alpha$. Conversely $\widehat h_\varepsilon^{(g)}\le\beta(v_\varepsilon^{(g)})^{-1/m}g_0$, so Theorem~\ref{thm:wide-retract} gives the displayed lower bound on $T$. The upper bound tends to zero and proves eventual flat-source success at fixed $b$. The same theorem gives failure for $g$ whenever $0<b<1/(2\beta)$ and gives $T>0$ for each individual smooth metric, so the zero infimum is not attained. Finally
+\[
+ \alpha\varepsilon^2(v_\varepsilon^{(g)})^{-1/m}g_0
+ \le\widehat h_\varepsilon^{(g)}
+ \le\beta(v_\varepsilon^{(g)})^{-1/m}g_0.
+\]
+Theorem~\ref{thm:small} transfers flat-source success at target $b$ to every
+$0\le b_1\le\alpha\varepsilon^2(v_\varepsilon^{(g)})^{1/m}/(3200\beta^2)$,
+provided $b_1<b$; the displayed minimum ensures this. The original flat pair witnesses failure for $g$ at the same source. These are explicitly specified bundle connections on their respective metric spaces; only their underlying smooth bundle is common.
+\end{proof}
+
+\subsection{Combined bounds in the first unstable rank}
+\begin{corollary}[Explicit first-unstable even-rank range]\label{cor:even-combined}
+Let $m\ge2$, $g$ be a metric on $S^{2m}$, and $\alpha g_0\le g\le\beta g_0$. For the fixed bundle $E_m$ put
+\[
+ B_m(g)=\min\{B_0(g,m),2/\alpha\}.
+\]
+At flat source, $P(g,m;0,b_2)$ fails for $0<b_2<1/(2\beta)$ and holds for $b_2\ge B_m(g)$. For $0\le b_1\le\epsilon_g$, success holds whenever $b_2>b_1$ and $b_2\ge B_m(g)$. For the wider range $0<b_1\le1/(32\beta)$, success follows when $b_2>b_1$ and $b_2\ge\max\{Q_g(b_1),B_m(g)\}$; failure holds when $b_1<b_2<1/(2\beta)$. None of these upper bounds is asserted to equal the unrestricted minimax.
+More precisely, since $u_m$ generates $G_m\cong\mathbb Z/m!$, put $\tau_m(g)=\tau_{[u_m]}(g,m)$. For $0\le b_1\le\epsilon_g$ and $b_2>b_1$, success occurs exactly when $b_2>\tau_m(g)$, or when $b_2=\tau_m(g)$ and a generator bridge attains its infimum. Its numerical value is not inferred from the displayed bounds.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:wide-retract} separates distinct flat classes at the strict lower range, while Theorem~\ref{thm:small} retracts the narrower source. The flat generators merge by either the affine paths defining $B_0(g,m)$ or the explicit characteristic bridge of Proposition~\ref{prop:even-bridge}; use the smaller ceiling. The wider small-source statement first flattens each connection at ceiling $Q_g(b_1)$ by Theorem~\ref{thm:small}. The exact criterion follows from the cyclic group in~\eqref{eq:factorial} and the equality-endpoint clause of Theorem~\ref{thm:merger}.
+\end{proof}
+\begin{corollary}[Combined rank-two four-sphere bracket]\label{cor:s4-combined}
+For any metric $g$ on $S^4$, let $B_4(g)=\min\{B_0(g,2),2/\alpha\}$ with $\alpha g_0\le g$. Then
+\[
+ 0<\kappa_{4,2}^{\mathrm{mod}}(g)\le B_4(g).
+\]
+At flat source, failure is proved for $0<b_2<\kappa_{4,2}^{\mathrm{mod}}(g)$ and success for $b_2\ge B_4(g)$. For $0\le b_1\le\epsilon_g$, the same target bounds apply when $b_2>b_1$. In the wider range $0<b_1\le1/(32\beta)$, success follows from $b_2>b_1$ and $b_2\ge\max\{Q_g(b_1),B_4(g)\}$, while failure holds for every $b_1<b_2<\kappa_{4,2}^{\mathrm{mod}}(g)$. At the lower endpoint $b_2=\kappa_{4,2}^{\mathrm{mod}}(g)$ the obstruction alone gives no conclusion.
+\end{corollary}
+\begin{proof}
+Proposition~\ref{prop:modtwo} gives the strict lower obstruction, and its explicit bridge together with the generators defining $B_0(g,2)$ gives the two upper ceilings. If the lower number exceeded $B_4(g)$, a target strictly between them would both join and separate the two flat classes. Theorem~\ref{thm:small} transfers flat-source statements to the narrow source range and flattens a connection in the wider range at ceiling $Q_g(b_1)$.
+\end{proof}
+\section{Three-sphere comparisons}
+Assume $n=3$, $k\ge2$. Let $\tau_k(g)$ be the cost of a generator of $\pi_3(U(k))=\Z$; Theorem~\ref{thm:merger} makes this $T(g,k)$. For a degree-one smooth map $f:(S^3,g)\to SU(2)$, where the target has sectional curvature one, the affine Maurer--Cartan path has ceiling $L_2(f;g)/2$, because $\|[X,Y]\|_{\op}=2|X\wedge Y|$ for imaginary quaternions. Put $B_*(g)=\inf_{\deg f=1}L_2(f;g)/2$. The degree formula gives
+\begin{equation}\label{eq:vol}
+ \tau_k(g)\le B_*(g),\qquad
+ B_*(g)\ge\frac12\left(\frac{\vol(S^3,g_0)}{\vol(S^3,g)}\right)^{2/3}.
+\end{equation}
+The second bound concerns the restricted map construction, not arbitrary paths.
+
+Recall the two-area comparison factor from
+Theorem~\ref{thm:wide-retract}:
+\[
+ \Delta_2(g,h)=\sup_{\substack{|\xi|_h=1\\\xi\text{ simple}}}|\xi|_g.
+\]
+\begin{proposition}\label{prop:dirac}
+Let $h$ be any metric on $S^3$ with $s_h=\min\Scal_h>0$. Distinct flat integer classes stay distinct in $\pi_0\U_b(g,k)$ whenever $b<s_h/(12\Delta_2(g,h))$. Consequently $P(g,k;b_1,b_2)$ fails for every $b_1<b_2$ in this target range. The obstruction applies even if $\Scal_g$ is negative somewhere, by choosing an auxiliary round $h$.
+\end{proposition}
+\begin{proof}
+For $A\in\U_b(g,k)$, $\|F_A\|_{\infty,h}\le\Delta_2(g,h)b$. The twisted Weitzenb\"ock formula, with our Clifford convention, gives
+\[
+ D_{A,h}^2\ge\bigl(s_h/4-3\Delta_2(g,h)b\bigr)I>0.
+\]
+If a path at this ceiling joined distinct flat classes, a fixed gauge translation on $E_k$ would make its endpoints $d$ and $d^u$ with $[u]\ne0\in\pi_3(U(k))$. The strict gap permits smoothing a merely continuous $C^\infty$ path in its time parameter, relative to the endpoints, inside the invertible-Dirac region. All Dirac operators on the path are invertible, so its spectral flow is zero. The general spectral-flow formula has an odd-Chern integral \emph{and endpoint $\xi$ terms} \cite{BarZiemke}; the endpoints here are gauge-related and therefore isospectral, so those terms cancel. The remaining odd-Chern integral is, up to the orientation sign, the nonzero integer represented by $u$ \cite{Getzler}. This contradiction proves the claim; no endpoint terms are discarded for unrelated connections.
+\end{proof}
+The round case in every rank $k\ge2$ is the specialization $m=1$,
+$a\equiv1$ of Theorem~\ref{thm:polar-sharp}. For a general metric the
+next corollary expresses the small-source criterion in terms of
+$\tau_k(g)$ and its attainment.
+
+\begin{corollary}[Exact criterion at a small positive source on $S^3$]\label{cor:s3-small-exact}
+Let $g$ be any smooth metric on $S^3$, $k\ge2$, and $0\le b_1\le\epsilon_g$. For $b_2>b_1$, the property $P(g,k;b_1,b_2)$ holds if and only if either $b_2>\tau_k(g)$, or $b_2=\tau_k(g)$ and a path from $d$ to a generator flat endpoint attains this infimum. In particular it fails at an unattained equality endpoint. This is a path-space criterion, not a numerical evaluation of $\tau_k(g)$ for a general metric.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:small} identifies the source image at $b_1$ with the flat-source image at every later target. Since $\pi_3(U(k))\cong\mathbb Z$, Theorem~\ref{thm:merger} identifies its complete merger cost with the generator cost and gives the stated equality-endpoint criterion.
+\end{proof}
+
+\begin{proposition}\label{prop:berger}
+Write the left Maurer--Cartan form on $SU(2)$ as $\omega=I\theta_1+J\theta_2+K\theta_3$, with $[I,J]=2K$ cyclically. For $0<\varepsilon\le1$ put $g_\varepsilon=\theta_1^2+\theta_2^2+\varepsilon^2\theta_3^2$. Then
+\[
+ \frac{4-\varepsilon^2}{6}\le\tau_k(g_\varepsilon)\le2,
+ \qquad B_*(g_\varepsilon)\ge\frac12\varepsilon^{-2/3}.
+\]
+The metric $\widehat g_\varepsilon=\varepsilon^{-2/3}g_\varepsilon$ has the volume of $g_1$. For all sufficiently small $\varepsilon$, the two equal-volume metrics give opposite flat-source answers at the common target $b_2=2\varepsilon^{2/3}$.
+\end{proposition}
+\begin{proof}
+The structure equations are $d\theta_1=-2\theta_2\wedge\theta_3$ and cyclic permutations. Concatenate
+\[
+ A_s^{(1)}=d+sK\theta_3,\quad
+ A_t^{(2)}=d+K\theta_3+t(I\theta_1+J\theta_2),
+ \qquad s,t\in[0,1].
+\]
+Their curvatures are $-2sK\theta_1\wedge\theta_2$ and $2(t^2-1)K\theta_1\wedge\theta_2$, so the exact path ceiling is $2$, independent of $\varepsilon$. The endpoints are $d$ and $d^u$ for the degree-one identity $u:SU(2)\to SU(2)$. For $k>2$ we add the product connection on the specified trivial rank-$(k-2)$ summand of $E_k$; the curvature norm is unchanged. The Koszul formula in the orthonormal frame dual to $\theta_1,\theta_2,\varepsilon\theta_3$ gives $\Scal_{g_\varepsilon}=8-2\varepsilon^2$, and Proposition~\ref{prop:dirac} gives the lower bound. Since $\vol(g_\varepsilon)=\varepsilon\vol(g_1)$, \eqref{eq:vol} gives the bound on $B_*$. After volume normalization the explicit path ceiling is $2\varepsilon^{2/3}$, below the round separation level $1/2$ when $\varepsilon$ is small. Theorem~\ref{thm:small} extends this opposite answer to common sources $0\le b_1\le\varepsilon^{8/3}/3200$ with $b_1<b_2$.
+\end{proof}
+
+For $\rho>0$ let $t_\rho\in(0,1/\sqrt3)$ be the unique root of
+\begin{equation}\label{eq:phi}
+ 2t_\rho^3+3\rho t_\rho^2=\rho,\qquad
+ \Phi(\rho)=\max_{0\le t\le1}\frac{t(1-t^2)}{\rho+t}=1-3t_\rho^2.
+\end{equation}
+\begin{proposition}[Balanced homogeneous bridges]\label{prop:balanced}
+For $g_\ell=\sum_{i=1}^3\ell_i^2\theta_i^2$ with all $\ell_i>0$ and $k\ge2$, put
+\[
+ C_\ell=\min\left\{\frac1{2\min_{i<j}\ell_i\ell_j},\ 
+ \min_{(i,j,m)\in\operatorname{Cyc}(1,2,3)}
+ \frac{2}{\ell_i\ell_j}\Phi\!\left(\frac{\ell_m}{\max\{\ell_i,\ell_j\}}\right)\right\}.
+\]
+Then $\tau_k(g_\ell)\le C_\ell$, with a bridge attaining the stated ceiling, and $P(g_\ell,k;b_1,b_2)$ holds whenever $0\le b_1\le\epsilon_{g_\ell}$ and $b_2>b_1$ with $b_2\ge C_\ell$. For $g_\varepsilon=\theta_1^2+\theta_2^2+\varepsilon^2\theta_3^2$, the minimum ceiling among \emph{all left-invariant rank-two} $SU(2)$ connection paths from $d$ to $d+\omega$ equals $2\Phi(\varepsilon)$. The same restricted minimum holds for left-invariant $U(2)$ paths with these endpoints. No unrestricted path-space equality is claimed.
+\end{proposition}
+\begin{proof}
+Fix a cyclic triple $(i,j,m)$ and write $Q_1=I,Q_2=J,Q_3=K$. In the two-parameter family
+\[
+ A(t,c)=d+t(Q_i\theta_i+Q_j\theta_j)+cQ_m\theta_m
+\]
+the structure equations give
+\[
+ \|F_{A(t,c)}\|_{\infty,g_\ell}
+ =2\max\left\{\frac{t|1-c|}{\ell_m\min\{\ell_i,\ell_j\}},
+ \frac{|t^2-c|}{\ell_i\ell_j}\right\},\quad 0\le t\le1.
+\]
+Here the curvature map on the three-dimensional bivector space is diagonal in orthogonal imaginary-quaternion directions, so its norm is the largest displayed coefficient. With $\rho=\ell_m/\max\{\ell_i,\ell_j\}$, the pointwise minimizing choice is
+\[
+ c_\rho(t)=\frac{t(1+\rho t)}{\rho+t}\in[t^2,1],\qquad
+ \min_c\|F_{A(t,c)}\|_{\infty,g_\ell}
+ =\frac{2t(1-t^2)}{\ell_i\ell_j(\rho+t)}.
+\]
+It gives a path from $d$ to the degree-one flat connection $d+\omega$. Any path in this two-parameter family encounters every $t\in[0,1]$; differentiation gives the unique maximizer in \eqref{eq:phi}. The affine identity path has ceiling $1/(2\min_{i<j}\ell_i\ell_j)$, proving the first claims and the closed equality endpoint.
+
+For the full left-invariant rank-two lower bound, write a general connection as $d+\sum_iX_i\theta_i$ with $X_i\in\mathfrak{su}(2)$ and identify the Lie algebra with imaginary quaternions. At a single point of the path rotate the horizontal source pair so that $X_1\perp X_2$, and rotate the target so that $X_1=aI$, $X_2=bJ$, $a,b\ge0$. These rotations are used only for the estimate and need not vary continuously with the path. Write $X_3=uI+vJ+cK$ and $p=ab=|X_1\times X_2|$. The three curvature columns divided by $2$ are
+\[
+ (bc-a)I-buK,\qquad (ca-b)J-avK,\qquad -uI-vJ+(p-c)K.
+\]
+Consequently
+\[
+ \|F_A\|_{\infty,g_\varepsilon}
+ \ge2\max\left\{\frac{|bc-a|}{\varepsilon},
+ \frac{|ca-b|}{\varepsilon},|p-c|\right\}
+ \ge2\max\left\{\frac{\sqrt p\,|1-c|}{\varepsilon},|p-c|\right\}.
+\]
+Along a path between the specified endpoints the continuous $p$ runs from $0$ to $1$. At a point where $p=t^2$, minimizing over $c$ gives at least $2t(1-t^2)/(\varepsilon+t)$; its maximum is $2\Phi(\varepsilon)$. The balanced path attains it. For a left-invariant $U(2)$ path, removing the central one-form by linear contraction preserves these endpoints and never increases the curvature norm, since a traceless skew-Hermitian $2\times2$ curvature matrix has opposite eigenvalues. This reduces its lower bound to the $SU(2)$ case.
+\end{proof}
+
+\begin{theorem}[Normalized Berger comparison]\label{thm:berger-comparison}
+For every $\varepsilon>0$ and $k\ge2$, set $\widehat g_\varepsilon=\varepsilon^{-2/3}g_\varepsilon$. Then
+\begin{equation}\label{eq:berger-global}
+ \tau_k(g_\varepsilon)\le2\Phi(\varepsilon),\qquad
+ \tau_k(\widehat g_\varepsilon)
+ \le2\varepsilon^{2/3}\Phi(\varepsilon)<\frac12
+ \quad(\varepsilon\ne1).
+\end{equation}
+The metric $\widehat g_\varepsilon$ has round volume, whereas $\tau_k(g_1)=1/2$ and $B_*(\widehat g_\varepsilon)\ge1/2$. Thus the explicit balanced bridge beats every scalar degree-one affine bridge whenever $\varepsilon\ne1$. Put
+\[
+ \eta(\varepsilon)=\frac{\min\{\varepsilon^{8/3},\varepsilon^{-10/3}\}}{3200},
+ \qquad b_2(\varepsilon)=2\varepsilon^{2/3}\Phi(\varepsilon).
+\]
+For every $\varepsilon\ne1$ and $0\le b_1\le\eta(\varepsilon)$, one has $b_1<b_2(\varepsilon)$. At this common target the component-image property holds for $\widehat g_\varepsilon$ and fails for $g_1$. Moreover, uniformly in $k\ge2$,
+\[
+ \tau_k(g_\varepsilon)=\frac12-\frac{\varepsilon-1}{3}
+ +O((\varepsilon-1)^2),\qquad
+ \tau_k(\widehat g_\varepsilon)=\frac12+O((\varepsilon-1)^2)
+ \quad(\varepsilon\to1).
+\]
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:balanced} gives the attained upper bound. Set $z=t_\varepsilon^2\in(0,1/3)$. The critical-point equation yields $\varepsilon=2z^{3/2}/(1-3z)$, so the strict normalized inequality in \eqref{eq:berger-global} is equivalent to $256z^3(1-3z)<1$. This function rises to $1$ at $z=1/4$ and then falls, and $z=1/4$ corresponds exactly to $\varepsilon=1$. Volume scaling proves the first assertions. The degree formula in \eqref{eq:vol} gives $B_*(\widehat g_\varepsilon)\ge1/2$.
+
+Relative to $g_1$, the comparison constants of $\widehat g_\varepsilon$ are $\alpha=\min\{\varepsilon^{-2/3},\varepsilon^{4/3}\}$ and $\beta=\max\{\varepsilon^{-2/3},\varepsilon^{4/3}\}$, giving $\epsilon_{\widehat g_\varepsilon}=\eta(\varepsilon)$. If $\varepsilon\le1$, $\Phi(\varepsilon)\ge1/4$, whence $b_2(\varepsilon)\ge\varepsilon^{2/3}/2>\eta(\varepsilon)$. If $\varepsilon\ge1$, evaluating the defining maximum at $t=1/2$ gives $\Phi(\varepsilon)\ge3/(8\varepsilon+4)$ and again $b_2(\varepsilon)>\eta(\varepsilon)$. The same-ceiling deformation of Theorem~\ref{thm:small} now transfers flat-source success; the round flat classes remain distinct below $1/2$ in every source.
+
+For the variation, $\Scal_{g_\varepsilon}=8-2\varepsilon^2$ gives the lower bound $(4-\varepsilon^2)/6$ near $1$. The implicit equation in \eqref{eq:phi} gives $t_1=1/2$ and $t'_1=1/18$, so the upper bound $2\Phi(\varepsilon)$ and this lower bound both equal $1/2$ with derivative $-1/3$ at $1$. Taylor squeezing proves the two-sided first variation and its uniform remainder. Multiplying by $\varepsilon^{2/3}$ cancels the linear term.
+\end{proof}
+
+\begin{theorem}[Optimized homogeneous Dirac bracket]\label{thm:berger-aux}
+For $\varepsilon>0$ define
+\[
+ L_{\mathrm B}(\varepsilon)=
+ \begin{cases}
+ (4-\varepsilon^2)/6,&0<\varepsilon\le2/\sqrt3,\\
+ 8/(9\sqrt3\,\varepsilon),&\varepsilon\ge2/\sqrt3.
+ \end{cases}
+\]
+For every $k\ge2$,
+\[
+ L_{\mathrm B}(\varepsilon)\le\tau_k(g_\varepsilon)
+ \le2\Phi(\varepsilon),\qquad
+ \varepsilon^{2/3}L_{\mathrm B}(\varepsilon)
+ \le\tau_k(\widehat g_\varepsilon)
+ \le2\varepsilon^{2/3}\Phi(\varepsilon).
+\]
+The lower bound is optimal for the auxiliary-metric scalar-curvature Dirac estimate among all left-invariant metrics and their smooth conformal deformations. The same restricted optimum holds for the Schr\"odinger-refined estimate: with $\mu(h)=\lambda_1(d_h^*d_h+\Scal_h/4)$,
+\begin{equation}\label{eq:berger-opt}
+ \sup_{\substack{h=e^{2f}h_0,\ h_0\text{ left-invariant}\\ \mu(h)>0}}
+ \frac{\mu(h)}{3\Delta_2(g_\varepsilon,h)}
+ =L_{\mathrm B}(\varepsilon).
+\end{equation}
+No optimum over arbitrary auxiliary metrics, and no unrestricted connection minimax, is asserted. In particular $\tau_k(\widehat g_\varepsilon)$ has order $\varepsilon^{-1/3}$ as $\varepsilon\to\infty$, with asymptotic coefficient bounded below by $8/(9\sqrt3)$ and above by $4/(3\sqrt3)$.
+\end{theorem}
+\begin{proof}
+For an aligned Berger auxiliary metric $g_\delta$, $\Scal_{g_\delta}=8-2\delta^2$ and $\Delta_2(g_\varepsilon,g_\delta)=\max\{1,\varepsilon/\delta\}$. Maximizing $(4-\delta^2)/(6\max\{1,\varepsilon/\delta\})$ over $0<\delta<2$ gives the displayed piecewise $L_{\mathrm B}$: the first branch increases until $\delta=2/\sqrt3$, while the second decreases. Proposition~\ref{prop:dirac} and Theorem~\ref{thm:berger-comparison} give the brackets and their metric scaling.
+
+To check optimality among left-invariant metrics, fix their principal lengths and rotate the principal frame. Conjugation of $SU(2)$ realizes every rotation and preserves scalar curvature. For positive definite bivector forms $A,B$ with ordered eigenvalues $\alpha_i,\beta_i$, the least $t$ with $A\le tB$ is at least $\max_i\alpha_i/\beta_i$ by min--max; aligned eigenframes attain that bound. The induced action on bivectors realizes the alignment. Thus we may take an auxiliary metric with horizontal lengths $a\le b$ and vertical length $c$. Rescale so $ab=1$, and put $x=a^2\le1$, $r=ac$. Then
+\[
+ \Delta_2(g_\varepsilon,h)=\max\{1,\varepsilon/r\}
+ =\Delta_2(g_\varepsilon,g_r),\quad
+ \frac{\Scal_h}{12}=
+ \frac{-x^3+2(r^2+1)x-(r^2-1)^2/x}{6r^2}.
+\]
+The numerator has derivative $-3x^2+2(r^2+1)+(r^2-1)^2/x^2\ge r^4>0$ on $0<x\le1$. Hence $\Scal_h\le\Scal_{g_r}=8-2r^2$ at the same distortion. If $h$ has positive scalar curvature then $r<2$, so the aligned Berger family attains the supremum.
+
+Now let $h=e^{2f}h_0$ with $h_0$ left-invariant. Constant rescaling permits $f\ge0$ and $\min f=0$. If $D=\Delta_2(g_\varepsilon,h_0)$ and $s_0=\Scal_{h_0}$, the local distortion is constant and $\Delta_2(g_\varepsilon,h)=D$. At a minimum of $f$, the conformal scalar formula gives $\Scal_h\le s_0$; this proves the scalar-curvature restriction. For the Schr\"odinger version use the Rayleigh test function $\varphi=e^{-f/2}$ in dimension three. The conformal formulas and integration of $\Delta_{h_0}f$ give
+\[
+ \begin{aligned}
+ \int_{S^3}(|d\varphi|_h^2+\Scal_h\varphi^2/4)\,dV_h
+ &=\frac{s_0}{4}\vol_{h_0}(S^3)-\frac14\int_{S^3}|df|_{h_0}^2dV_{h_0},\\
+ \int_{S^3}\varphi^2dV_h
+ &=\int_{S^3}e^{2f}dV_{h_0}\ge\vol_{h_0}(S^3).
+ \end{aligned}
+\]
+If $\mu(h)>0$, then $s_0>0$ and $\mu(h)\le s_0/4$, strictly for nonconstant $f$. The left-invariant optimization just proved yields \eqref{eq:berger-opt}; equality is obtained with constant $f$ and the optimizing $g_\delta$. Finally, \eqref{eq:phi} gives $\varepsilon\Phi(\varepsilon)\to2/(3\sqrt3)$. This gives the upper asymptotic, while the lower branch gives the stated lower coefficient.
+\end{proof}
+
+\begin{corollary}[Quadratic window near the round metric]\label{cor:berger-quadratic}
+For $d=\varepsilon-1\to0$ and every $k\ge2$,
+\[
+ \frac12-\frac49d^2+O(d^3)
+ \le\tau_k(\widehat g_\varepsilon)
+ \le\frac12-\frac4{81}d^2+O(d^3),
+\]
+with remainder bounds independent of $k$. Consequently the liminf and limsup of $(1/2-\tau_k(\widehat g_\varepsilon))/d^2$ lie in $[4/81,4/9]$; a second derivative is not claimed. For $0\le b_1\le\eta(\varepsilon)$ and $b_2>b_1$, the component-image property fails if $b_2<\varepsilon^{2/3}L_{\mathrm B}(\varepsilon)$ and holds if $b_2\ge2\varepsilon^{2/3}\Phi(\varepsilon)$. In particular, for fixed $b_1<1/3200$ and $b_2(\varepsilon)=1/2-cd^2+o(d^2)$, sufficiently near but nonround metrics have success if $c<4/81$ and failure if $c>4/9$.
+\end{corollary}
+\begin{proof}
+Implicit expansion of \eqref{eq:phi} gives $t_\varepsilon=1/2+d/18-10d^2/243+O(d^3)$. Substitute into the upper bound of Theorem~\ref{thm:berger-aux}; its lower branch near $1$ is $\varepsilon^{2/3}(4-\varepsilon^2)/6$. Their expansions are respectively $1/2-4d^2/81+O(d^3)$ and $1/2-4d^2/9+O(d^3)$. Theorem~\ref{thm:small} transfers the two flat-source conclusions to $b_1\le\eta(\varepsilon)$, with the lower endpoint kept strict and the attained upper endpoint closed. Since $\eta(\varepsilon)\to1/3200$, comparison of the expansions proves the final assertions.
+\end{proof}
+
+\input{berger12.tex}
+
+\section{Scope and remaining questions}
+\begin{remark}[Scope]
+The numerical value and endpoint attainment of $T(g,k)$ remain unknown for general metrics, as does the source image beyond the general small-curvature range. On the polar family Proposition~\ref{prop:polar-flatten} covers all sources $b_1<T_a$. Proposition~\ref{prop:round-flow-critical} treats the critical source on the round rank-two three-sphere. The critical source for general polar metrics and the supercritical source problem remain open here. For nonround Berger metrics the unrestricted rank-two transition remains open because irreducible level crossings are uncontrolled. The four-dimensional mod-two bound is strict at its lower endpoint and leaves the intervening minimax open.
+\end{remark}
+
+\section*{Use of generative tools}
+Generative language-model tools assisted in exploratory proof development, drafting, and consistency checks. Responsibility for all mathematical statements, citations, and the final submitted text rests with the author or authors.
+
+\enlargethispage{4\baselineskip}
+\begin{thebibliography}{99}
+\bibitem{AdemDavisUnlu} A.~Adem, J.~F. Davis and \"O.~\"Unl\"u, \emph{Fixity and free group actions on products of spheres}, Comment. Math. Helv. \textbf{79} (2004), 758--778, Proposition~4.2; arXiv:math/0304078.
+\bibitem{BarZiemke} C.~B\"ar and R.~Ziemke, \emph{Spectral flow and the Atiyah--Patodi--Singer index theorem}, arXiv:2512.04968, Main Theorem, Corollary~1 and Example~1.
+\bibitem{Bott1959} R.~Bott, \emph{The stable homotopy of the classical groups}, Ann. of Math. (2) \textbf{70} (1959), 313--337, Theorem~II and corollary.
+\bibitem{FukayaEtAl} H.~Fukaya, M.~Furuta, Y.~Matsuki, S.~Matsuo, T.~Onogi, S.~Yamaguchi and M.~Yamashita, \emph{A physicist-friendly reformulation of the mod-two Atiyah--Patodi--Singer index}, PoS(LATTICE2021)617, \S2.1.
+\bibitem{Getzler} E.~Getzler, \emph{The odd Chern character in cyclic homology and spectral flow}, Topology \textbf{32} (1993), 489--507.
+\bibitem{Gromov2019} M.~Gromov, \emph{Four Lectures on Scalar Curvature}, IHES, August 2019 version, \S4.1.4, p.~71, \url{https://www.ihes.fr/~gromov/wp-content/uploads/2019/08/scalar-lectures-IHES-2019-1.pdf}.
+\bibitem{Gromov2021} M.~Gromov, \emph{Four Lectures on Scalar Curvature}, July 2021 version, \S4.1.4, p.~218, \url{https://cims.nyu.edu/~gromov/lectures%20on%20Curvature%202025/Scalar-Jul-8-2021.pdf}.
+\bibitem{Hatcher} A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002, \S4.J, Corollary~4J.4.
+\bibitem{LiSuWang} Y.~Li, G.~Su and X.~Wang, \emph{Spectral flow, Llarull's rigidity theorem in odd dimensions and its generalization}, Sci. China Math. \textbf{67} (2024), no.~5, 1103--1114. \href{https://doi.org/10.1007/s11425-023-2138-5}{doi:10.1007/s11425-023-2138-5}. Preprint: arXiv:2306.06906.
+\bibitem{Listing} M.~Listing, \emph{Scalar curvature and vector bundles}, arXiv:1202.4325, Chapters~1--2.
+\bibitem{ListingRelative} M.~Listing, \emph{Relative K-area homology and applications}, arXiv:1310.0755, Theorems~2.1 and~2.6.
+\bibitem{DayapremaWaldron} A.~Dayaprema and A.~Waldron, \emph{Parabolic gap theorems for the Yang--Mills energy}, Math. Phys. Anal. Geom. \textbf{29} (2026), article~12, Theorem~1.4; arXiv:2412.21050.
+\bibitem{MayPonto} J.~P. May and K.~Ponto, \emph{More Concise Algebraic Topology}, University of Chicago Press, 2012, \S4.5, Theorem~4.5.4.
+\bibitem{OliveiraWaldron} G.~Oliveira and A.~Waldron, \emph{Yang--Mills flow on special-holonomy manifolds}, Adv. Math. \textbf{376} (2021), article~107418. \href{https://doi.org/10.1016/j.aim.2020.107418}{doi:10.1016/j.aim.2020.107418}.
+\bibitem{PeraltaSlobodeanu} D.~Peralta-Salas and R.~Slobodeanu, \emph{Energy minimizing Beltrami fields on Sasakian 3-manifolds}, Int. Math. Res. Not. IMRN (2021), no.~9, 6656--6690, Proposition~1; arXiv:1806.01164v2.
+\bibitem{PuttmannRigas} T.~P\"uttmann and A.~Rigas, \emph{Presentations of the first homotopy groups of the unitary groups}, Comment. Math. Helv. \textbf{78} (2003), 648--662, \S3.
+\bibitem{WangWenWitten} J.~Wang, X.-G.~Wen and E.~Witten, \emph{A new $SU(2)$ anomaly}, J. Math. Phys. \textbf{60} (2019), 052301, \S2; arXiv:1810.00844.
+\bibitem{Witten1982} E.~Witten, \emph{An $SU(2)$ anomaly}, Phys. Lett. B \textbf{117} (1982), no.~5, 324--328, doi:10.1016/0370-2693(82)90728-6.
+\bibitem{Ziltener} F.~Ziltener, \emph{A quantum Kirwan map: Bubbling and Fredholm theory for symplectic vortices over the plane}, arXiv:1209.5866v2, Appendix~A.7, Theorem~112.
+\end{thebibliography}
+\end{document}
