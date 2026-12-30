@@ -1,0 +1,384 @@
+% Compile with pdflatex. All references are included below.
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[textwidth=6.05in,textheight=8.8in,headheight=14pt,headsep=18pt,centering]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,62,96}
+\usepackage[unicode,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Yi Cheng},pdftitle={A counterexample to uniform Lipschitz stabilization for surfaces},
+ pdfsubject={Gromov's question on hyperspherical radii}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Lst}{L_3^{\mathrm{st}}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pd}{\operatorname{PD}}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\title[Lipschitz stabilization for surfaces]{A counterexample to uniform Lipschitz\\ stabilization for surfaces}
+\author{Yi Cheng}
+\email[Yi Cheng]{\href{mailto:52300155004@stu.ecnu.edu.cn}{52300155004@stu.ecnu.edu.cn}}
+\date{}
+\subjclass[2020]{Primary 53C23, Secondary 55M25}
+\keywords{Hyperspherical radius, Lipschitz maps, stabilization, degree}
+\begin{document}
+\begin{abstract}
+We construct closed oriented Riemannian surfaces on which the Lipschitz
+constant of every nonzero-degree map to the unit two-sphere tends uniformly
+to infinity. Yet the product of each surface with the real line admits a
+degree-one map to the unit three-sphere with a common Lipschitz bound and
+one constant value at both ends. This answers the surface question in
+Gromov's \emph{Four Lectures on Scalar Curvature}, \S7.4.
+We adapt Guth's construction of surfaces with small hypersphericity to
+the connected sum of two complex projective planes. Its definite intersection
+form obstructs maps to the two-sphere, while a sphere of self-intersection
+two yields the degree-one maps after stabilization.
+\end{abstract}
+\maketitle
+
+\section{The comparison problem}
+
+Let $(\Sigma,g)$ be a closed connected oriented Riemannian surface.
+Give $\Sigma\times\R$ the metric $g+dt^2$ and the product orientation.
+All spheres have radius one and their boundary orientations. Write
+\begin{align*}
+ L_2(\Sigma,g)&=\inf_{\deg f\ne0}\Lip(f),
+ & f&\colon \Sigma\longrightarrow S^2,\\
+ \Lst(\Sigma,g)&=\inf_{\deg F\ne0}\Lip(F),
+ & F&\colon \Sigma\times\R\longrightarrow S^3 .
+\end{align*}
+We take the infima over smooth maps. We require $F$ to be constant on each of the two
+ends outside a compact set, allowing different end values. We use the global
+Lipschitz constant in the full product metric, including the time direction.
+
+Gromov asks whether the passage from $\Sigma$ to $\Sigma\times\R$ can
+reduce the optimal Lipschitz constant by an arbitrarily large factor
+\cite[\S7.4, pp.~350--351]{Gro}. We use the nonzero-degree formulation in
+the paragraph headed \emph{Admission} on p.~351. The earlier version
+\cite[\S4.2.1, p.~76]{GroEarly} asks whether the corresponding
+radius comparison can ever be strict. The radii are $1/L_2$ and $1/\Lst$.
+
+\begin{theorem}\label{thm:main}
+There are constants $b,K>0$ and, for every sufficiently small $r>0$,
+a closed connected oriented smooth surface $(\Sigma_r,g_r)$ such that
+\[
+ L_2(\Sigma_r,g_r)\ge b/r,\qquad
+ \Lip(F_r)\le K
+\]
+for a smooth degree-one map $F_r\colon\Sigma_r\times\R\to S^3$.
+All $F_r$ have the same constant value for $|t|\ge T$ with $T$ independent
+of $r$. In particular,
+\[
+ \inf_{(\Sigma,g)} \frac{\Lst(\Sigma,g)}{L_2(\Sigma,g)}=0 .
+\]
+\end{theorem}
+
+The infimum is over all genera and metrics. The same conclusion holds
+if both degrees are prescribed to be $+1$. The comparison concerns the
+first derivative norm ($k=1$). The volume norm discussed separately
+in \cite[p.~351]{Gro} uses $k=2$ on the surface.
+
+The construction separates two roles of a fixed four-manifold $M$.
+Small-scale control of a map $p_r\colon\Sigma_r\to M$ forces every
+sufficiently short map to $S^2$ to factor up to homotopy through $p_r$.
+This is the idea behind Guth's projective-plane example
+\cite[\S5, Theorem~5.1 and Lemma~5.2]{Guth}. To control the stabilized
+constant, we retain the class $(p_r)_*[\Sigma_r]$ and pair it with a
+second class represented by a sphere. One extra real direction trivializes
+the normal bundle of this sphere.
+
+\subsection*{Degree and suspension}
+Let $I=[-T,T]$ be large enough that $F$ is constant near each boundary
+component of $\Sigma\times I$. If $A$ is the set of end values, the
+positive generator $u_3$ of $H^3(S^3;\Z)$ lifts uniquely to
+$u_A\in H^3(S^3,A;\Z)$ by the long exact sequence of the pair. Set
+\[
+ \deg F=\langle F^*u_A,[\Sigma]\times[I,\partial I]\rangle .
+\]
+Increasing $T$ adds constant collars and leaves this integer unchanged.
+Equivalently, integrate $F^*\omega_3$ over the cylinder for a volume
+form $\omega_3$ of integral one. Its pullback is compactly supported and
+the relative de Rham pairing gives the displayed integer.
+
+For comparison, let $\theta$ increase smoothly from $0$ to $\pi$, be
+constant on both tails, and satisfy $0\le\theta'\le\varepsilon$. Dilating
+the time interval achieves any $\varepsilon>0$. The suspension
+\[
+ (x,t)\longmapsto(\sin\theta(t)\,f(x),\cos\theta(t))
+\]
+has Lipschitz constant at most $\max\{\Lip(f),\varepsilon\}$ by
+orthogonality of the spatial and time derivatives. Its degree is
+$-\deg f$ with our orientations. Indeed, at the equator increasing
+$\theta$ points along the negative fourth axis, and the volume factor is
+$\sin^2\theta$, with $4\pi\int_0^\pi\sin^2 s\,ds=2\pi^2$.
+Reversing time changes the sign. A slow path independent of $x$ can
+return the final pole to the initial pole after a constant collar,
+without contributing to the degree.
+
+Consequently $0<\Lst\le L_2<\infty$ on each fixed surface. A degree-one
+map to $S^2$ is obtained by collapsing the complement of a coordinate
+disk smoothly, as in the radial construction below. To see positivity,
+if $\Lip(F)\diam(\Sigma)<\pi$, then $F(x,t)$ is never antipodal to
+$F(x_0,t)$ for a fixed $x_0$. The short geodesics homotope $F$ relative
+to the ends to a map factoring through $I$, of degree zero.
+
+\section{Surfaces carrying a prescribed class}
+
+We implement Guth's construction with a smooth map from an abstract surface.
+The same map must control distances locally and carry a prescribed homology class.
+
+\begin{lemma}\label{lem:mesh}
+Let $(M,h)$ be a closed connected Riemannian four-manifold and
+$D\subset M$ a closed connected oriented embedded surface. There is a
+constant $b>0$ such that for every sufficiently small $r>0$ one can find
+a closed connected oriented Riemannian surface $(\Sigma_r,g_r)$ and a
+smooth $1$-Lipschitz map $p_r\colon\Sigma_r\to M$ with
+$(p_r)_*[\Sigma_r]=[D]$ in $H_2(M;\Z)$. Every map
+$f\colon\Sigma_r\to S^2$ with $\Lip(f)<b/r$ is homotopic to $q\circ p_r$
+for some $q\colon M\to S^2$.
+\end{lemma}
+
+\begin{proof}
+Write $d_M$ for ambient distance and $d_D$ for intrinsic distance on $D$.
+Choose a finite set $W\subset D$ within $d_D$-distance $r$ of every
+point of $D$. Enlarge it to a finite set $V\subset M$ within $d_M$-distance
+$r$ of every point of $M$. Join distinct vertices at distance at most
+$3r$ by an edge. Two vertices at distance at most $Lr$ can be joined by
+at most $\lceil L\rceil$ edges. Subdivide a minimizing geodesic into
+segments of length at most $r$ and replace each interior subdivision
+point by a vertex at distance at most $r$. Consecutive vertices are at
+distance at most $3r$, and repetitions may be dropped.
+
+\smallskip
+\noindent\emph{The surface and the map.}
+At each vertex take a sphere with one open disk removed per incident
+edge and one additional open disk removed if the vertex belongs to $W$.
+For each edge attach a cylinder to the corresponding boundary circles.
+In $D$ remove open intrinsic disks of radii $\rho_w<r/4$ about $w\in W$,
+chosen so that the doubled disks are disjoint normal disks. Glue each
+new boundary circle to the remaining circle at its vertex $w$.
+Use collars and orientation-reversing boundary identifications throughout.
+The resulting smooth surface $\Sigma_r$ is closed and connected, and its
+orientation extends the one on the punctured $D$.
+
+Map each vertex piece to its vertex. Map each edge cylinder along a
+minimizing geodesic between its endpoints, independently of the angular
+variable. Use a smooth nondecreasing parametrization constant near both
+ends. On the punctured $D$ use the inclusion except on the doubled disks.
+In normal coordinates on $D$ centered at $w$, first apply
+\[
+ z\longmapsto \chi(|z|/\rho_w)\,z ,
+\]
+where $0\le\chi\le1$ is smooth, vanishes near $[0,1]$, and equals one
+on $[2,\infty)$. This gives a smooth map $p=p_r$ across all seams.
+The differential on the punctured $D$ has norm bounded by a constant
+$C\ge1$ independent of $r$ and the radii. Indeed, $s\chi'(s)$ is bounded
+and the normal coordinate comparisons are uniform by compactness.
+
+Each seam circle maps to a point. Capping the pieces at the seams by
+constant disks thus writes $p_*[\Sigma_r]$ as a sum of the images of
+their capped fundamental classes. The caps on opposite sides cancel
+as oriented chains. All capped vertex and edge maps factor through
+points or intervals. On the capped $D$ the radial modification is
+homotopic to the inclusion by linear interpolation in normal coordinates.
+This proves the integral homology assertion.
+
+\smallskip
+\noindent\emph{Intrinsic distance.}
+Choose any smooth metric $g_0$ on $\Sigma_r$ and put
+\[
+ g_r=p^*h+\lambda^2 g_0,\qquad \lambda=\lambda(r)>0 .
+\]
+Then $p$ is $1$-Lipschitz, and every piecewise smooth path satisfies
+\[
+ \ell_{g_r}(\gamma)\le \ell_h(p\circ\gamma)+\lambda\ell_{g_0}(\gamma).
+\]
+In $\lambda^2g_0$ require each vertex piece to have intrinsic diameter
+at most $r$, each curve $\{\theta\}\times[0,1]$ on an edge cylinder to
+have length at most $r$, and the metric on the punctured $D$ to be
+bounded above by the original metric there. Compactness and the finite
+number of pieces allow such a $\lambda$ for each $r$.
+
+Fix a point $x_v$ in each vertex piece and write $d_r$ for the distance
+on $\Sigma_r$. For adjacent vertices, $d_r(x_v,x_{v'})\le6r$.
+The vertex paths cost at most $2r$ in total and a longitudinal
+segment costs at most $3r+r$. Put $A=\max\{5,C+2\}$. Every point
+$x$ lies within $Ar$ of some $x_w$. On a cylinder, follow a longitudinal
+segment to one end. On the punctured $D$, follow a minimizing path in the
+original $D$ toward a point of $W$ within distance $r$, stopping at the
+first removed disk encountered, which may have a different center.
+This segment costs at most $(C+1)r$, and within the corresponding
+vertex piece the remaining distance is at most $r$.
+
+Since $d_M(p(x),w)\le Ar$, the graph estimate gives
+\begin{equation}\label{eq:star}
+ d_M(p(x),v)<2r\quad\Longrightarrow\quad
+ d_r(x,x_v)\le Br,\qquad B=A+6\lceil A+2\rceil .
+\end{equation}
+
+
+\smallskip
+\noindent\emph{Factorization.}
+Take $b=\pi/(2B)$ and let $\Lip(f)<b/r$. For a partition of unity
+$\{\phi_v\}_{v\in V}$ subordinate to the balls $B_M(v,2r)$, set
+\[
+ Q(y)=\sum_{v\in V}\phi_v(y)f(x_v)\in\R^3 .
+\]
+Choose $w$ with $d_M(y,w)\le r$. Each active $v$ is equal or adjacent
+to $w$, so $d_r(x_v,x_w)\le6r\le Br$ and $f(x_v)\cdot f(x_w)>0$.
+Thus $Q(y)\ne0$ on $M$. By~\eqref{eq:star}, $Q(p(x))\cdot f(x)>0$
+as well. Normalized linear interpolation gives $f\simeq q\circ p$
+for $q=Q/|Q|$.
+\end{proof}
+
+\section{A degree-one map after stabilization}
+
+We first record how an embedded sphere produces a uniform Lipschitz
+bound on the cylinders. All homology and cohomology groups below have
+integer coefficients.
+
+\begin{lemma}\label{lem:tube}
+Let $C$ be an oriented smoothly embedded two-sphere of even
+self-intersection in a closed oriented Riemannian four-manifold $(M,h)$.
+There is a smooth map $P\colon M\times\R\to S^3$, constant off a compact
+set, such that for any smooth $1$-Lipschitz map $p\colon\Sigma\to M$,
+\[
+ F=P\circ(p\times\id_{\R})\quad\text{satisfies}\quad
+ \Lip(F)\le\Lip(P)<\infty,\qquad \deg F=p_*[\Sigma]\cdot[C].
+\]
+\end{lemma}
+
+\begin{proof}
+The oriented normal plane bundle $\nu$ of $C$ in $M$ has Euler number
+$C\cdot C$, as seen by intersecting $C$ with a transverse push-off.
+A clutching loop for $\nu$ along the equator has this winding number
+in $SO(2)$. A full rotation maps to the generator of
+$\pi_1(SO(3))=\Z/2$ under the block inclusion, since its lift to the
+unit quaternions joins $1$ to $-1$. Even winding therefore makes
+$\nu\oplus\R$ trivial. This is the normal bundle of $C\times\{0\}$
+in $M\times\R$, with the real direction last.
+
+Choose an oriented framing and identify a closed tubular neighborhood
+with $C\times D^3$, using the unit disk in the normal coordinates.
+On each fiber use the map
+\[
+ \eta(v)=\left(\sin\alpha(|v|)\frac{v}{|v|},\cos\alpha(|v|)\right),
+\]
+where $\alpha(s)=\pi-s$ near zero, decreases smoothly to zero, and
+vanishes near one. It is strictly less than $\pi$ for $s>0$.
+The formula extends smoothly across zero since $\sin s/s$ and $\cos s$
+are even smooth functions there. The south pole has the single regular
+preimage $0$, of sign $+1$ with the chosen orientations. Thus
+$\eta$ has relative degree one. Use the north pole off the tube.
+The resulting $P$ is smooth, and its differential has compact support.
+The product $p\times\id_\R$ is $1$-Lipschitz, giving the asserted bound.
+
+Take $I$ large enough to contain the tube in $M\times\operatorname{int} I$.
+Let $\tau\in H^1(I,\partial I)$ pair to one with $[I,\partial I]$ and
+let $u$ be the relative generator for $S^3$ with its north pole.
+The positive local degree at the south pole identifies $P^*u$ with the image of the Thom class
+of $C\times\{0\}$. In the product coordinates for relative cohomology,
+\[
+ P^*u=\pd_M[C]\times\tau\quad\text{in }H^3(M\times I,M\times\partial I).
+\]
+Indeed, the normal directions are first the two normals in $M$, then
+the increasing time direction, so the Thom class is the exterior product
+in that order. Pulling back and evaluating gives
+\[
+ \deg F=\langle p^*\pd_M[C]\times\tau,[\Sigma]\times[I,\partial I]\rangle
+       =\langle\pd_M[C],p_*[\Sigma]\rangle .
+\]
+This calculation requires no transversality of $p$ to $C$. In particular,
+rank loss along the cylinders of Lemma~\ref{lem:mesh} does not affect the degree.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $M=\CP^2\#\CP^2$ with both summands complex oriented and fix
+any smooth metric $h$. Write $e_1,e_2$ for the classes of projective
+lines in the two summands. Cutting along the separating three-sphere
+gives $H_2(M)=\Z e_1\oplus\Z e_2$ by Mayer--Vietoris. Lines in opposite
+summands are disjoint, and two distinct lines in one summand meet
+positively once. Thus $e_i\cdot e_j=\delta_{ij}$.
+
+Let $D$ be a line in the first summand. Join another line in the first
+summand to a line in the second by a thin oriented tube through the neck.
+The balls used for the connected sum can be taken disjoint from all
+three lines, and general position gives a joining arc disjoint from $D$
+whose interior misses both lines. The resulting
+sphere $C$ represents $e_1+e_2$, since tubing the two spheres gives
+a bordism from their disjoint union. In particular
+\[
+ [C]^2=2,\qquad [D]\cdot[C]=1 .
+\]
+
+Apply Lemma~\ref{lem:mesh} to $D$. For $q\colon M\to S^2$ and the
+positive generator $u_2$ write $q^*u_2=a\,\pd_M e_1+c\,\pd_M e_2$.
+Then
+\[
+ 0=\langle q^*(u_2^2),[M]\rangle=a^2+c^2 .
+\]
+Hence $q^*u_2=0$. Every $f$ with $\Lip(f)<b/r$ has degree zero by
+the factorization in Lemma~\ref{lem:mesh}. This proves the lower bound
+for every nonzero degree.
+
+Use the single map $P$ of Lemma~\ref{lem:tube} for $C$ and put
+$F_r=P\circ(p_r\times\id_\R)$. Its degree is $e_1\cdot(e_1+e_2)=1$.
+Both $K=\Lip(P)$ and the end cutoff $T$ depend only on the fixed
+construction on $M\times\R$. Thus $\Lst/L_2\le Kr/b\to0$.
+Restricting both infima to degree one preserves these two estimates.
+\end{proof}
+
+\begin{remark}[The single projective plane]\label{rem:conic}
+The same argument on $\CP^2$ gives degree two. For $D$ a line of
+class $H$, take the conic $[s:t]\mapsto[s^2:st:t^2]$. This is an embedded
+sphere meeting a generic line twice, so $[C]=2H$, $[C]^2=4$ and
+$[D]\cdot[C]=2$. The cup-square obstruction is now $a^2=0$.
+In $\CP^2$ every class of even square is divisible by two. The second
+summand in the theorem allows a sphere of even square to pair to one
+with $[D]$.
+\end{remark}
+
+\begin{remark}[Families of maps]
+Identifying the two ends of $I$ gives a loop of maps $\Sigma_r\to S^3$
+based at the constant map. Every slice has Lipschitz constant at most $K$.
+The evaluation map on $\Sigma_r$ times this loop has degree one. Thus
+the loop represents a nonzero class in $H_1(\operatorname{Map}(\Sigma_r,S^3))$,
+since crossing a zero class with $[\Sigma_r]$ and evaluating would give
+zero. This also realizes the family formulation of \cite[\S7.4]{Gro}.
+\end{remark}
+
+\subsection*{Research and review status}
+Generative AI contributed to the candidate proof, the quantitative
+construction, the degree-one refinement, literature searches, drafting
+and proof review. Independent human verification of the full argument
+has yet to be confirmed.
+
+\begin{thebibliography}{9}
+\bibitem{GroEarly}
+M.~Gromov, \emph{Four lectures on scalar curvature}, version 1 (2019),
+\href{https://arxiv.org/pdf/1908.10612v1\#page=77}{arXiv:1908.10612v1},
+\S4.2.1, printed p.~76.
+\bibitem{Gro}
+M.~Gromov, \emph{Four lectures on scalar curvature}, version 6 (2021),
+\href{https://arxiv.org/pdf/1908.10612v6\#page=351}{arXiv:1908.10612v6},
+\S7.4, pp.~349--351.
+\bibitem{Guth}
+L.~Guth, \emph{Lipshitz maps from surfaces}, Geom. Funct. Anal.
+\textbf{15} (2005), 1052--1090.\newline
+\href{https://doi.org/10.1007/s00039-005-0532-9}{doi:10.1007/s00039-005-0532-9}.
+See \S5 in
+\href{https://arxiv.org/pdf/math/0501027v1\#page=27}{arXiv:math/0501027v1},
+pp.~27--30.
+\end{thebibliography}
+\end{document}
+
