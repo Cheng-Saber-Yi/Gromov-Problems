@@ -2,9 +2,9 @@
 
 [English](README.md)
 
-本仓库收录三篇研究稿和一份补充材料，研究 Gromov 提出的浸入超曲面与环面的曲率问题，以及球面删集补空间的标量曲率刚性。
+本仓库收录五个项目的六篇研究稿和一份补充材料，涉及 Gromov 提出的浸入曲率、球面删集刚性、联络曲率与扭曲 Dirac 谱问题。
 
-> **审查状态** · 三篇论文均为研究稿，尚未确认有独立人工审查者完整核验全部证明。下文概括各稿提出的数学结论。各项目的阅读说明列出开放问题和计算核验范围。
+> **审查状态** · 六篇论文均为研究稿，尚未确认有独立人工审查者完整核验全部证明。下文概括各稿提出的数学结论。各项目的阅读说明列出开放问题和计算核验范围。
 
 ## G01 · Gromov §10.D 中欧氏球内的余维一问题
 
@@ -26,6 +26,9 @@ $$
 | [G01](papers/G01/README.zh-CN.md) · §3.7.3 | [欧氏球内的尖锐球面定理与环面管的刚性](papers/G01/torus-curvature/G01-Torus-Curvature.pdf) | 20 | [源码](papers/G01/torus-curvature/main.tex) |
 | G01 · 补充材料 | [辅助证明与计算细节 S1–S9](papers/G01/torus-curvature/G01-Torus-Curvature-Supplement.pdf) | 18 | [源码](papers/G01/torus-curvature/supplement.tex) |
 | [G02](papers/G02/README.zh-CN.md) · §3.9(a) | [球面删集补空间的标量曲率刚性](papers/G02/G02-Spherical-Complements.pdf) | 44 | [源码](papers/G02/manuscript.tex) |
+| [G03](papers/G03/README.zh-CN.md) · §4.1.4(a) | [度量球面上曲率有界酉联络的平坦分支合并](papers/G03/G03-Metric-Spheres.pdf) | 30 | [全套源码](papers/G03/) |
+| [G04](papers/G04/README.zh-CN.md) · §6.3.1 | [曲面上非紧联络的平行移动与尖锐曲率阈值](papers/G04/G04-Surface-Holonomy.pdf) | 22 | [源码](papers/G04/main.tex) |
+| [G05](papers/G05/README.zh-CN.md) · §4.6.4(A) | [四维全自旋扭曲的大内半径 Dirichlet 谱](papers/G05/G05-Large-Inradius-Spectrum.pdf) | 20 | [源码](papers/G05/main.tex) |
 
 ## 阅读指南
 
@@ -33,6 +36,9 @@ $$
 - **G01 · 不对称曲率界。** 推论 7.1 处理具有全局单位法向的非球面超曲面。若主曲率落在 $[-1/a,1/b]$ 内且 $a,b>0$，则最小包围球半径满足尖锐下界 $\rho\ge a+b+\min(a,b)$。
 - **G01 · 环面问题。** 20 页稿与 13 页稿共享上述阈值定理，进一步研究环面管的等号情形。对浸入四维单位球的一般三环面，稿件给出 $167/50 < C_3 \le 1+2\sqrt{2}$，精确下确界仍开放。18 页补充材料与这篇长稿配套。
 - **G02 · 球面删集。** 稿件研究到特定球面补空间的长度不增适当映射，给出充分稠密有限删集的严格反例，并证明零容量假设下的共形可去性。一般删集分类和 $S^3$ 中指定的八点构型仍开放。
+- **G03 · 酉联络。** 在指定的极坐标球面族上，若 $n=2m+1\ge3$、秩 $k\ge2^m$，则给定严格亚临界曲率上界内的联络能在更大的上界内合并到同一道路分支，当且仅当新上界达到或超过 $1/(2R^2)$。一般度量的精确阈值仍开放。
+- **G04 · 曲面上的平行移动。** 稿件将平行移动与紧约化、扭曲 Dirac 指标联系起来。对非零次数线丛和 $p>2$，联合估计的尖锐指数为 $2p/(p+2)$，上确界估计的端点为 $L\log L$。一般 Hilbert 丛问题仍开放。
+- **G05 · 大内半径。** 对截面曲率接近 $-1$ 的带边界四维自旋流形，稿件给出全自旋扭曲 Dirichlet 平方能量极值的两个指数修正项。附录 A 核验平坦商空间上的标记矩 $641/6144$。
 
 ## AI 参与和人工审查
 
@@ -40,14 +46,17 @@ $$
 
 据项目研究历程，部分结果在 **GPT-6.2** 推出前使用 **GPT-6-Astra** 形成，另一些结果在 **GPT-6.3** 推出前使用 **GPT-6.2-Astra** 形成。G01 两篇稿件还记载了 **GPT-6.3-Astra** 在后期语言和行文修订中的作用。现有记录只支持按部分研究阶段归属模型。修订稿中列出的模型可能在原始论证形成之后才参与编辑。
 
-[G01 说明](papers/G01/README.zh-CN.md) 和 [G02 说明](papers/G02/README.zh-CN.md) 分别列出有记录可查的 AI 工作、人工审查状态和各项结论的适用范围。作者信息及人机贡献的完整分工仍待确认。自动审读与计算复现完成后，整体数学证明和文献优先权仍需独立核验。
+各项目的阅读说明（[G01](papers/G01/README.zh-CN.md)、[G02](papers/G02/README.zh-CN.md)、[G03](papers/G03/README.zh-CN.md)、[G04](papers/G04/README.zh-CN.md)、[G05](papers/G05/README.zh-CN.md)）记录 AI 参与的具体环节、人工审查状态和结论边界。作者信息及人机贡献的完整分工仍待确认。自动审读与计算复现完成后，整体数学证明和文献优先权仍需独立核验。
 
 ## 编译与复算
 
 论文源码已展开，和 PDF 放在同一目录。各项目说明中的命令均从仓库根目录开始执行。归档 PDF 采用描述性文件名，编译结果另存为源码同名 PDF。
 
-| 稿件 | 复算内容 | 所需环境 |
+| 稿件 | 编译或复算 | 所需环境 |
 |:---|:---|:---|
 | G01 · 球面定理 | [局部恒等式](papers/G01/verification/) | Python 3 和 SymPy |
 | G01 · 环面曲率 | [18 组有理数证书及核验程序](papers/G01/torus-curvature/anc/README.zh.md) | Python 3.9 以上，三维独立复算另需 SymPy |
 | G02 · 定理 6.1 | [正单纯形构造的轴向和平面证书](papers/G02/supplements/README.txt) | Python 3 及符合指定浮点运算条件的 C++17 编译器 |
+| G03 · 度量球面 | [五份 LaTeX 源码的编译方法](papers/G03/README.zh-CN.md) | TeX Live，无独立计算证书 |
+| G04 · 曲面联络 | [正文和解析反例的编译方法](papers/G04/README.zh-CN.md) | TeX Live，无独立计算证书 |
+| G05 · 附录 A | [有理数标记矩与稳定性复算](papers/G05/README.zh-CN.md) · [复算输出](papers/G05/verification/expected-output.txt) | Python 3.9 或更新版本的标准库 |
