@@ -36,7 +36,7 @@ The introduction and §9 distinguish the following statements.
 
 Rethlas-OSV was used to explore cases, generate candidate arguments, consolidate results, draft the English manuscript and conduct automated proof reviews. Records for the English drafting run identify GPT-6.2-Astra as the generator and GPT-6-Sol as the automated verifier. Later AI-assisted work included revisions to §9, literature comparisons and certificate replay. The [collection history](../../README.md) covers earlier model generations. The available records do not support assigning every argument to a particular model.
 
-Independent human verification of the whole paper remains unconfirmed. The recorded AI reviews and certificate replays cover specific arguments and tests. The analytic estimates, geometric reduction and coverage of the tested domains in §6 require mathematical review alongside the code. Author details and the full history of human contributions remain to be confirmed.
+Independent human verification of the whole paper remains unconfirmed. The recorded AI reviews and certificate replays cover specific arguments and tests. The analytic estimates, geometric reduction and coverage of the tested domains in §6 require mathematical review alongside the code. The full history of human contributions remains to be confirmed.
 
 ## Building and replaying the certificate
 
