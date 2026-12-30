@@ -18,7 +18,7 @@ The paper treats compact oriented spin four-manifolds with smooth boundary, inra
 For the folded mark $p$ let $m(p)$ be its mean squared distance to the points of the flat quotient. The set $\mathcal A$ consists of the three maximizing marks listed in Appendix A. The certified bound is
 
 $$
-m(p)+\frac{\operatorname{dist}(p,\mathcal A)^2}{96}\le \frac{641}{6144}.
+m(p)+\frac{\mathrm{dist}(p,\mathcal A)^2}{96}\le \frac{641}{6144}.
 $$
 
 The [global program](verification/verify_cubic_marked_moment.py) computes rational cell moments and subdivides boxes. The [local program](verification/verify_cubic_marked_stability.py) imports the first and checks nine centers. The inputs are embedded. Use Python 3.9 or later with the standard library, with assertions enabled and `PYTHONOPTIMIZE` unset. Run from the repository root.

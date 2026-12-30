@@ -18,7 +18,7 @@ Gromov 询问内半径下界 $R$ 和截面曲率夹逼在什么条件下能保�
 在对称折叠后的区域内，记 $m(p)$ 为标记点 $p$ 到平坦商空间各点的平方距离均值，集合 $\mathcal A$ 由附录 A 列出的三个极大标记组成。证书所核验的界为
 
 $$
-m(p)+\frac{\operatorname{dist}(p,\mathcal A)^2}{96}\le \frac{641}{6144}.
+m(p)+\frac{\mathrm{dist}(p,\mathcal A)^2}{96}\le \frac{641}{6144}.
 $$
 
 [全局程序](verification/verify_cubic_marked_moment.py) 计算有理数胞腔矩并细分区域。[局部程序](verification/verify_cubic_marked_stability.py) 导入前者，检验九个中心。输入数据已内嵌。使用 Python 3.9 或更高版本及标准库，保持断言开启，不设置 `PYTHONOPTIMIZE`。从仓库根目录运行。
